@@ -1,29 +1,26 @@
 ---
 name: Michael Giang
 tagline: >-
-  I'm a Design System Engineer and UX Designer with deep interest in design
-  operations and UX governance.
+  I build design systems that keep growing products consistent.
 based: Based in Zurich
 profileImage: ../../assets/about/img-profile.png
 memojiImage: ../../assets/about/img-memoji.png
-draft: true
 ---
 
-I started in web development in 2014, but my curiosity of the "why" behind
-products led me to transition into design in 2018.
+When a product grows, consistency is the first thing to break: every team
+ships its own button, spacing drifts, and accessibility turns into a review
+comment instead of a guarantee. That is the problem I work on.
 
-Since then, I've focused on creating and managing design systems, which are
-sets of guidelines that help make products look and work consistently. I've
-also become interested in UX governance and web accessibility, which is about
-setting rules to ensure a good, unified user experience across all products.
-Essentially, I make sure that the user experience is well-planned and aligns
-with the needs of everyone involved.
+I am a Design System Engineer and UX Designer. I build token architectures,
+component libraries and the governance around them, and I have done it on
+both sides of the market: a central Figma system serving four B2B products,
+and a consumer energy app that launched from scratch to 1,500 users.
 
-I've been lucky to learn from amazing colleagues and from experts like Alice
-Packard, Diana Mounter, and Nathan Curtis. Outside of work, I enjoy connecting
-with others in Zurich at design events like Last Thursday Talks or Friends of
-Figma.
+What sets my work apart is the operations side: rules that tooling enforces
+instead of documents promising them, and interfaces that stay accessible
+for everyone. This site is the working demo. Every page runs on the token
+pipeline documented in [How this site is built](/system).
 
-Thanks to the broad nature of UX, I've been able to apply my design system
-work to both consumer-focused (B2C) and business-focused (B2B) products, which
-you can see in the following sections of my portfolio.
+I started in web development in 2014 and switched to design in 2018 to
+chase the why behind products. Offline you will find me at Zurich design
+events like Last Thursday Talks or Friends of Figma.

@@ -1,6 +1,6 @@
 {
   "name": "TimelineItem",
-  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative.",
+  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative. The period sits right-aligned on the title line (wide screens); an optional note carries supplementary period facts such as an earlier internship.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
@@ -23,6 +23,6 @@
   "tokenPrefixes": ["timeline"],
   "a11y": [
     "Marker is aria-hidden; all information is carried by text",
-    "Version, title, meta and period are separate text nodes, readable in order"
+    "Title, period, meta and note are separate text nodes, readable in order"
   ]
 }

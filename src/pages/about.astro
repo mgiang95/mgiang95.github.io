@@ -5,8 +5,10 @@ import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import Gallery from "../components/Gallery.astro";
+import Button from "../components/Button.astro";
 import { inlineMarkdown } from "../lib/inline-md";
 import activities from "../data/activities.json";
+import contact from "../data/contact.json";
 
 const intro = await getEntry("about", "intro");
 if (!intro) throw new Error("about/intro.md missing");
@@ -95,8 +97,8 @@ function formatPeriod(start: Date, end: Date | null): string {
   <section class="about__journey" aria-labelledby="journey-heading">
     <h2 id="journey-heading">Journey</h2>
     <p class="about__note">
-      Work and education on one line — the marker tells them apart: filled
-      squares are roles, outlined squares are studies.
+      Work and education on one line. Filled squares are roles, outlined
+      squares are studies.
     </p>
     <fieldset class="about__filter">
       <legend class="about__filter-legend">Show</legend>
@@ -127,16 +129,23 @@ function formatPeriod(start: Date, end: Date | null): string {
         timeline.map((entry) => (
           <TimelineItem
             title={entry.data.title}
-            meta={`${entry.data.institution} (${entry.data.location})`}
+            meta={`${entry.data.institution} · ${entry.data.location}`}
             period={formatPeriod(entry.data.dateStart, entry.data.dateEnd)}
+            note={entry.data.note}
             type={entry.data.type}
           >
             {entry.data.highlights.length > 0 && (
-              <ul class="about__highlights">
-                {entry.data.highlights.map((highlight) => (
-                  <li set:html={inlineMarkdown(highlight)} />
-                ))}
-              </ul>
+              <div class="about__highlights prose prose--compact">
+                <ul>
+                  {entry.data.highlights.map((highlight) => (
+                    <li>
+                      {/* Single wrapper keeps mixed text + links as one
+                          grid item next to the chevron marker. */}
+                      <span set:html={inlineMarkdown(highlight)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </TimelineItem>
         ))
@@ -145,14 +154,15 @@ function formatPeriod(start: Date, end: Date | null): string {
   </section>
 
   <section class="about__certs" aria-labelledby="certs-heading">
-    <h2 id="certs-heading">Certifications, scholarships &amp; awards</h2>
+    <h2 id="certs-heading">Certifications &amp; awards</h2>
     <div class="about__certs-scroll">
       <table class="about__certs-table">
         <thead>
           <tr>
-            <th scope="col">Date</th>
+            <th scope="col" class="about__certs-col--date">Date</th>
+            <th scope="col" class="about__certs-col--type">Type</th>
             <th scope="col">Title</th>
-            <th scope="col">Issuer</th>
+            <th scope="col" class="about__certs-col--issuer">Issuer</th>
           </tr>
         </thead>
         <tbody>
@@ -160,6 +170,7 @@ function formatPeriod(start: Date, end: Date | null): string {
             certifications.map(({ data }) => (
               <tr>
                 <td class="about__certs-date">{formatDate(data.date)}</td>
+                <td class="about__certs-type">{data.type}</td>
                 <td>
                   <p class="about__certs-title">
                     {data.url ? <a href={data.url}>{data.title}</a> : data.title}
@@ -186,10 +197,8 @@ function formatPeriod(start: Date, end: Date | null): string {
   </section>
 
   <section class="about__reading" aria-labelledby="reading-heading">
-    <h2 id="reading-heading">My Bookshelf</h2>
-    <p class="about__note">
-      A collection of the books I read over the past years.
-    </p>
+    <h2 id="reading-heading">Bookshelf</h2>
+    <p class="about__note">What I read, one shelf per year.</p>
     {
       shelfYears.map((year) => (
         <div class="about__shelf">
@@ -215,19 +224,25 @@ function formatPeriod(start: Date, end: Date | null): string {
                       {data.title}
                     </span>
                   )}
-                  <!--<div class="about__book-text">
-                    <p class="about__book-title">{data.title}</p>
-                    <p class="about__book-author">{data.author}</p>
-                    {data.takeaway && (
-                      <p class="about__book-takeaway">{data.takeaway}</p>
-                    )}
-                  </div> -->
                 </li>
               ))}
           </ul>
         </div>
       ))
     }
+  </section>
+
+  <section class="about__cta" aria-labelledby="cta-heading">
+    <h2 id="cta-heading">Get in touch</h2>
+    <p class="about__note">
+      If your product is outgrowing its design decisions, I would like to
+      hear about it.
+    </p>
+    <div class="about__cta-actions">
+      <Button href={`mailto:${contact.email}`}>Email me</Button>
+      <Button href="/" variant="secondary">View the work</Button>
+      <Button href="/system" variant="ghost">How this site is built</Button>
+    </div>
   </section>
 </BaseLayout>
 
@@ -355,10 +370,10 @@ function formatPeriod(start: Date, end: Date | null): string {
     max-width: 65ch;
   }
 
+  /* Highlights reuse the site's prose list vocabulary (chevron markers)
+     via the prose/prose--compact wrapper; no extra list styling here. */
   .about__highlights {
-    padding-inline-start: var(--space-inset-lg);
-    display: grid;
-    gap: var(--space-stack-xs);
+    max-width: 60ch;
   }
 
   /* Certifications as a Swiss index table — same pattern as the project
@@ -368,9 +383,26 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin-block-start: var(--space-stack-md);
   }
 
+  /* Fixed layout: the title column takes the remaining width instead of
+     auto-layout leaving a gap between title and issuer. The scroll wrapper
+     handles narrow viewports via the table's min width. */
   .about__certs-table {
+    table-layout: fixed;
     border-collapse: collapse;
     inline-size: 100%;
+    min-inline-size: 52rem;
+  }
+
+  .about__certs-col--date {
+    inline-size: 6.5rem;
+  }
+
+  .about__certs-col--type {
+    inline-size: 8.5rem;
+  }
+
+  .about__certs-col--issuer {
+    inline-size: 18rem;
   }
 
   .about__certs-table th {
@@ -378,18 +410,21 @@ function formatPeriod(start: Date, end: Date | null): string {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--color-text-secondary);
   }
 
   .about__certs-table th,
   .about__certs-table td {
-    padding: var(--space-inset-xs) var(--space-inline-lg) var(--space-inset-xs)
+    padding: var(--space-inset-sm) var(--space-inline-lg) var(--space-inset-sm)
       0;
     border-block-end: 1px solid var(--color-border-default);
     vertical-align: top;
   }
 
-  .about__certs-date {
+  .about__certs-date,
+  .about__certs-type {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     color: var(--color-text-muted);
@@ -402,7 +437,7 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   .about__certs-description {
     margin-block-start: var(--space-stack-xs);
-    max-width: 45ch;
+    max-width: 60ch;
     font-size: var(--font-size-200);
     color: var(--color-text-secondary);
   }
@@ -480,27 +515,17 @@ function formatPeriod(start: Date, end: Date | null): string {
     line-height: var(--font-line-height-tight);
   }
 
-  .about__book-text {
-    display: grid;
-    gap: var(--space-stack-xs);
-    align-content: start;
+  /* Closing call to action: the page's last word, set off by a hairline. */
+  .about__cta {
+    margin-block-start: var(--space-stack-xl);
+    padding-block-start: var(--space-stack-lg);
+    border-block-start: 1px solid var(--color-border-default);
   }
 
-  .about__book-title {
-    font-weight: var(--font-weight-medium);
-    font-size: var(--font-size-200);
-    line-height: var(--font-line-height-tight);
-  }
-
-  .about__book-author {
-    font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    color: var(--color-text-muted);
-  }
-
-  .about__book-takeaway {
-    font-size: var(--font-size-200);
-    color: var(--color-text-secondary);
-    max-width: 40ch;
+  .about__cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-inline-md);
+    margin-block-start: var(--space-stack-md);
   }
 </style>
