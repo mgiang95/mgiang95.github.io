@@ -66,11 +66,25 @@ const tiers = tokenTiers();
 
 const tokenVarCount =
   tiers.primitive.length + tiers.semantic.length + tiers.component.length;
+
+// Tab order for the component reference. The panels below are written in
+// the same order; ids must match the wrapping panel divs.
+const componentTabs = [
+  { id: "component-button", meta: buttonMeta },
+  { id: "component-badge", meta: badgeMeta },
+  { id: "component-card", meta: cardMeta },
+  { id: "component-timeline", meta: timelineMeta },
+  { id: "component-accordion", meta: accordionMeta },
+  { id: "component-figure", meta: figureMeta },
+  { id: "component-gallery", meta: galleryMeta },
+  { id: "component-theme-panel", meta: themePanelMeta },
+  { id: "component-token-inspector", meta: tokenInspectorMeta },
+];
 ---
 
 <BaseLayout
   title="System"
-  description="How this site is built: token architecture, theming mechanics and component docs."
+  description="How this site is built: token architecture, theming mechanics, guardrails and component docs."
 >
   <h1>How this site is built</h1>
   <p class="annotations" aria-hidden="true">
@@ -80,29 +94,129 @@ const tokenVarCount =
   </p>
   <p class="system__lead">
     Every page you have seen runs on the system documented here. This page
-    holds the reasoning — and reference docs generated from the same source
-    files the site consumes, so they cannot drift.
+    explains the decisions behind it. Its reference docs are generated from
+    the same source files the site consumes, so they cannot drift.
+  </p>
+  <p class="system__lead system__lead--secondary">
+    It is also a side project I had planned for a long time: one place where
+    my design system practice and my work with AI come together. Large parts
+    of it were engineered in pair with Claude, Anthropic's Fable model,
+    inside the <a href="#ai-heading">guardrails described below</a>.
   </p>
 
   <div class="prose system__case">
     <h2>Problem</h2>
     <p>
-      Portfolios <em>describe</em> design system work with screenshots — and
-      screenshots prove nothing. The craft is in constraints that hold under
-      change: contrast that survives any brand color, spacing that adapts
-      without breaking rhythm, components that cannot hardcode a value even
-      by accident.
+      Portfolios usually <em>describe</em> design system work with
+      screenshots, and screenshots prove nothing. The craft is in constraints
+      that hold under change: contrast that survives any brand color, spacing
+      that adapts without breaking rhythm, components that cannot hardcode a
+      value even by accident.
     </p>
 
     <h2>Approach</h2>
     <p>
       Make the system itself the exhibit. Tokens live as DTCG JSON in three
-      strict tiers — primitives, semantic, component — and compile to CSS
-      custom properties. Visitors change hue, scheme and density at runtime
-      and watch every element follow; an auditor and a test suite keep the
-      rules from being prose.
+      strict tiers and compile to CSS custom properties. Visitors change hue,
+      scheme and density at runtime and watch every element follow. An
+      auditor and a test suite turn the rules into checks that can fail the
+      build.
     </p>
   </div>
+
+  <section class="system__section" aria-labelledby="map-heading">
+    <h2 id="map-heading">How it fits together</h2>
+    <p class="system__note">
+      Every design decision lives in one folder: <code>/tokens</code>, plain
+      JSON in the DTCG format. A build compiles it into the CSS this site
+      runs on, and into Figma variables. The checks sit in the middle of the
+      pipeline: if a token breaks a rule, there is no build.
+    </p>
+
+    <figure class="system__diagram">
+      <div class="system__diagram-scroll">
+        <svg
+          viewBox="0 0 760 320"
+          role="img"
+          aria-labelledby="pipeline-title pipeline-desc"
+        >
+          <title id="pipeline-title">Token pipeline</title>
+          <desc id="pipeline-desc">
+            Three token tiers in one folder feed a build step with checks.
+            The build produces the CSS for this site and, via a generated
+            plugin, Figma variables. The Figma step is a manual plugin run.
+          </desc>
+          <defs>
+            <marker
+              id="pipeline-arrow"
+              viewBox="0 0 8 8"
+              refX="7"
+              refY="4"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0 L8 4 L0 8 z" class="system__diagram-arrow"></path>
+            </marker>
+          </defs>
+
+          <!-- Tier stack -->
+          <text x="12" y="24" font-size="13" class="system__diagram-label">/tokens</text>
+          <text x="82" y="24" font-size="11" class="system__diagram-label--faint">DTCG JSON</text>
+          <rect x="8" y="36" width="196" height="240" class="system__diagram-group"></rect>
+          <rect x="24" y="52" width="164" height="44" class="system__diagram-node"></rect>
+          <text x="106" y="71" font-size="13" text-anchor="middle" class="system__diagram-label">primitives</text>
+          <text x="106" y="87" font-size="11" text-anchor="middle" class="system__diagram-label--muted">OKLCH ramps, scales</text>
+          <line x1="106" y1="96" x2="106" y2="114" class="system__diagram-edge" marker-end="url(#pipeline-arrow)"></line>
+          <rect x="24" y="116" width="164" height="44" class="system__diagram-node"></rect>
+          <text x="106" y="135" font-size="13" text-anchor="middle" class="system__diagram-label">semantic</text>
+          <text x="106" y="151" font-size="11" text-anchor="middle" class="system__diagram-label--muted">meaning, modes</text>
+          <line x1="106" y1="160" x2="106" y2="178" class="system__diagram-edge" marker-end="url(#pipeline-arrow)"></line>
+          <rect x="24" y="180" width="164" height="44" class="system__diagram-node"></rect>
+          <text x="106" y="199" font-size="13" text-anchor="middle" class="system__diagram-label">component</text>
+          <text x="106" y="215" font-size="11" text-anchor="middle" class="system__diagram-label--muted">button.*, card.*, …</text>
+          <text x="106" y="248" font-size="11" text-anchor="middle" class="system__diagram-label--faint">each tier builds only</text>
+          <text x="106" y="262" font-size="11" text-anchor="middle" class="system__diagram-label--faint">on the tier above</text>
+
+          <!-- Build gate -->
+          <line x1="204" y1="144" x2="276" y2="144" class="system__diagram-edge" marker-end="url(#pipeline-arrow)"></line>
+          <rect x="280" y="92" width="200" height="104" class="system__diagram-node--accent"></rect>
+          <text x="380" y="114" font-size="13" text-anchor="middle" class="system__diagram-label--on-accent">npm run build</text>
+          <text x="380" y="136" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">Style Dictionary build</text>
+          <text x="380" y="152" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">contrast proof · 360 hues</text>
+          <text x="380" y="168" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">auditor · 11 rules · tests</text>
+          <text x="380" y="216" font-size="11" text-anchor="middle" class="system__diagram-label--faint">a violation stops here</text>
+
+          <!-- Outputs -->
+          <polyline points="480,120 520,120 520,88 552,88" class="system__diagram-edge" marker-end="url(#pipeline-arrow)"></polyline>
+          <rect x="560" y="64" width="184" height="48" class="system__diagram-node"></rect>
+          <text x="652" y="84" font-size="13" text-anchor="middle" class="system__diagram-label">tokens.css</text>
+          <text x="652" y="100" font-size="11" text-anchor="middle" class="system__diagram-label--muted">every page, live theming</text>
+
+          <polyline points="480,168 520,168 520,220 552,220" class="system__diagram-edge system__diagram-edge--dashed" marker-end="url(#pipeline-arrow)"></polyline>
+          <rect x="560" y="196" width="184" height="48" class="system__diagram-node"></rect>
+          <text x="652" y="216" font-size="13" text-anchor="middle" class="system__diagram-label">Figma variables</text>
+          <text x="652" y="232" font-size="11" text-anchor="middle" class="system__diagram-label--muted">three collections, aliased</text>
+          <text x="652" y="266" font-size="11" text-anchor="middle" class="system__diagram-label--faint">manual plugin run</text>
+        </svg>
+      </div>
+      <figcaption class="system__note">
+        One source, two outputs. The solid path runs on every build; the
+        dashed path is a snapshot I trigger by hand.
+      </figcaption>
+    </figure>
+
+    <h3 id="figma">The Figma leg</h3>
+    <p class="system__note">
+      The Figma side is deliberately rudimentary. <code>npm run
+      tokens:figma</code> generates a small Figma plugin that creates one
+      variable collection per tier, with the alias chain intact. The last
+      step stays manual: I run that plugin in the Figma desktop app. Tokens
+      Studio could sync this continuously, but its multi-file import sits
+      behind a paywall, so a one-way export is the honest scope for now.
+      Code stays the source of truth; Figma receives a snapshot.
+    </p>
+  </section>
 
   <section class="system__section" aria-labelledby="decisions-heading">
     <h2 id="decisions-heading">Decisions</h2>
@@ -115,9 +229,9 @@ const tokenVarCount =
           </h3>
           <p>
             All color derives from a single <code>--hue</code>. Contrast is
-            driven by lightness, so every text/surface pair is proven against
-            WCAG AA for all 360 hues at build time — a failing pair fails the
-            build. The badge on the poster runs the same math live.
+            driven by lightness, so every text and surface pair is proven
+            against WCAG AA for all 360 hues at build time. A failing pair
+            fails the build. The badge on the poster runs the same math live.
           </p>
         </div>
       </li>
@@ -128,7 +242,7 @@ const tokenVarCount =
             The semantic tier is the only switch
           </h3>
           <p>
-            Light/dark and the three density modes are nothing but different
+            Light, dark and the three density modes are nothing but different
             resolutions of the same semantic tokens. Components never know
             which mode they are in.
           </p>
@@ -139,11 +253,11 @@ const tokenVarCount =
         <div class="system__decision-body">
           <h3 class="system__decision-title">Islands, not an app</h3>
           <p>
-            Astro keeps content static; JavaScript exists only where behavior
-            lives — the theme panel (React) and the token inspector (Lit).
-            Without JS the site works fully on its defaults. Three renderers,
-            one token contract: custom properties cross the shadow DOM
-            boundary on their own.
+            Astro keeps content static. JavaScript exists only where behavior
+            lives: the theme panel (React) and the token inspector (Lit).
+            Without JS the site works fully on its defaults. Three renderers
+            share one token contract, because custom properties cross the
+            shadow DOM boundary on their own.
           </p>
         </div>
       </li>
@@ -155,8 +269,9 @@ const tokenVarCount =
           </h3>
           <p>
             <code>data-density</code> resolves spacing tokens to other steps
-            of the 4px scale — readability is untouched. Display type is
-            fluid via <code>clamp()</code> primitives; body sizes stay fixed.
+            of the 4px scale, so readability is untouched. Type answers to
+            the viewport instead: display and reading sizes are fluid
+            via <code>clamp()</code> primitives, labels and code stay fixed.
           </p>
         </div>
       </li>
@@ -165,9 +280,10 @@ const tokenVarCount =
         <div class="system__decision-body">
           <h3 class="system__decision-title">Motion has meanings, not moods</h3>
           <p>
-            Exactly three: state feedback, expand/collapse, and discrete mode
-            switches inside a brief page-wide window. The hue slider never
-            animates — direct manipulation must not lag behind the pointer.
+            Exactly three: state feedback, expand and collapse, and discrete
+            mode switches inside a brief page-wide window. The hue slider
+            never animates, because direct manipulation must not lag behind
+            the pointer.
           </p>
         </div>
       </li>
@@ -176,7 +292,7 @@ const tokenVarCount =
         <div class="system__decision-body">
           <h3 class="system__decision-title">One grotesque, one mono, one origin</h3>
           <p>
-            Archivo carries display and body — its width axis works on the
+            Archivo carries display and body; its width axis works on the
             poster headline. Fragment Mono, cut from the same Swiss grotesque
             form, speaks wherever the system does: tokens, annotations,
             ordinals. Both self-hosted; this site makes no third-party
@@ -190,8 +306,8 @@ const tokenVarCount =
           <h3 class="system__decision-title">Invariants are enforced, not promised</h3>
           <p>
             An auditor fails the build on any rule violation, and the checking
-            tools are themselves under test. What that means in practice:
-            <a href="#ai-heading">Machine-readable by design</a>.
+            tools are themselves under test. What that means in
+            practice: <a href="#ai-heading">Machine-readable by design</a>.
           </p>
         </div>
       </li>
@@ -201,10 +317,10 @@ const tokenVarCount =
   <div class="prose system__case">
     <h2>Outcome</h2>
     <p>
-      A portfolio whose central claim is verifiable in the browser instead of
-      asserted in prose: drag the hue, flip the scheme, inspect any element —
-      nothing breaks, and the numbers under the heading above are computed
-      from the same files that style this page.
+      A portfolio whose central claim can be checked in the browser instead
+      of asserted in prose. Drag the hue, flip the scheme, inspect any
+      element: nothing breaks, and the numbers under the heading above are
+      computed from the same files that style this page.
     </p>
   </div>
 
@@ -213,9 +329,9 @@ const tokenVarCount =
 
     <h3>Color primitives</h3>
     <p class="system__note">
-      OKLCH ramps with fixed lightness/chroma steps; the hue comes from a
-      single <code>--hue</code> custom property. Every text/surface pair is
-      contrast-proven for all 360 hues on every build.
+      OKLCH ramps with fixed lightness and chroma steps; the hue comes from a
+      single <code>--hue</code> custom property. Every text and surface pair
+      is contrast-proven for all 360 hues on every build.
     </p>
     <div class="system__ramps">
       <ColorRamp name="color.accent" tokens={accentRamp} />
@@ -225,7 +341,7 @@ const tokenVarCount =
     <div class="system__token-reference">
       <Accordion heading="h3" summary="Semantic colors" open>
         <p class="system__note">
-          Light mapping shown — the dark theme resolves the same tokens to
+          Light mapping shown. The dark theme resolves the same tokens to
           other primitives.
         </p>
         <TokenTable label="Semantic color tokens" tokens={semanticColors} />
@@ -233,7 +349,7 @@ const tokenVarCount =
 
       <Accordion heading="h3" summary="Semantic spacing">
         <p class="system__note">
-          Normal density shown — tight and comfy resolve the same tokens to
+          Normal density shown. Tight and comfy resolve the same tokens to
           other steps of the 4px scale. Font sizes never change with density.
         </p>
         <TokenTable label="Semantic spacing tokens" tokens={semanticSpacing} />
@@ -241,11 +357,11 @@ const tokenVarCount =
 
       <Accordion heading="h3" summary="Shape, typography & motion">
         <p class="system__note">
-          Motion has exactly three meanings here — state feedback,
-          expand/collapse and discrete mode switches. A fourth, the
-          scroll-linked figure entrance, is progress-driven and needs no
-          duration token. Everything sits behind the global
-          <code>prefers-reduced-motion</code> kill switch.
+          Motion has exactly three meanings here: state feedback, expand and
+          collapse, and discrete mode switches. A fourth, the scroll-linked
+          figure entrance, is progress-driven and needs no duration token.
+          Everything sits behind the
+          global <code>prefers-reduced-motion</code> kill switch.
         </p>
         <TokenTable
           label="Shape, typography and motion tokens"
@@ -258,120 +374,174 @@ const tokenVarCount =
   <section class="system__section" aria-labelledby="components-heading">
     <h2 id="components-heading">Components</h2>
     <p class="system__note">
-      Every component ships a co-located <code>*.metadata.json</code> —
-      description, use cases, anti-patterns, consumed tokens. The entries
-      below are rendered from those files; the same JSON is what AI tooling
-      queries before creating or changing a component.
+      Every component ships a co-located <code>*.metadata.json</code> with
+      its description, use cases, anti-patterns and consumed tokens. The
+      entries here are rendered from those files; the same JSON is what AI
+      tooling reads before creating or changing a component. Pick a component
+      to see its live demo and its rules.
     </p>
 
-    <ComponentDoc meta={buttonMeta} tokens={flattenTokens(buttonTokens)}>
-      <Button>Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="ghost">Ghost</Button>
-    </ComponentDoc>
+    <div class="system__components" data-component-tabs>
+      <nav class="system__component-nav" aria-label="Component reference">
+        <ul class="system__component-list">
+          {
+            componentTabs.map(({ id, meta }) => (
+              <li>
+                <a class="system__component-link" href={`#${id}`}>
+                  <span class="system__component-name">{meta.name}</span>
+                  <span class="system__component-renderer">
+                    {meta.renderer}
+                    {meta.jsRequired ? "" : " · zero JS"}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
 
-    <ComponentDoc meta={badgeMeta} tokens={flattenTokens(badgeTokens)}>
-      <Badge>design-tokens</Badge>
-      <Badge>oklch</Badge>
-      <Badge>astro</Badge>
-    </ComponentDoc>
-
-    <ComponentDoc meta={cardMeta} tokens={flattenTokens(cardTokens)}>
-      <Card>
-        <h4>Card title</h4>
-        <p>
-          A raised surface for project teasers. Padding, radius and colors
-          come from <code>card.*</code> tokens.
-        </p>
-        <div class="system__demo-row">
-          <Badge>token-driven</Badge>
+      <div class="system__component-panels">
+        <div class="system__component-panel" id="component-button">
+          <ComponentDoc meta={buttonMeta} tokens={flattenTokens(buttonTokens)}>
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+          </ComponentDoc>
         </div>
-      </Card>
-    </ComponentDoc>
 
-    <ComponentDoc meta={timelineMeta} tokens={flattenTokens(timelineTokens)}>
-      <ul class="system__timeline-demo">
-        <TimelineItem
-          title="Design System Engineer"
-          meta="HIS Engineering AG (Zurich, CH)"
-          period="since 2023"
-        >
-          <p>The square marker is a flat accent zone — move the hue.</p>
-        </TimelineItem>
-        <TimelineItem
-          title="MSc Human-Computer Interaction"
-          meta="PLUS &amp; FH Salzburg (Salzburg, AT)"
-          period="2020 – 2023"
-          type="education"
-        />
-      </ul>
-    </ComponentDoc>
+        <div class="system__component-panel" id="component-badge">
+          <ComponentDoc meta={badgeMeta} tokens={flattenTokens(badgeTokens)}>
+            <Badge>design-tokens</Badge>
+            <Badge>oklch</Badge>
+            <Badge>astro</Badge>
+          </ComponentDoc>
+        </div>
 
-    <ComponentDoc meta={accordionMeta} tokens={flattenTokens(accordionTokens)}>
-      <div class="system__accordion-demo">
-        <Accordion summary="What is this pattern built on?" open>
-          <p>
-            Native <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> —
-            the browser provides keyboard interaction and expanded state.
-          </p>
-        </Accordion>
-        <Accordion summary="Does it need JavaScript?">
-          <p>No. This page ships zero JS for it.</p>
-        </Accordion>
+        <div class="system__component-panel" id="component-card">
+          <ComponentDoc meta={cardMeta} tokens={flattenTokens(cardTokens)}>
+            <Card>
+              <h4>Card title</h4>
+              <p>
+                A raised surface for project teasers. Padding, radius and
+                colors come from <code>card.*</code> tokens.
+              </p>
+              <div class="system__demo-row">
+                <Badge>token-driven</Badge>
+              </div>
+            </Card>
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-timeline">
+          <ComponentDoc
+            meta={timelineMeta}
+            tokens={flattenTokens(timelineTokens)}
+          >
+            <ul class="system__timeline-demo">
+              <TimelineItem
+                title="Design System Engineer"
+                meta="HIS Engineering AG (Zurich, CH)"
+                period="since 2023"
+              >
+                <p>The square marker is a flat accent zone. Move the hue.</p>
+              </TimelineItem>
+              <TimelineItem
+                title="MSc Human-Computer Interaction"
+                meta="PLUS &amp; FH Salzburg (Salzburg, AT)"
+                period="2020 – 2023"
+                type="education"
+              />
+            </ul>
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-accordion">
+          <ComponentDoc
+            meta={accordionMeta}
+            tokens={flattenTokens(accordionTokens)}
+          >
+            <div class="system__accordion-demo">
+              <Accordion summary="What is this pattern built on?" open>
+                <p>
+                  Native <code>&lt;details&gt;</code>/<code
+                    >&lt;summary&gt;</code
+                  >: the browser provides keyboard interaction and expanded
+                  state.
+                </p>
+              </Accordion>
+              <Accordion summary="Does it need JavaScript?">
+                <p>No. This page ships zero JS for it.</p>
+              </Accordion>
+            </div>
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-figure">
+          <ComponentDoc meta={figureMeta} tokens={flattenTokens(figureTokens)}>
+            <Figure caption="A captioned figure. Markdown case studies produce the same markup via rehype-figure.">
+              <Image
+                src={figureDemoImage}
+                alt="Design system component overview from the WinCredit case study"
+                widths={[480, 800]}
+                sizes="(min-width: 60rem) 40rem, 100vw"
+              />
+            </Figure>
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-gallery">
+          <ComponentDoc
+            meta={galleryMeta}
+            tokens={flattenTokens(galleryTokens)}
+          >
+            <Gallery
+              label="Gallery demo: WinCredit design system screenshots"
+              images={[
+                {
+                  image: galleryDemoHierarchy,
+                  alt: "CSS hierarchy of the WinCredit theming architecture",
+                  caption:
+                    "Slides snap as you scroll. Keyboard and touch, no JS.",
+                },
+                {
+                  image: galleryDemoDeprecated,
+                  alt: "Deprecated mode of the WinCredit component library",
+                  caption: "The next slide peeks in as the scroll affordance.",
+                },
+                {
+                  image: galleryDemoAudit,
+                  alt: "Layout inconsistencies found in the WinCredit visual audit",
+                  caption:
+                    "Each slide is a Figure: same tokens, same caption logic.",
+                },
+              ]}
+            />
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-theme-panel">
+          <ComponentDoc
+            meta={themePanelMeta}
+            tokens={flattenTokens(themePanelTokens)}
+          >
+            <ThemePanel client:visible />
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-token-inspector">
+          <ComponentDoc
+            meta={tokenInspectorMeta}
+            tokens={flattenTokens(tokenInspectorTokens)}
+          >
+            <token-inspector tiers={JSON.stringify(tiers)}></token-inspector>
+            <p class="system__note">
+              Toggle, then move the cursor (or tab) across this page: every
+              element reveals the token custom properties that style it.
+            </p>
+          </ComponentDoc>
+        </div>
       </div>
-    </ComponentDoc>
-
-    <ComponentDoc meta={figureMeta} tokens={flattenTokens(figureTokens)}>
-      <Figure caption="A captioned figure — markdown case studies produce the same markup via rehype-figure.">
-        <Image
-          src={figureDemoImage}
-          alt="Design system component overview from the WinCredit case study"
-          widths={[480, 800]}
-          sizes="(min-width: 60rem) 40rem, 100vw"
-        />
-      </Figure>
-    </ComponentDoc>
-
-    <ComponentDoc meta={galleryMeta} tokens={flattenTokens(galleryTokens)}>
-      <Gallery
-        label="Gallery demo — WinCredit design system screenshots"
-        images={[
-          {
-            image: galleryDemoHierarchy,
-            alt: "CSS hierarchy of the WinCredit theming architecture",
-            caption: "Slides snap as you scroll — keyboard and touch, no JS.",
-          },
-          {
-            image: galleryDemoDeprecated,
-            alt: "Deprecated mode of the WinCredit component library",
-            caption: "The next slide peeks in as the scroll affordance.",
-          },
-          {
-            image: galleryDemoAudit,
-            alt: "Layout inconsistencies found in the WinCredit visual audit",
-            caption: "Each slide is a Figure — same tokens, same caption logic.",
-          },
-        ]}
-      />
-    </ComponentDoc>
-
-    <ComponentDoc
-      meta={themePanelMeta}
-      tokens={flattenTokens(themePanelTokens)}
-    >
-      <ThemePanel client:visible />
-    </ComponentDoc>
-
-    <ComponentDoc
-      meta={tokenInspectorMeta}
-      tokens={flattenTokens(tokenInspectorTokens)}
-    >
-      <token-inspector tiers={JSON.stringify(tiers)}></token-inspector>
-      <p class="system__note">
-        Toggle, then move the cursor (or tab) across this page — every
-        element reveals the token custom properties that style it.
-      </p>
-    </ComponentDoc>
+    </div>
   </section>
 
   <section class="system__section" aria-labelledby="ai-heading">
@@ -380,13 +550,13 @@ const tokenVarCount =
     <div class="prose system__case">
       <h3>Problem</h3>
       <p>
-        AI-assisted development has a failure mode that code review is bad
-        at catching: an assistant references a token that does not exist.
-        The CSS compiles, the custom property resolves to nothing, and a
-        style silently disappears. The same assistant will hardcode a hex
-        value under deadline pressure, or rebuild a component that already
-        exists two files away. Prose rules — &ldquo;components never consume
-        primitives&rdquo; — prevent none of this. They rely on every
+        AI-assisted development has a failure mode that code review is bad at
+        catching. An assistant references a token that does not exist: the
+        CSS compiles, the custom property resolves to nothing, and a style
+        silently disappears. The same assistant will hardcode a hex value
+        under deadline pressure, or rebuild a component that already exists
+        two files away. Prose rules like &ldquo;components never consume
+        primitives&rdquo; prevent none of this. They rely on every
         contributor, human or machine, reading and remembering them.
       </p>
       <p>
@@ -397,8 +567,8 @@ const tokenVarCount =
 
       <h3>Approach</h3>
       <p>
-        Treat the design system as a data structure that can be queried and
-        checked, not just text to interpret — Cristian Morales
+        Treat the design system as data that can be queried and checked, not
+        just text to interpret. This follows Cristian Morales
         Achiardi&rsquo;s{" "}
         <a
           href="https://www.designsystemscollective.com/building-an-ai-ready-design-system-35e709f54edf"
@@ -412,35 +582,95 @@ const tokenVarCount =
         <strong>Executable governance.</strong> An auditor script encodes
         eleven rules in three groups: token hierarchy (primitives reference
         nothing, semantic references primitives, component references
-        semantic, every reference resolves), authored CSS (no color
-        literals, no px beyond hairlines, every custom property exists,
-        components never consume primitives, BEM blocks match file names)
-        and metadata (every component carries one, none is orphaned). It
-        runs inside <code>npm run build</code> — a violation is a failed
-        build, not a review comment.
+        semantic, every reference resolves), authored CSS (no color literals,
+        no px beyond hairlines, every custom property exists, components
+        never consume primitives, BEM blocks match file names) and metadata
+        (every component carries one, none is orphaned). It runs
+        inside <code>npm run build</code>. A violation is a failed build, not a
+        review comment.
       </p>
       <p>
         <strong>Component metadata.</strong> Every component ships a
         co-located JSON file holding the decisions that usually live in
         heads: use cases, anti-patterns with reasons and alternatives,
-        selection criteria, consumed token prefixes, accessibility notes.
-        AI tooling queries these files before creating or changing anything
-        — extending an existing component beats building a new one.
+        selection criteria, consumed token prefixes, accessibility notes. AI
+        tooling reads these files before creating or changing anything.
+        Extending an existing component beats building a new one.
       </p>
       <p>
         <strong>Deliberate restraint.</strong> The larger machinery of
-        AI-ready systems — dependency indexes, adoption reports — is
-        documented as growth triggers, not built ahead of need. At nine
-        components a dependency graph is trivia; maintaining it would be
-        pure staleness risk.
+        AI-ready systems, like dependency indexes and adoption reports, is
+        documented as growth triggers instead of built ahead of need. At nine
+        components a dependency graph is trivia; maintaining it would be pure
+        staleness risk.
       </p>
+    </div>
 
+    <figure class="system__diagram">
+      <div class="system__diagram-scroll">
+        <svg
+          viewBox="0 0 760 280"
+          role="img"
+          aria-labelledby="guardrail-title guardrail-desc"
+        >
+          <title id="guardrail-title">Guardrail loop</title>
+          <desc id="guardrail-desc">
+            A contributor, human or Claude, reads the component metadata
+            before changing anything. Every change runs through audit, tests
+            and contrast proof. Passing changes ship; violations come back
+            with file and rule.
+          </desc>
+          <defs>
+            <marker
+              id="guardrail-arrow"
+              viewBox="0 0 8 8"
+              refX="7"
+              refY="4"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0 L8 4 L0 8 z" class="system__diagram-arrow"></path>
+            </marker>
+          </defs>
+
+          <rect x="8" y="84" width="184" height="56" class="system__diagram-node"></rect>
+          <text x="100" y="107" font-size="13" text-anchor="middle" class="system__diagram-label">contributor</text>
+          <text x="100" y="125" font-size="11" text-anchor="middle" class="system__diagram-label--muted">human or Claude</text>
+
+          <polyline points="100,84 100,52 264,52" class="system__diagram-edge" marker-end="url(#guardrail-arrow)"></polyline>
+          <text x="130" y="44" font-size="11" class="system__diagram-label--faint">reads first</text>
+          <rect x="272" y="24" width="280" height="56" class="system__diagram-node"></rect>
+          <text x="412" y="47" font-size="13" text-anchor="middle" class="system__diagram-label">*.metadata.json</text>
+          <text x="412" y="65" font-size="11" text-anchor="middle" class="system__diagram-label--muted">use cases · anti-patterns · tokens</text>
+
+          <polyline points="100,140 100,208 264,208" class="system__diagram-edge" marker-end="url(#guardrail-arrow)"></polyline>
+          <text x="130" y="200" font-size="11" class="system__diagram-label--faint">every change</text>
+          <rect x="272" y="180" width="280" height="56" class="system__diagram-node--accent"></rect>
+          <text x="412" y="203" font-size="13" text-anchor="middle" class="system__diagram-label--on-accent">audit · tests · contrast proof</text>
+          <text x="412" y="221" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">runs on every build</text>
+
+          <line x1="552" y1="208" x2="592" y2="208" class="system__diagram-edge" marker-end="url(#guardrail-arrow)"></line>
+          <rect x="600" y="180" width="152" height="56" class="system__diagram-node"></rect>
+          <text x="676" y="212" font-size="13" text-anchor="middle" class="system__diagram-label">build ships</text>
+
+          <polyline points="412,236 412,262 40,262 40,148" class="system__diagram-edge system__diagram-edge--dashed" marker-end="url(#guardrail-arrow)"></polyline>
+          <text x="230" y="254" font-size="11" text-anchor="middle" class="system__diagram-label--faint">violations come back with file and rule</text>
+        </svg>
+      </div>
+      <figcaption class="system__note">
+        The loop every change goes through, whether a human or Claude wrote
+        it.
+      </figcaption>
+    </figure>
+
+    <div class="prose system__case">
       <h3>Decisions</h3>
       <p>
         <strong>One source for humans and machines.</strong> The component
         docs above are rendered from the same metadata files the tooling
-        queries. There is no second, hand-written documentation that could
-        drift — the docs <em>are</em> the data.
+        reads. There is no second, hand-written documentation that could
+        drift. The docs <em>are</em> the data.
       </p>
       <p>
         <strong>Metadata lives next to the component.</strong> A co-located
@@ -450,14 +680,14 @@ const tokenVarCount =
       <p>
         <strong>The pipeline is portable.</strong> Build, contrast proof and
         auditor read their paths from one config file. When a second project
-        adopts the token layer, the governance moves with it unchanged —
-        the rules are part of the system, not of this site.
+        adopts the token layer, the governance moves with it unchanged. The
+        rules belong to the system, not to this site.
       </p>
 
       <h3>Outcome</h3>
       <p>
-        The auditor&rsquo;s first run — against a codebase written under the
-        prose version of these exact rules — found 14 violations: six
+        The auditor&rsquo;s first run, against a codebase written under the
+        prose version of these exact rules, found 14 violations: six
         primitive-token usages across five components, plus the then-missing
         metadata files.
       </p>
@@ -471,15 +701,150 @@ src/components/Button.astro
          components consume component/semantic tokens only
 …</code></pre>
       <p>
-        The rules had existed as prose the whole time; the violations
-        shipped anyway. Two new semantic tokens fixed all six, and since
-        then the invariants hold by construction: every build proves
-        contrast for all 360 hues and all eleven rules before a single page
-        renders.
+        The rules had existed as prose the whole time; the violations shipped
+        anyway. Two new semantic tokens fixed all six. Since then the
+        invariants hold by construction: every build proves contrast for all
+        360 hues and all eleven rules before a single page renders.
       </p>
     </div>
   </section>
+
+  <section class="system__section" aria-labelledby="influences-heading">
+    <h2 id="influences-heading">Influences</h2>
+    <p class="system__note">
+      This system stands on published thinking. These sources shaped it the
+      most.
+    </p>
+    <ul class="system__influences">
+      <li class="system__influence">
+        <a href="https://atomicdesign.bradfrost.com/" rel="external">
+          Brad Frost, Atomic Design
+        </a>
+        <p>
+          The idea of building in tiers that compose. The three token tiers
+          follow the same logic: small, meaningless parts gain meaning as
+          they combine.
+        </p>
+      </li>
+      <li class="system__influence">
+        <a href="https://www.designtokens.org/" rel="external">
+          Design Tokens Community Group
+        </a>
+        <p>
+          The DTCG format every token file uses. A standard format means the
+          tokens outlive any single tool.
+        </p>
+      </li>
+      <li class="system__influence">
+        <a href="https://styledictionary.com/" rel="external">
+          Style Dictionary
+        </a>
+        <p>
+          The build step that compiles the token JSON into CSS custom
+          properties, wired to one config file so the pipeline stays
+          portable.
+        </p>
+      </li>
+      <li class="system__influence">
+        <a
+          href="https://www.designsystemscollective.com/building-an-ai-ready-design-system-35e709f54edf"
+          rel="external"
+        >
+          Cristian Morales Achiardi, Building an AI-ready design system
+        </a>
+        <p>
+          The blueprint for the machine-readable layer: governance as code
+          and component metadata as the single source for humans and tools.
+        </p>
+      </li>
+      <li class="system__influence">
+        <a href="https://zeroheight.com/" rel="external">zeroheight</a>
+        <p>
+          The benchmark for design system documentation. This page borrows
+          the ambition but generates its docs from metadata instead of
+          writing them by hand.
+        </p>
+      </li>
+    </ul>
+  </section>
 </BaseLayout>
+
+<script>
+  // Progressive enhancement: the component reference becomes a vertical
+  // tab interface. Without JS the nav is a list of jump links and all
+  // docs stay visible in document order.
+  const root = document.querySelector<HTMLElement>("[data-component-tabs]");
+  if (root) {
+    const list = root.querySelector<HTMLElement>(".system__component-list");
+    const tabs = [
+      ...root.querySelectorAll<HTMLAnchorElement>(".system__component-link"),
+    ];
+    const panels = tabs
+      .map((tab) => document.getElementById(tab.hash.slice(1)))
+      .filter((panel): panel is HTMLElement => panel !== null);
+
+    if (list && panels.length === tabs.length && tabs.length > 0) {
+      list.setAttribute("role", "tablist");
+      for (const item of list.querySelectorAll("li")) {
+        item.setAttribute("role", "presentation");
+      }
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("role", "tab");
+        tab.id = `${panels[i].id}-tab`;
+        tab.setAttribute("aria-controls", panels[i].id);
+        panels[i].setAttribute("role", "tabpanel");
+        panels[i].setAttribute("aria-labelledby", tab.id);
+        panels[i].tabIndex = 0;
+      });
+
+      const select = (index: number, focus = false) => {
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels[i].hidden = !active;
+        });
+        if (focus) tabs[index].focus();
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", (event) => {
+          event.preventDefault();
+          select(i);
+          history.replaceState(null, "", tab.hash);
+        });
+      });
+
+      list.addEventListener("keydown", (event) => {
+        const current = tabs.indexOf(
+          document.activeElement as HTMLAnchorElement,
+        );
+        if (current === -1) return;
+        const last = tabs.length - 1;
+        let next: number | null = null;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          next = current === last ? 0 : current + 1;
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          next = current === 0 ? last : current - 1;
+        } else if (event.key === "Home") {
+          next = 0;
+        } else if (event.key === "End") {
+          next = last;
+        }
+        if (next !== null) {
+          event.preventDefault();
+          select(next, true);
+        }
+      });
+
+      const fromHash = panels.findIndex(
+        (panel) => `#${panel.id}` === location.hash,
+      );
+      select(fromHash === -1 ? 0 : fromHash);
+      root.dataset.enhanced = "true";
+    }
+  }
+</script>
 
 <style>
   .system__lead {
@@ -487,6 +852,11 @@ src/components/Button.astro
     max-width: 65ch;
     font-size: var(--typography-lead-size);
     color: var(--color-text-secondary);
+  }
+
+  .system__lead--secondary {
+    margin-block-start: var(--space-stack-sm);
+    font-size: inherit;
   }
 
   .system__case {
@@ -561,6 +931,177 @@ src/components/Button.astro
     margin-block-start: var(--space-stack-md);
   }
 
+  /* Architecture diagrams: flat SVG on token colors. Wide content scrolls
+     inside its own container instead of squeezing the drawing. */
+  .system__diagram {
+    margin-block-start: var(--space-stack-md);
+    margin-block-end: var(--space-stack-md);
+  }
+
+  .system__diagram-scroll {
+    overflow-x: auto;
+  }
+
+  .system__diagram svg {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 44rem;
+    block-size: auto;
+  }
+
+  .system__diagram figcaption {
+    margin-block-start: var(--space-stack-xs);
+    font-size: var(--typography-label-size);
+  }
+
+  .system__diagram-node {
+    fill: var(--color-surface-sunken);
+    stroke: var(--color-border-default);
+  }
+
+  .system__diagram-node--accent {
+    fill: var(--color-surface-accent);
+  }
+
+  .system__diagram-group {
+    fill: none;
+    stroke: var(--color-border-default);
+    stroke-dasharray: 4 4;
+  }
+
+  .system__diagram-edge {
+    fill: none;
+    stroke: var(--color-border-strong);
+  }
+
+  .system__diagram-edge--dashed {
+    stroke-dasharray: 4 4;
+  }
+
+  .system__diagram-arrow {
+    fill: var(--color-border-strong);
+  }
+
+  .system__diagram-label,
+  .system__diagram-label--muted,
+  .system__diagram-label--faint,
+  .system__diagram-label--on-accent {
+    font-family: var(--typography-label-family);
+  }
+
+  .system__diagram-label {
+    fill: var(--color-text-primary);
+  }
+
+  .system__diagram-label--muted {
+    fill: var(--color-text-secondary);
+  }
+
+  .system__diagram-label--faint {
+    fill: var(--color-text-muted);
+  }
+
+  .system__diagram-label--on-accent {
+    fill: var(--color-text-on-accent);
+  }
+
+  /* Component reference: vertical tabs on wide screens, a scrollable
+     horizontal strip on narrow ones. Without JS all panels stay visible
+     and the links jump to them. */
+  .system__components {
+    display: grid;
+    gap: var(--space-stack-md);
+    align-items: start;
+    margin-block-start: var(--space-stack-md);
+  }
+
+  .system__component-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--space-stack-xs);
+    display: flex;
+    gap: var(--space-inline-xs);
+    overflow-x: auto;
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  .system__component-link {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-inset-xs) var(--space-inset-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .system__component-name {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    color: var(--color-text-secondary);
+  }
+
+  .system__component-renderer {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--color-text-muted);
+  }
+
+  .system__component-link:hover .system__component-name {
+    color: var(--color-text-primary);
+  }
+
+  .system__component-link[aria-selected="true"] {
+    background: var(--color-surface-sunken);
+  }
+
+  .system__component-link[aria-selected="true"] .system__component-name {
+    color: var(--color-text-primary);
+  }
+
+  .system__component-panel > :global(.component-doc) {
+    margin-block-start: 0;
+  }
+
+  /* Un-enhanced only: separate the stacked docs. */
+  [data-component-tabs]:not([data-enhanced])
+    .system__component-panel
+    + .system__component-panel {
+    margin-block-start: var(--space-stack-lg);
+    padding-block-start: var(--space-stack-md);
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
+  @media (min-width: 60rem) {
+    .system__components {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      column-gap: var(--space-inline-xl);
+    }
+
+    .system__component-nav {
+      position: sticky;
+      inset-block-start: var(--space-stack-md);
+    }
+
+    .system__component-list {
+      flex-direction: column;
+      gap: 0;
+      overflow: visible;
+      padding: 0;
+      border-block-end: none;
+      border-inline-start: 1px solid var(--color-border-default);
+    }
+
+    .system__component-link {
+      border-inline-start: 2px solid transparent;
+      margin-inline-start: -1px;
+      white-space: normal;
+    }
+
+    .system__component-link[aria-selected="true"] {
+      border-inline-start-color: var(--color-interactive-default);
+    }
+  }
+
   .system__accordion-demo {
     inline-size: 100%;
   }
@@ -582,5 +1123,28 @@ src/components/Button.astro
     margin: 0;
     padding: 0;
     inline-size: 100%;
+  }
+
+  /* Influences: the same indexed-row rhythm as the decisions list. */
+  .system__influences {
+    list-style: none;
+    margin: var(--space-stack-md) 0 0;
+    padding: 0;
+    max-width: 72ch;
+  }
+
+  .system__influence {
+    padding-block: var(--space-stack-md);
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
+  .system__influence:last-child {
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  .system__influence p {
+    max-width: 60ch;
+    margin-block-start: var(--space-stack-xs);
+    color: var(--color-text-secondary);
   }
 </style>

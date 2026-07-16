@@ -7,7 +7,7 @@
   "usage": {
     "useCases": [
       "Captioned images in authored pages (/system, /about)",
-      "Markdown case studies use the ![image] + *caption* pattern — rehype-figure converts it to the same markup"
+      "Markdown case studies use the ![image] + *caption* pattern; rehype-figure converts it to the same markup"
     ],
     "antiPatterns": [
       {
@@ -17,7 +17,7 @@
       },
       {
         "scenario": "Meaningful image with empty alt inside a Figure",
-        "reason": "The caption does not replace alt text — they serve different audiences.",
+        "reason": "The caption does not replace alt text; they serve different audiences.",
         "alternative": "Alt text for content, caption for commentary."
       }
     ]
@@ -25,6 +25,6 @@
   "tokenPrefixes": ["figure"],
   "a11y": [
     "Real <figure>/<figcaption> association, no ARIA needed",
-    "Caption is supplementary — images keep their own alt text"
+    "Caption is supplementary; images keep their own alt text"
   ]
 }

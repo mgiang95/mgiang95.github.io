@@ -1,11 +1,11 @@
 {
   "name": "TimelineItem",
-  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education — system-coded, not decorative.",
+  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
-    { "name": "work", "use": "Employment stations — filled accent square." },
-    { "name": "education", "use": "Degrees and studies — outlined accent square." }
+    { "name": "work", "use": "Employment stations: filled accent square." },
+    { "name": "education", "use": "Degrees and studies: outlined accent square." }
   ],
   "usage": {
     "useCases": [

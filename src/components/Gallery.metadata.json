@@ -1,15 +1,15 @@
 {
   "name": "Gallery",
-  "description": "Horizontal scroll-snap strip of captioned figures. Pure CSS overflow + scroll-snap — keyboard and touch scrolling come from the browser, zero JS. The next slide peeks in as the scroll affordance.",
+  "description": "Horizontal scroll-snap strip of captioned figures. Pure CSS overflow and scroll-snap: keyboard and touch scrolling come from the browser, zero JS. The next slide peeks in as the scroll affordance.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
-    { "name": "default", "use": "Uniform slide width (85%) — screenshot strips in case studies." },
-    { "name": "filmstrip", "use": "Uniform height, natural widths, proximity snapping (browsing, not paging) — editorial photo band for a full-bleed wrapper (About: Off screen). Captions wrap at the photo's edge." }
+    { "name": "default", "use": "Uniform slide width (85%) for screenshot strips in case studies." },
+    { "name": "filmstrip", "use": "Uniform height, natural widths, proximity snapping (browsing, not paging): editorial photo band for a full-bleed wrapper (About: Off screen). Captions wrap at the photo's edge." }
   ],
   "usage": {
     "useCases": [
-      "Screenshot strips in case studies — via the optional `gallery` field in the projects frontmatter",
+      "Screenshot strips in case studies, via the optional `gallery` field in the projects frontmatter",
       "Any horizontal series of captioned figures that should not stack vertically"
     ],
     "antiPatterns": [
@@ -28,7 +28,7 @@
   "tokenPrefixes": ["gallery"],
   "a11y": [
     "Scroll region with role=region and an aria-label naming the set",
-    "The track is keyboard-focusable (tabindex=0) — arrow keys scroll, CSS snap aligns",
+    "The track is keyboard-focusable (tabindex=0): arrow keys scroll, CSS snap aligns",
     "List semantics: slides are <li> with Figure/figcaption inside",
     "scroll-behavior: smooth sits behind the global prefers-reduced-motion reset"
   ]

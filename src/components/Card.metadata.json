@@ -12,7 +12,7 @@
     "antiPatterns": [
       {
         "scenario": "Card inside Card",
-        "reason": "Nested raised surfaces flatten the elevation logic — raised on raised means nothing.",
+        "reason": "Nested raised surfaces flatten the elevation logic: raised on raised means nothing.",
         "alternative": "Structure the inner content with spacing tokens instead."
       },
       {
