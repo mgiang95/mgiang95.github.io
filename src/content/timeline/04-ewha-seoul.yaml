@@ -1,4 +1,4 @@
-version: "3.2"
+version: "3.3"
 order: 4
 type: education
 title: Semester Abroad
@@ -7,5 +7,6 @@ location: Seoul, KR
 country: sko
 dateStart: 2022-08-01
 dateEnd: 2022-12-31
-highlights:
+facts:
   - "Focus: Korean Language II (GPA 3.3 / 4.3)"
+highlights: []

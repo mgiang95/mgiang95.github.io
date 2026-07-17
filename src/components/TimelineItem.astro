@@ -2,9 +2,11 @@
 /**
  * TimelineItem — one entry of the CV timeline. The square marker on the
  * vertical line encodes the entry type: filled = work, outlined = education
- * (system-coded, not decorative). The period sits right-aligned on the
- * title line on wide screens and drops below it on narrow ones. Consumes
- * only `timeline.*` component tokens plus semantic text/typography tokens.
+ * (system-coded, not decorative). The period leads the entry as a mono
+ * eyebrow line next to the marker: chronology is the first read signal.
+ * Facts (grades, focus areas) render as quiet mono lines, keeping the
+ * chevron list in the slot for real achievements. Consumes only
+ * `timeline.*` component tokens plus semantic text/typography tokens.
  */
 interface Props {
   /** Role or degree, e.g. "Design System Engineer". */
@@ -15,22 +17,22 @@ interface Props {
   period: string;
   /** Supplementary period note, e.g. an earlier internship at the same place. */
   note?: string;
+  /** Data lines (grade, focus) — metadata, not achievements. */
+  facts?: string[];
   /** Entry type; drives the marker coding and the page-level filter. */
   type?: "work" | "education";
 }
 
-const { title, meta, period, note, type = "work" } = Astro.props;
+const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
 ---
 
 <li class={`timeline-item timeline-item--${type}`}>
   <span class="timeline-item__marker" aria-hidden="true"></span>
   <div class="timeline-item__content">
-    <div class="timeline-item__head">
-      <h3 class="timeline-item__title">{title}</h3>
-      <p class="timeline-item__period">{period}</p>
-    </div>
+    <p class="timeline-item__period">{period}{note && ` · ${note}`}</p>
+    <h3 class="timeline-item__title">{title}</h3>
     <p class="timeline-item__meta">{meta}</p>
-    {note && <p class="timeline-item__note">{note}</p>}
+    {facts.map((fact) => <p class="timeline-item__fact">{fact}</p>)}
     <div class="timeline-item__body">
       <slot />
     </div>
@@ -67,28 +69,20 @@ const { title, meta, period, note, type = "work" } = Astro.props;
     inline-size: var(--timeline-marker-size);
     block-size: var(--timeline-marker-size);
     background: var(--timeline-marker-background);
-    /* Optical alignment: centers the marker on the title's first line
-       (heading-sm line box minus marker size, halved). */
-    margin-block-start: calc(var(--space-stack-xs) / 2);
+    /* Optical alignment: centers the marker on the period line box
+       (label size × label line height), independent of density. */
+    margin-block-start: calc(
+      (
+          var(--typography-label-size) * var(--typography-label-line-height) -
+            var(--timeline-marker-size)
+        ) / 2
+    );
   }
 
   /* Education: outlined square — same color, different fill. */
   .timeline-item--education .timeline-item__marker {
     background: var(--color-surface-default);
     border: 2px solid var(--timeline-marker-background);
-  }
-
-  .timeline-item__head {
-    display: grid;
-    row-gap: var(--space-stack-xs);
-  }
-
-  @media (min-width: 48rem) {
-    .timeline-item__head {
-      grid-template-columns: minmax(0, 1fr) auto;
-      column-gap: var(--space-inline-lg);
-      align-items: baseline;
-    }
   }
 
   .timeline-item__title {
@@ -100,10 +94,11 @@ const { title, meta, period, note, type = "work" } = Astro.props;
   }
 
   .timeline-item__period,
-  .timeline-item__note {
+  .timeline-item__fact {
     color: var(--color-text-muted);
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
+    line-height: var(--typography-label-line-height);
   }
 
   .timeline-item__body {

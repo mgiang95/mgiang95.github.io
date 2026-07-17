@@ -1,4 +1,4 @@
-version: "1.1"
+version: "1.2"
 order: 8
 type: education
 title: Semester Abroad
@@ -7,5 +7,6 @@ location: Memphis, US
 country: usa
 dateStart: 2018-01-01
 dateEnd: 2018-05-31
-highlights:
+facts:
   - "Focus: Marketing and Graphic Design (GPA 4.0 / 4.0)"
+highlights: []

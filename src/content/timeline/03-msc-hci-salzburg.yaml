@@ -1,4 +1,4 @@
-version: "3.0"
+version: "3.1"
 order: 3
 type: education
 title: M. Sc. Human-Computer Interaction
@@ -7,6 +7,7 @@ location: Salzburg, AT
 country: aut
 dateStart: 2020-10-01
 dateEnd: 2023-03-31
-highlights:
+facts:
   - "Grade: 1.3 (pass with distinction) · Master's thesis: 1.0"
   - "Focus: Interaction Design, User Research and Project Management"
+highlights: []

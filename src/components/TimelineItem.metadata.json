@@ -1,6 +1,6 @@
 {
   "name": "TimelineItem",
-  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative. The period sits right-aligned on the title line (wide screens); an optional note carries supplementary period facts such as an earlier internship.",
+  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative. The period leads the entry as a mono eyebrow line on the marker's axis — chronology as the first read signal; an optional note carries supplementary period facts such as an earlier internship. Facts (grade, focus) render as quiet mono lines; the slot is reserved for real achievements.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
@@ -17,12 +17,17 @@
         "scenario": "Using TimelineItem outside a <ul>/<ol>",
         "reason": "It renders an <li>; loose list items break document semantics.",
         "alternative": "Wrap entries in a list element (see /about)."
+      },
+      {
+        "scenario": "Putting grades or focus areas into the slotted highlight list",
+        "reason": "Data lines are metadata, not achievements; as bullets they add noise.",
+        "alternative": "Pass them via the facts prop — they render as quiet mono lines."
       }
     ]
   },
   "tokenPrefixes": ["timeline"],
   "a11y": [
     "Marker is aria-hidden; all information is carried by text",
-    "Title, period, meta and note are separate text nodes, readable in order"
+    "Period, title, meta and facts are separate text nodes, readable in order"
   ]
 }

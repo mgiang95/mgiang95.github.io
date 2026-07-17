@@ -132,6 +132,7 @@ function formatPeriod(start: Date, end: Date | null): string {
             meta={`${entry.data.institution} · ${entry.data.location}`}
             period={formatPeriod(entry.data.dateStart, entry.data.dateEnd)}
             note={entry.data.note}
+            facts={entry.data.facts}
             type={entry.data.type}
           >
             {entry.data.highlights.length > 0 && (

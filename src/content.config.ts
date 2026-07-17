@@ -66,6 +66,8 @@ const timeline = defineCollection({
     dateStart: z.date(),
     dateEnd: z.date().nullable(),
     note: z.string().optional(),
+    /** Data lines (grade, focus) — rendered as quiet mono lines, not bullets. */
+    facts: z.array(z.string()).default([]),
     // Markdown strings; may contain internal links to /projects/[slug]
     highlights: z.array(z.string()),
   }),
