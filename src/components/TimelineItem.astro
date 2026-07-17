@@ -48,6 +48,10 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
     list-style: none;
     position: relative;
     padding-block-end: var(--space-stack-lg);
+    /* Half step between the head lines: a full stack-xs pulls the
+       date/title/meta group apart; the half step separates without
+       breaking the unit. */
+    --head-gap: calc(var(--space-stack-xs) / 2);
     /* Marker offset: skip the period eyebrow line and the title's top
        margin, then center on the title's line box. The squint test pairs
        the square with the heaviest element — the title — so that is the
@@ -55,7 +59,7 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
        so the alignment holds in every density. */
     --marker-offset: calc(
       var(--typography-label-size) * var(--typography-label-line-height) +
-        var(--space-stack-xs) +
+        var(--head-gap) +
         (
           var(--typography-heading-sm-size) *
             var(--typography-heading-sm-line-height) -
@@ -103,12 +107,12 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
     /* Explicit: the marker offset calc above depends on this line box
        and on this margin. */
     line-height: var(--typography-heading-sm-line-height);
-    margin-block-start: var(--space-stack-xs);
+    margin-block-start: var(--head-gap);
   }
 
   .timeline-item__meta {
     color: var(--color-text-secondary);
-    margin-block-start: var(--space-stack-xs);
+    margin-block-start: var(--head-gap);
   }
 
   .timeline-item__period,
