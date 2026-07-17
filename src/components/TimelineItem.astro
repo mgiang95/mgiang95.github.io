@@ -48,11 +48,14 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
     list-style: none;
     position: relative;
     padding-block-end: var(--space-stack-lg);
-    /* Marker offset: skip the period eyebrow line, then center on the
-       title's line box. The squint test pairs the square with the
-       heaviest element — the title — so that is the alignment target. */
+    /* Marker offset: skip the period eyebrow line and the title's top
+       margin, then center on the title's line box. The squint test pairs
+       the square with the heaviest element — the title — so that is the
+       alignment target. Uses the same tokens as the head spacing below,
+       so the alignment holds in every density. */
     --marker-offset: calc(
       var(--typography-label-size) * var(--typography-label-line-height) +
+        var(--space-stack-xs) +
         (
           var(--typography-heading-sm-size) *
             var(--typography-heading-sm-line-height) -
@@ -97,12 +100,15 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
 
   .timeline-item__title {
     font-size: var(--typography-heading-sm-size);
-    /* Explicit: the marker offset calc above depends on this line box. */
+    /* Explicit: the marker offset calc above depends on this line box
+       and on this margin. */
     line-height: var(--typography-heading-sm-line-height);
+    margin-block-start: var(--space-stack-xs);
   }
 
   .timeline-item__meta {
     color: var(--color-text-secondary);
+    margin-block-start: var(--space-stack-xs);
   }
 
   .timeline-item__period,
