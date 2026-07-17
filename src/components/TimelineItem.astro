@@ -3,7 +3,8 @@
  * TimelineItem — one entry of the CV timeline. The square marker on the
  * vertical line encodes the entry type: filled = work, outlined = education
  * (system-coded, not decorative). The period leads the entry as a mono
- * eyebrow line next to the marker: chronology is the first read signal.
+ * eyebrow line; the marker aligns with the title line below it — the
+ * squint test pairs the square with the heaviest element on the page.
  * Facts (grades, focus areas) render as quiet mono lines, keeping the
  * chevron list in the slot for real achievements. Consumes only
  * `timeline.*` component tokens plus semantic text/typography tokens.
@@ -47,6 +48,17 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
     list-style: none;
     position: relative;
     padding-block-end: var(--space-stack-lg);
+    /* Marker offset: skip the period eyebrow line, then center on the
+       title's line box. The squint test pairs the square with the
+       heaviest element — the title — so that is the alignment target. */
+    --marker-offset: calc(
+      var(--typography-label-size) * var(--typography-label-line-height) +
+        (
+          var(--typography-heading-sm-size) *
+            var(--typography-heading-sm-line-height) -
+            var(--timeline-marker-size)
+        ) / 2
+    );
   }
 
   /* Vertical line through the marker column. */
@@ -58,9 +70,14 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
     border-inline-start: 1px solid var(--timeline-line-color);
   }
 
+  /* The timeline starts at the first marker, not above it. */
+  .timeline-item:first-child::before {
+    inset-block-start: var(--marker-offset);
+  }
+
   .timeline-item:last-child::before {
     inset-block-end: auto;
-    height: var(--timeline-marker-size);
+    height: calc(var(--marker-offset) + var(--timeline-marker-size));
   }
 
   .timeline-item__marker {
@@ -69,14 +86,7 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
     inline-size: var(--timeline-marker-size);
     block-size: var(--timeline-marker-size);
     background: var(--timeline-marker-background);
-    /* Optical alignment: centers the marker on the period line box
-       (label size × label line height), independent of density. */
-    margin-block-start: calc(
-      (
-          var(--typography-label-size) * var(--typography-label-line-height) -
-            var(--timeline-marker-size)
-        ) / 2
-    );
+    margin-block-start: var(--marker-offset);
   }
 
   /* Education: outlined square — same color, different fill. */
@@ -87,6 +97,8 @@ const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
 
   .timeline-item__title {
     font-size: var(--typography-heading-sm-size);
+    /* Explicit: the marker offset calc above depends on this line box. */
+    line-height: var(--typography-heading-sm-line-height);
   }
 
   .timeline-item__meta {

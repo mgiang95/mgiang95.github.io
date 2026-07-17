@@ -24,7 +24,12 @@
     },
     "heading-sm": {
       "$description": "Compact headings inside components (card titles, timeline entries).",
-      "size": { "$value": "{font.size.500}", "$type": "dimension" }
+      "size": { "$value": "{font.size.500}", "$type": "dimension" },
+      "line-height": {
+        "$value": "{font.line-height.tight}",
+        "$type": "number",
+        "$description": "Tight heading leading; also the basis for optical marker alignment."
+      }
     },
     "heading-lg": {
       "$description": "Large editorial headings inside components (project index rows). Fluid via the display steps of the scale.",

@@ -1,6 +1,6 @@
 {
   "name": "TimelineItem",
-  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative. The period leads the entry as a mono eyebrow line on the marker's axis — chronology as the first read signal; an optional note carries supplementary period facts such as an earlier internship. Facts (grade, focus) render as quiet mono lines; the slot is reserved for real achievements.",
+  "description": "One entry of the CV timeline. The square marker on the vertical line encodes the entry type: filled = work, outlined = education. System-coded, not decorative. The period leads the entry as a mono eyebrow line; the marker aligns with the title line below it, so square and heading share one optical axis. An optional note carries supplementary period facts such as an earlier internship. Facts (grade, focus) render as quiet mono lines; the slot is reserved for real achievements.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
