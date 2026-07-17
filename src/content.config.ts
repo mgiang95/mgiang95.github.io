@@ -82,7 +82,6 @@ const certifications = defineCollection({
     issuer: z.string(),
     date: z.string(), // YYYY-MM
     url: z.string().url().optional(),
-    emoji: z.string().optional(),
     description: z.string().optional(),
   }),
 });

@@ -156,6 +156,25 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   <section class="about__certs" aria-labelledby="certs-heading">
     <h2 id="certs-heading">Certifications &amp; awards</h2>
+    <fieldset class="about__filter about__certs-filter">
+      <legend class="about__filter-legend">Show</legend>
+      <label class="about__filter-option">
+        <input type="radio" name="certs-filter" id="certs-filter-all" checked />
+        All
+      </label>
+      <label class="about__filter-option">
+        <input type="radio" name="certs-filter" id="certs-filter-certification" />
+        Certifications
+      </label>
+      <label class="about__filter-option">
+        <input type="radio" name="certs-filter" id="certs-filter-award" />
+        Awards
+      </label>
+      <label class="about__filter-option">
+        <input type="radio" name="certs-filter" id="certs-filter-scholarship" />
+        Scholarships
+      </label>
+    </fieldset>
     <div class="about__certs-scroll">
       <table class="about__certs-table">
         <thead>
@@ -169,7 +188,7 @@ function formatPeriod(start: Date, end: Date | null): string {
         <tbody>
           {
             certifications.map(({ data }) => (
-              <tr>
+              <tr class={`about__certs-row about__certs-row--${data.type}`}>
                 <td class="about__certs-date">{formatDate(data.date)}</td>
                 <td class="about__certs-type">{data.type}</td>
                 <td>
@@ -364,6 +383,20 @@ function formatPeriod(start: Date, end: Date | null): string {
     display: none;
   }
 
+  /* Same filter vocabulary for the certifications table. */
+  .about__certs-filter {
+    margin-block: var(--space-stack-md) 0;
+  }
+
+  .about__certs:has(#certs-filter-certification:checked)
+    .about__certs-row:not(.about__certs-row--certification),
+  .about__certs:has(#certs-filter-award:checked)
+    .about__certs-row:not(.about__certs-row--award),
+  .about__certs:has(#certs-filter-scholarship:checked)
+    .about__certs-row:not(.about__certs-row--scholarship) {
+    display: none;
+  }
+
   .about__timeline {
     list-style: none;
     margin: 0;
@@ -437,7 +470,9 @@ function formatPeriod(start: Date, end: Date | null): string {
   }
 
   .about__certs-description {
-    margin-block-start: var(--space-stack-xs);
+    /* Half step: a full stack-xs detaches the description from its title
+       (same optical rule as the timeline head). */
+    margin-block-start: calc(var(--space-stack-xs) / 2);
     max-width: 60ch;
     font-size: var(--font-size-200);
     color: var(--color-text-secondary);
