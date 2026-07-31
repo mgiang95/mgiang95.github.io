@@ -1,0 +1,37 @@
+{
+  "name": "Outro",
+  "description": "Closing contact field: a full-bleed accent surface with the brand mark cropped against its top edge, a headline, a lead and one contact row (mail address, GitHub, LinkedIn). The poster's field returns as the bookend, so every page ends the same way. Headline and lead are props; the contact row is fixed on purpose.",
+  "renderer": "astro",
+  "jsRequired": false,
+  "variants": [],
+  "usage": {
+    "useCases": [
+      "The last section of a page, after the content and before the site footer",
+      "Any page that should end with the same way to reach out (home, about)"
+    ],
+    "antiPatterns": [
+      {
+        "scenario": "Two of them on one page",
+        "reason": "The field is the bookend — a second one turns the closing gesture into a banner and doubles the accent surface.",
+        "alternative": "One per page, as the last section."
+      },
+      {
+        "scenario": "Different contact details per page",
+        "reason": "The row is the same everywhere by design; per-page addresses make the site look like several people.",
+        "alternative": "Change data/contact.json — every instance follows."
+      },
+      {
+        "scenario": "Inside a narrow column or a card",
+        "reason": "The field breaks out of the text column to the viewport edge; nested in a constrained container the bleed calculation goes wrong.",
+        "alternative": "Place it as a direct child of the page layout."
+      }
+    ]
+  },
+  "tokenPrefixes": ["outro", "cloud"],
+  "a11y": [
+    "Section labelled by its own headline; the id is generated per instance",
+    "The mail address is a real mailto link — the copy-to-clipboard upgrade in BaseLayout only applies on precise pointers and keeps the link as fallback",
+    "The mark is decorative and aria-hidden (Cloud), and hidden below 60rem where the field gets narrow",
+    "Text on the accent surface uses the proven text.on-accent pairing"
+  ]
+}

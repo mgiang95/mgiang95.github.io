@@ -4,9 +4,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ThemePanel from "../components/ThemePanel.tsx";
 import ProjectRow from "../components/ProjectRow.astro";
 import Cloud from "../components/Cloud.astro";
+import Outro from "../components/Outro.astro";
 import { ACCENT_RAMP_STEPS } from "../lib/tokens";
 import { tokenTiers } from "../lib/token-tiers";
-import contact from "../data/contact.json";
 
 const tiers = tokenTiers();
 
@@ -127,29 +127,7 @@ const more = (
     </div>
   </section>
 
-  <section class="outro" aria-labelledby="outro-heading">
-    <div class="outro__field">
-      <Cloud class="outro__cloud" />
-      <h2 class="outro__heading" id="outro-heading">
-        Interested in connecting?
-      </h2>
-      <p class="outro__lead">
-        I'd love to hear from you! Whether you have questions, or just feel like
-        saying hi, don't hesitate to reach out.
-      </p>
-      <div class="outro__actions">
-        <a
-          class="outro__email"
-          href={`mailto:${contact.email}`}
-          data-copy-email={contact.email}
-        >
-          <span data-contact-label>{contact.email}</span>
-        </a>
-        <a class="outro__link" href={contact.github}>GitHub</a>
-        <a class="outro__link" href={contact.linkedin}>LinkedIn</a>
-      </div>
-    </div>
-  </section>
+  <Outro />
 </BaseLayout>
 
 <script>
@@ -515,89 +493,4 @@ const more = (
     color: var(--color-text-secondary);
   }
 
-  /* Outro: the poster's accent field returns as the closing bookend. */
-  .outro {
-    margin-block-start: var(--space-stack-xl);
-  }
-
-  .outro__field {
-    position: relative;
-    overflow: hidden;
-    margin-inline: calc(50% - 50vw);
-    padding-block: var(--space-stack-xl);
-    padding-inline: calc(max(0px, 50vw - 36rem) + var(--space-inset-lg));
-    background: var(--color-surface-accent);
-    color: var(--color-text-on-accent);
-    display: grid;
-    gap: var(--space-stack-lg);
-    justify-items: start;
-  }
-
-  /* The bookend: the same mark, upright, cropped against the top edge instead
-     of the bottom — the poster's shape returns from the other side. */
-  .outro__cloud {
-    position: absolute;
-    z-index: 0;
-    inset-inline-end: -4vw;
-    inset-block-start: -22%;
-    inline-size: clamp(18rem, 40vw, 44rem);
-    aspect-ratio: 1668 / 1091;
-  }
-
-  @media (max-width: 60rem) {
-    .outro__cloud {
-      display: none;
-    }
-  }
-
-  .outro__heading,
-  .outro__actions {
-    position: relative;
-    z-index: 1;
-  }
-
-  .outro__heading {
-    font-size: var(--font-size-800);
-    font-stretch: 115%;
-    line-height: var(--font-line-height-tight);
-    max-width: 24ch;
-  }
-
-  .outro__lead {
-    max-width: 65ch;
-  }
-
-  .outro__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-inline-lg);
-  }
-
-  .outro__email {
-    font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    padding: var(--space-inset-xs) var(--space-inset-md);
-    border: 1px solid var(--color-text-on-accent);
-    color: var(--color-text-on-accent);
-    text-decoration: none;
-    transition:
-      background-color var(--motion-state-duration) var(--motion-state-easing),
-      color var(--motion-state-duration) var(--motion-state-easing);
-  }
-
-  .outro__email:hover {
-    background: var(--color-text-on-accent);
-    color: var(--color-surface-accent);
-  }
-
-  .outro__link {
-    font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    color: var(--color-text-on-accent);
-  }
-
-  .outro__link:hover {
-    color: var(--color-text-on-accent);
-  }
 </style>

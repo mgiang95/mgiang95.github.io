@@ -10,6 +10,7 @@ import Accordion from "../components/Accordion.astro";
 import Figure from "../components/Figure.astro";
 import Gallery from "../components/Gallery.astro";
 import Reel from "../components/Reel.astro";
+import Outro from "../components/Outro.astro";
 import TokenTable from "../components/TokenTable.astro";
 import ColorRamp from "../components/ColorRamp.astro";
 import figureDemoImage from "../assets/projects/BNI_DS-design_system_components.jpg";
@@ -34,6 +35,7 @@ import accordionTokens from "../../tokens/component/accordion.tokens.json";
 import figureTokens from "../../tokens/component/figure.tokens.json";
 import galleryTokens from "../../tokens/component/gallery.tokens.json";
 import reelTokens from "../../tokens/component/reel.tokens.json";
+import outroTokens from "../../tokens/component/outro.tokens.json";
 import ThemePanel from "../components/ThemePanel.tsx";
 import ComponentDoc from "../components/ComponentDoc.astro";
 import buttonMeta from "../components/Button.metadata.json";
@@ -46,6 +48,7 @@ import accordionMeta from "../components/Accordion.metadata.json";
 import figureMeta from "../components/Figure.metadata.json";
 import galleryMeta from "../components/Gallery.metadata.json";
 import reelMeta from "../components/Reel.metadata.json";
+import outroMeta from "../components/Outro.metadata.json";
 import reelData from "../data/reel.json";
 
 const primitives = flattenTokens(primitiveColors);
@@ -98,6 +101,7 @@ const componentTabs = [
   { id: "component-figure", meta: figureMeta },
   { id: "component-gallery", meta: galleryMeta },
   { id: "component-reel", meta: reelMeta },
+  { id: "component-outro", meta: outroMeta },
   { id: "component-theme-panel", meta: themePanelMeta },
   { id: "component-token-inspector", meta: tokenInspectorMeta },
 ];
@@ -550,6 +554,15 @@ const componentTabs = [
               the next one is fetched about three seconds before its turn,
               and the reel stops as soon as it leaves the viewport.
             </p>
+          </ComponentDoc>
+        </div>
+
+        <div class="system__component-panel" id="component-outro">
+          <ComponentDoc meta={outroMeta} tokens={flattenTokens(outroTokens)}>
+            <Outro
+              heading="The bookend of every page"
+              lead="Headline and lead are props, the contact row is not — that is what makes the ending recognisable instead of merely similar."
+            />
           </ComponentDoc>
         </div>
 
