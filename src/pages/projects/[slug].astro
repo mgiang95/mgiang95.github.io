@@ -92,21 +92,6 @@ const relatedEntry = related ? await getEntry(related) : undefined;
       </div>
     </dl>
 
-    <div class="prose case__body">
-      <Content />
-    </div>
-
-    {
-      gallery && gallery.length > 0 && (
-        <section class="case__gallery" aria-labelledby="gallery-heading">
-          <h2 class="case__gallery-heading" id="gallery-heading">
-            Gallery
-          </h2>
-          <Gallery label={`${title} screenshots`} images={gallery} />
-        </section>
-      )
-    }
-
     {
       achievements && (
         <aside
@@ -122,6 +107,20 @@ const relatedEntry = related ? await getEntry(related) : undefined;
             ))}
           </ul>
         </aside>
+      )
+    }
+    <div class="prose case__body">
+      <Content />
+    </div>
+
+    {
+      gallery && gallery.length > 0 && (
+        <section class="case__gallery" aria-labelledby="gallery-heading">
+          <h2 class="case__gallery-heading" id="gallery-heading">
+            Gallery
+          </h2>
+          <Gallery label={`${title} screenshots`} images={gallery} />
+        </section>
       )
     }
 
@@ -175,10 +174,6 @@ const relatedEntry = related ? await getEntry(related) : undefined;
     display: grid;
     gap: var(--space-stack-sm);
     margin-block-end: var(--space-stack-lg);
-  }
-
-  .case__title {
-    max-width: 30ch;
   }
 
   /* No max-width: the reading column already is the measure. */
