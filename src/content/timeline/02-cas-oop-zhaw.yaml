@@ -3,11 +3,10 @@ order: 2
 type: education
 title: Certificate of Advanced Studies in Object Oriented Programming
 institution: ZHAW School of Engineering
-location: Winterthur, CH
+location: Zürich, CH
 country: sui
 dateStart: 2026-02-01
 dateEnd: 2026-07-31
-highlights:
-  - Object-oriented software development — clean code, UML, software quality
-  - Java application development — file/data handling, database integration
-  - Web and mobile app development using common frontend frameworks
+facts:
+  - "Focus: SOLID principles with Java, .NET, web and mobile app development"
+highlights: []

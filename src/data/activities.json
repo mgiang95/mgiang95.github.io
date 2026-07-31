@@ -1,29 +1,29 @@
 {
-  "introduction": "Outside of design, I value being outdoors with the thrill of occasional spontaneity such as:",
+  "introduction": "Outside of design, I like to spend time outdoors and join spontaneous trips. Some of them have led me to places that I'm glad I got to see:",
   "activities": [
     {
       "image": "img-cruise.jpg",
-      "alt": "Catamaran journey",
+      "alt": "Me on a Catamaran in the Mediterranean",
       "caption": "A two-week catamaran journey from Italy to Tunisia with a 36-hour rainy cruise to Corsica"
     },
     {
       "image": "img-korea_hike.jpg",
-      "alt": "Mount Seoraksan hike",
+      "alt": "Me on a hike on Mount Seoraksan during autumn in Korea",
       "caption": "An 18-hour autumn hike through Korea's rugged Mount Seoraksan fighting Ajumas and Ajussis along the trail"
     },
     {
       "image": "img-sleepover.jpg",
-      "alt": "Freezing night under stars",
+      "alt": "Me with hiking gear on a mountain peak at night",
       "caption": "A freezing night spent on a 2000-meter peak under the brightest stars with only a sleeping bag"
     },
     {
       "image": "img-korea_hanbok.jpg",
-      "alt": "Cultural exploration",
+      "alt": "Me with a traditional Korean hanbok on a street in Seoul",
       "caption": "Exploring Korean culture and cuisine (especially Bibimbap or Mulnaengmyeon)"
     },
     {
-      "image": "img-beach.jpg",
-      "alt": "Beach",
+      "image": "img-snowhike.jpg",
+      "alt": "Me on a hike on a snowy mountain peak in the Alps",
       "caption": "Whether exploring new trails or pushing my limits, I find a lot of inspiration outdoors."
     }
   ]
