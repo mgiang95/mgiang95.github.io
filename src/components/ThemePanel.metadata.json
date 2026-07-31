@@ -1,11 +1,11 @@
 {
   "name": "ThemePanel",
-  "description": "React island for runtime theming: hue slider, colour scheme toggle, density choice and a live WCAG contrast badge.",
+  "description": "React island for runtime theming: hue slider, colour scheme toggle, density choice, a reset to the shipped defaults and a live WCAG contrast badge.",
   "renderer": "react",
   "jsRequired": true,
   "variants": [
-    { "name": "panel", "use": "Full instrument: heading, hue slider, scheme/density, live contrast badge; used in the nav popover and the /system docs." },
-    { "name": "strip", "use": "Slim stacked switch column (scheme above density) at the poster's edge; hue lives on the canvas, the badge in the annotations." }
+    { "name": "panel", "use": "Full instrument: head row with heading and reset, hue slider, scheme/density, live contrast badge; used in the nav popover and the /system docs." },
+    { "name": "strip", "use": "Slim stacked switch column (scheme, density, reset) at the poster's edge; hue lives on the canvas, the badge in the annotations." }
   ],
   "usage": {
     "useCases": [
@@ -30,6 +30,7 @@
   "a11y": [
     "Native range input and radio groups inside labelled fieldsets",
     "Without JS the panel does not render; the site keeps its defaults",
-    "Scheme/density switches open a brief page-wide transition window (motion.mode via data-mode-transition); hue dragging stays instant, prefers-reduced-motion disables the window"
+    "Scheme/density switches open a brief page-wide transition window (motion.mode via data-mode-transition); hue dragging stays instant, prefers-reduced-motion disables the window",
+    "Reset is a real button that restores the shipped defaults (hue 220, system scheme, normal density) and leaves no pref-* key behind; it is disabled — not hidden — while the theme is already at its defaults, so the control also reports the current state"
   ]
 }
