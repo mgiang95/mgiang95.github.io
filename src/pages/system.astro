@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import Card from "../components/Card.astro";
@@ -8,6 +9,7 @@ import TimelineItem from "../components/TimelineItem.astro";
 import Accordion from "../components/Accordion.astro";
 import Figure from "../components/Figure.astro";
 import Gallery from "../components/Gallery.astro";
+import Reel from "../components/Reel.astro";
 import TokenTable from "../components/TokenTable.astro";
 import ColorRamp from "../components/ColorRamp.astro";
 import figureDemoImage from "../assets/projects/BNI_DS-design_system_components.jpg";
@@ -31,6 +33,7 @@ import tokenInspectorTokens from "../../tokens/component/token-inspector.tokens.
 import accordionTokens from "../../tokens/component/accordion.tokens.json";
 import figureTokens from "../../tokens/component/figure.tokens.json";
 import galleryTokens from "../../tokens/component/gallery.tokens.json";
+import reelTokens from "../../tokens/component/reel.tokens.json";
 import ThemePanel from "../components/ThemePanel.tsx";
 import ComponentDoc from "../components/ComponentDoc.astro";
 import buttonMeta from "../components/Button.metadata.json";
@@ -42,6 +45,8 @@ import tokenInspectorMeta from "../components/TokenInspector.metadata.json";
 import accordionMeta from "../components/Accordion.metadata.json";
 import figureMeta from "../components/Figure.metadata.json";
 import galleryMeta from "../components/Gallery.metadata.json";
+import reelMeta from "../components/Reel.metadata.json";
+import reelData from "../data/reel.json";
 
 const primitives = flattenTokens(primitiveColors);
 const accentRamp = primitives.filter((t) => t.path.startsWith("color.accent."));
@@ -67,6 +72,21 @@ const tiers = tokenTiers();
 const tokenVarCount =
   tiers.primitive.length + tiers.semantic.length + tiers.component.length;
 
+// Reel demo clips — same assets and resolution logic as the About page.
+const reelClipModules = import.meta.glob<string>(
+  "../assets/about/video-*.mp4",
+  { eager: true, query: "?url", import: "default" },
+);
+const reelPosterModules = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/about/video-*-poster.jpg",
+  { eager: true },
+);
+const reelClips = reelData.clips.map((clip) => ({
+  src: reelClipModules[`../assets/about/${clip.video}`],
+  poster: reelPosterModules[`../assets/about/${clip.poster}`].default,
+  alt: clip.alt,
+}));
+
 // Tab order for the component reference. The panels below are written in
 // the same order; ids must match the wrapping panel divs.
 const componentTabs = [
@@ -77,6 +97,7 @@ const componentTabs = [
   { id: "component-accordion", meta: accordionMeta },
   { id: "component-figure", meta: figureMeta },
   { id: "component-gallery", meta: galleryMeta },
+  { id: "component-reel", meta: reelMeta },
   { id: "component-theme-panel", meta: themePanelMeta },
   { id: "component-token-inspector", meta: tokenInspectorMeta },
 ];
@@ -519,6 +540,19 @@ const componentTabs = [
           </ComponentDoc>
         </div>
 
+        <div class="system__component-panel" id="component-reel">
+          <ComponentDoc meta={reelMeta} tokens={flattenTokens(reelTokens)}>
+            <div class="system__reel-demo">
+              <Reel label={reelData.label} clips={reelClips} />
+            </div>
+            <p class="system__note">
+              Only the first clip ships a source. Watch the network panel:
+              the next one is fetched about three seconds before its turn,
+              and the reel stops as soon as it leaves the viewport.
+            </p>
+          </ComponentDoc>
+        </div>
+
         <div class="system__component-panel" id="component-theme-panel">
           <ComponentDoc
             meta={themePanelMeta}
@@ -920,6 +954,12 @@ src/components/Button.astro
     max-width: 65ch;
     margin-block-end: var(--space-stack-sm);
     color: var(--color-text-secondary);
+  }
+
+  /* The reel is a portrait format; the demo keeps it at its page size. */
+  .system__reel-demo {
+    max-inline-size: 20rem;
+    margin-block-end: var(--space-stack-md);
   }
 
   .system__ramps {

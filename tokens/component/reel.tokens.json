@@ -1,0 +1,62 @@
+{
+  "reel": {
+    "$description": "Rotating clip reel: muted videos play one after another on a flat color field, with a segmented progress bar and pause/skip controls. Unlike an auto-rotating content carousel this carries no information the page needs — and it can be stopped.",
+    "field": {
+      "background": {
+        "$value": "{color.surface.sunken}",
+        "$type": "color",
+        "$description": "Field behind the clip — visible while a clip is still loading."
+      }
+    },
+    "controls": {
+      "gap": {
+        "$value": "{space.inline.md}",
+        "$type": "dimension",
+        "$description": "Gap between the progress bars and the buttons."
+      },
+      "padding-block-start": {
+        "$value": "{space.stack.xs}",
+        "$type": "dimension",
+        "$description": "Distance between the clip field and its controls."
+      }
+    },
+    "bar": {
+      "thickness": {
+        "$value": "{space.inline.xs}",
+        "$type": "dimension",
+        "$description": "Height of one progress segment."
+      },
+      "gap": {
+        "$value": "{space.inline.xs}",
+        "$type": "dimension",
+        "$description": "Gap between the segments — one segment per clip."
+      },
+      "track": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Unplayed part of a segment."
+      },
+      "fill": {
+        "$value": "{color.surface.accent}",
+        "$type": "color",
+        "$description": "Elapsed part of the running segment."
+      }
+    },
+    "button": {
+      "text": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "Control labels stay quiet — the clip is the content."
+      },
+      "text-hover": {
+        "$value": "{color.interactive.hover}",
+        "$type": "color"
+      },
+      "gap": {
+        "$value": "{space.inline.md}",
+        "$type": "dimension",
+        "$description": "Gap between the pause and skip buttons."
+      }
+    }
+  }
+}
