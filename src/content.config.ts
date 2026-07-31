@@ -117,13 +117,9 @@ const books = defineCollection({
 /** Prose snippets about the person (intro/bio). */
 const about = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/about" }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       name: z.string(),
-      tagline: z.string(),
-      based: z.string(),
-      profileImage: image().optional(),
-      memojiImage: image().optional(),
       draft: z.boolean().default(false),
     }),
 });

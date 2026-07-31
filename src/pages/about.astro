@@ -6,8 +6,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TimelineItem from "../components/TimelineItem.astro";
 import Gallery from "../components/Gallery.astro";
 import Button from "../components/Button.astro";
+import Reel from "../components/Reel.astro";
 import { inlineMarkdown } from "../lib/inline-md";
 import activities from "../data/activities.json";
+import reel from "../data/reel.json";
 import contact from "../data/contact.json";
 
 const intro = await getEntry("about", "intro");
@@ -40,6 +42,22 @@ const offScreen = activities.activities.map((entry) => ({
   caption: entry.caption,
 }));
 
+// Reel clips: videos resolve to plain URLs, posters to image metadata.
+const clipModules = import.meta.glob<string>("../assets/about/video-*.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const posterModules = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/about/video-*-poster.jpg",
+  { eager: true },
+);
+const clips = reel.clips.map((clip) => ({
+  src: clipModules[`../assets/about/${clip.video}`],
+  poster: posterModules[`../assets/about/${clip.poster}`].default,
+  alt: clip.alt,
+}));
+
 /** "2022-09" -> "Sep 2022" for display. */
 function formatDate(date: string): string {
   const [year, month] = date.split("-").map(Number);
@@ -60,38 +78,18 @@ function formatPeriod(start: Date, end: Date | null): string {
 
 <BaseLayout
   title="About"
-  description="About Michael Giang — Design System Engineer and UX Designer in Zurich: bio, changelog-style CV and certifications."
+  description={`About ${intro.data.name} — Design System Engineer and UX Designer in Zurich: bio, changelog-style CV and certifications.`}
 >
   <section class="about__intro">
     <div class="about__bio">
-      <h1>About</h1>
-      <p class="annotations" aria-hidden="true">
-        <code>{intro.data.based}</code>
-        <code>{timeline.length} stations</code>
-        <code>{certifications.length} certifications &amp; awards</code>
-        <code>{books.length} books logged</code>
-      </p>
-      <p class="about__tagline">{intro.data.tagline}</p>
+      <h1>About me</h1>
       <div class="prose">
         <Bio />
       </div>
     </div>
-    {
-      intro.data.profileImage && (
-        <figure class="about__portrait-figure">
-          <Image
-            class="about__portrait"
-            src={intro.data.profileImage}
-            alt={`Portrait of ${intro.data.name}`}
-            widths={[320, 640]}
-            sizes="(min-width: 60rem) 20rem, 60vw"
-          />
-          <figcaption class="about__portrait-note">
-            {intro.data.name} · {intro.data.based}
-          </figcaption>
-        </figure>
-      )
-    }
+    <div class="about__reel">
+      <Reel label={reel.label} clips={clips} />
+    </div>
   </section>
 
   <section class="about__journey" aria-labelledby="journey-heading">
@@ -287,34 +285,10 @@ function formatPeriod(start: Date, end: Date | null): string {
     max-width: 65ch;
   }
 
-  /* The tagline is the page's poster statement, not a subtitle. */
-  .about__tagline {
-    font-family: var(--font-family-display);
-    font-weight: var(--font-weight-bold);
-    font-size: var(--typography-heading-lg-size);
-    line-height: var(--typography-heading-lg-line-height);
-    max-width: 24ch;
-  }
-
-  .about__portrait-figure {
-    display: grid;
-    gap: var(--space-stack-xs);
-    margin: 0;
-  }
-
-  .about__portrait {
-    inline-size: 100%;
-    block-size: auto;
-    border: 1px solid var(--color-border-default);
-    /* The poster's accent edge, echoed on the portrait (after the
-       shorthand — it would reset the longhand otherwise). */
-    border-block-start: 2px solid var(--color-surface-accent);
-  }
-
-  .about__portrait-note {
-    font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    color: var(--color-text-muted);
+  /* Portrait format: the reel keeps the width of its desktop column even
+     when the intro collapses to one column. */
+  .about__reel {
+    max-inline-size: 20rem;
   }
 
   .about__journey,
