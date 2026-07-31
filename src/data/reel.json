@@ -7,6 +7,11 @@
       "alt": "Hiking up a steep green ridge in the Swiss Alps"
     },
     {
+      "video": "video-clouds.mp4",
+      "poster": "video-clouds-poster.jpg",
+      "alt": "Standing on a ridge above a valley filled with clouds"
+    },
+    {
       "video": "video-lake.mp4",
       "poster": "video-lake-poster.jpg",
       "alt": "Swimming in an alpine lake below a rock face"
@@ -15,11 +20,6 @@
       "video": "video-snowhike.mp4",
       "poster": "video-snowhike-poster.jpg",
       "alt": "Climbing a snow slope on a winter tour"
-    },
-    {
-      "video": "video-clouds.mp4",
-      "poster": "video-clouds-poster.jpg",
-      "alt": "Standing on a ridge above a valley filled with clouds"
     }
   ]
 }
