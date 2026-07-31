@@ -34,7 +34,11 @@
     "heading-lg": {
       "$description": "Large editorial headings inside components (project index rows). Fluid via the display steps of the scale.",
       "size": { "$value": "{font.size.700}", "$type": "dimension" },
-      "line-height": { "$value": "{font.line-height.tight}", "$type": "number" }
+      "line-height": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number",
+        "$description": "Snug, not tight: display leading is calibrated for the poster caps, but headings at this size wrap into two or three lines at reading distance — at 1.1 those lines close up. One step more air keeps the block reading as lines instead of a slab."
+      }
     },
     "lead": {
       "$description": "Intro/lead paragraphs, slightly above body size.",

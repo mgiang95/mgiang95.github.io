@@ -33,7 +33,9 @@
       "bold": { "$value": 700, "$type": "fontWeight" }
     },
     "line-height": {
+      "$description": "Four steps, chosen by type size, not by taste: tight is display leading (calibrated for the 800/900 caps, where 1.1 still leaves an open line), snug is the step for headings that actually wrap at reading distance (500-700), base is the reading default, relaxed is for long-form prose.",
       "tight": { "$value": 1.1, "$type": "number" },
+      "snug": { "$value": 1.25, "$type": "number" },
       "base": { "$value": 1.5, "$type": "number" },
       "relaxed": { "$value": 1.7, "$type": "number" }
     }
