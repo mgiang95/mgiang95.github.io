@@ -70,14 +70,18 @@ function formatDate(date: string): string {
 // otherwise pull the first of a month back into the previous one.
 function formatPeriod(start: Date, end: Date | null): string {
   const fmt = (d: Date) =>
-    d.toLocaleString("en", { timeZone: "UTC", month: "short", year: "numeric" });
+    d.toLocaleString("en", {
+      timeZone: "UTC",
+      month: "short",
+      year: "numeric",
+    });
   return end ? `${fmt(start)} – ${fmt(end)}` : `since ${fmt(start)}`;
 }
 ---
 
 <BaseLayout
   title="About"
-  description={`About ${intro.data.name} — Design System Engineer and UX Designer in Zurich: bio, changelog-style CV and certifications.`}
+  description={`About ${intro.data.name} — Design System Engineer and UX Designer in Zurich`}
 >
   <section class="about__intro">
     <div class="about__bio">
@@ -92,10 +96,10 @@ function formatPeriod(start: Date, end: Date | null): string {
   </section>
 
   <section class="about__journey" aria-labelledby="journey-heading">
-    <h2 id="journey-heading">Journey</h2>
+    <h2 id="journey-heading">My Journey So Far</h2>
     <p class="about__note">
-      Work and education on one line. Filled squares are roles, outlined
-      squares are studies.
+      A visual timeline of my career and education. Filled squares represent my
+      professional roles, while outlined squares mark my academic studies.
     </p>
     <fieldset class="about__filter">
       <legend class="about__filter-legend">Show</legend>
@@ -152,7 +156,7 @@ function formatPeriod(start: Date, end: Date | null): string {
   </section>
 
   <section class="about__certs" aria-labelledby="certs-heading">
-    <h2 id="certs-heading">Certifications &amp; awards</h2>
+    <h2 id="certs-heading">Certifications &amp; Awards</h2>
     <fieldset class="about__filter about__certs-filter">
       <legend class="about__filter-legend">Show</legend>
       <label class="about__filter-option">
@@ -160,7 +164,11 @@ function formatPeriod(start: Date, end: Date | null): string {
         All
       </label>
       <label class="about__filter-option">
-        <input type="radio" name="certs-filter" id="certs-filter-certification" />
+        <input
+          type="radio"
+          name="certs-filter"
+          id="certs-filter-certification"
+        />
         Certifications
       </label>
       <label class="about__filter-option">
@@ -190,7 +198,11 @@ function formatPeriod(start: Date, end: Date | null): string {
                 <td class="about__certs-type">{data.type}</td>
                 <td>
                   <p class="about__certs-title">
-                    {data.url ? <a href={data.url}>{data.title}</a> : data.title}
+                    {data.url ? (
+                      <a href={data.url}>{data.title}</a>
+                    ) : (
+                      data.title
+                    )}
                   </p>
                   {data.description && (
                     <p class="about__certs-description">{data.description}</p>
