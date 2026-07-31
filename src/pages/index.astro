@@ -153,36 +153,7 @@ const more = (
 </BaseLayout>
 
 <script>
-  import { worstPair, currentTheme } from "../lib/live-contrast";
   import { dispatchHueChange, onHueChange } from "../lib/theme-events";
-
-  // Live contrast badge in the annotations: the static claim becomes the
-  // computed proof, following hue drags and scheme switches. The no-JS
-  // markup keeps the static (and still true) guarantee.
-  const contrastReadout = document.querySelector("[data-contrast-readout]");
-  function updateContrast(hueOverride?: number) {
-    if (!contrastReadout) return;
-    const hue =
-      hueOverride ??
-      (Number.parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue("--hue"),
-      ) ||
-        220);
-    const worst = worstPair(currentTheme(), hue);
-    contrastReadout.textContent = `contrast ${worst.ratio.toFixed(2)}:1 @ worst pair · AA ${
-      worst.margin >= 1 ? "✓" : "✗"
-    }`;
-  }
-  updateContrast();
-  // data-theme is applied by a React effect AFTER the pref-change event
-  // fires — observe the attribute itself instead of racing the event.
-  new MutationObserver(() => updateContrast()).observe(
-    document.documentElement,
-    { attributes: true, attributeFilter: ["data-theme"] },
-  );
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
-    updateContrast(),
-  );
 
   // Hue scrubbing on the poster canvas: horizontal dragging maps the full
   // canvas width to 360 degrees. Pointer-only enhancement — the accessible
@@ -244,11 +215,10 @@ const more = (
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
 
-    // Keep the annotation readouts live when the panel slider is the
-    // source. The payload carries the hue — ordering rule in theme-events.
+    // Keep the hue readout live when the panel slider is the source. The
+    // payload carries the hue — ordering rule in theme-events.
     onHueChange((value) => {
       if (readout) readout.textContent = String(Math.round(value));
-      updateContrast(value);
     });
   }
 </script>
