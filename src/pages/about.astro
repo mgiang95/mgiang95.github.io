@@ -330,15 +330,15 @@ function formatPeriod(start: Date, end: Date | null): string {
     accent-color: var(--color-interactive-default);
   }
 
-  /* Marker legend: the same squares the timeline uses. They sit on the
-     text baseline instead of the line box centre — descenders count into
-     that box but not into what the eye reads, so a centred square lands
-     visibly high next to a word. On the baseline it reads like a glyph. */
+  /* Marker legend: the same squares the timeline uses. Centred on the line
+     box — half-leading is symmetrical, so that centre is the text's centre.
+     (Not align-self: baseline: a single baseline-aligned item forms its own
+     baseline group, which flex then parks at the start of the line.) */
   .about__filter-option--work::after,
   .about__filter-option--education::after {
     content: "";
     display: inline-block;
-    align-self: baseline;
+    align-self: center;
     inline-size: 0.8em;
     block-size: 0.8em;
   }
