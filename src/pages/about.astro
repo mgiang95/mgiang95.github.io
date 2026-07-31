@@ -214,8 +214,12 @@ function formatPeriod(start: Date, end: Date | null): string {
   </section>
 
   <section class="about__reading" aria-labelledby="reading-heading">
-    <h2 id="reading-heading">Bookshelf</h2>
-    <p class="about__note">What I read, one shelf per year.</p>
+    <h2 id="reading-heading">My Bookshelf</h2>
+    <p class="about__note">
+      A glance into the books I read, some about craft, some for the mind, and a
+      few I only picked up by recommendation. Most left something behind that I
+      still carry around.
+    </p>
     {
       shelfYears.map((year) => (
         <div class="about__shelf">
@@ -231,7 +235,7 @@ function formatPeriod(start: Date, end: Date | null): string {
                       src={data.cover}
                       alt={`Cover: ${data.title}`}
                       widths={[160, 320]}
-                      sizes="10rem"
+                      sizes="7rem"
                     />
                   ) : (
                     <span
@@ -484,10 +488,11 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   .about__shelf-year {
     font-family: var(--typography-label-family);
-    /* Fluid display size — the shelves carry the page's large numerals. */
-    font-size: var(--font-size-800);
+    /* A divider, not a headline: the year labels the shelf, the covers
+       below carry the section. */
+    font-size: var(--typography-heading-sm-size);
     font-weight: var(--typography-label-weight);
-    line-height: var(--font-line-height-tight);
+    line-height: var(--typography-heading-sm-line-height);
     color: var(--color-text-muted);
     padding-block-end: var(--space-stack-xs);
     border-block-end: 1px solid var(--color-border-default);
@@ -500,8 +505,8 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin: var(--space-stack-md) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: var(--space-stack-lg) var(--space-inline-lg);
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    gap: var(--space-stack-md) var(--space-inline-md);
   }
 
   .about__book {
@@ -523,10 +528,12 @@ function formatPeriod(start: Date, end: Date | null): string {
     display: grid;
     align-content: end;
     aspect-ratio: 2 / 3;
-    padding: var(--space-inset-sm);
+    padding: var(--space-inset-xs);
     background: var(--color-surface-accent);
     color: var(--color-text-on-accent);
     font-family: var(--font-family-display);
+    /* Label size: at this cover width body copy would not fit the title. */
+    font-size: var(--typography-label-size);
     font-weight: var(--font-weight-bold);
     line-height: var(--font-line-height-tight);
   }
