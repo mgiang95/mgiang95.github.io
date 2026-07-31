@@ -474,12 +474,16 @@ const more = (
     color: var(--color-text-secondary);
   }
 
+  /* Baseline, not top: the period is mono at label size, project and focus
+     are prose at body size. Aligning the boxes puts three different line
+     boxes flush at the top, so their first lines land at three different
+     heights; aligning the baselines makes the row read as one line. */
   .more__table th,
   .more__table td {
     padding: var(--space-inset-xs) var(--space-inline-lg) var(--space-inset-xs)
       0;
     border-block-end: 1px solid var(--color-border-default);
-    vertical-align: top;
+    vertical-align: baseline;
   }
 
   .more__period {
