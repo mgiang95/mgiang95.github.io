@@ -314,7 +314,13 @@ function formatPeriod(start: Date, end: Date | null): string {
     font-size: var(--typography-label-size);
   }
 
+  /* A legend is not part of its fieldset's formatting context — it renders
+     above the content no matter what display the fieldset carries, so the
+     flex row never reached it. Floating it drops that special status and
+     makes it an ordinary child: now it is a flex item on the row like the
+     options, sharing their centre line. */
   .about__filter-legend {
+    float: left;
     padding: 0;
     margin-inline-end: var(--space-inline-sm);
     color: var(--color-text-muted);
@@ -332,20 +338,27 @@ function formatPeriod(start: Date, end: Date | null): string {
     accent-color: var(--color-interactive-default);
   }
 
-  /* Marker legend: the same squares the timeline uses. */
+  /* Marker legend: the same squares the timeline uses. They sit on the
+     text baseline instead of the line box centre — descenders count into
+     that box but not into what the eye reads, so a centred square lands
+     visibly high next to a word. On the baseline it reads like a glyph. */
   .about__filter-option--work::after,
   .about__filter-option--education::after {
     content: "";
     display: inline-block;
-    inline-size: 0.6em;
-    block-size: 0.6em;
+    align-self: baseline;
+    inline-size: 0.8em;
+    block-size: 0.8em;
   }
 
   .about__filter-option--work::after {
     background: var(--color-surface-accent);
   }
 
+  /* Filled centre, like the timeline's education marker: at this size a
+     bare 2px outline closes up into a solid square. */
   .about__filter-option--education::after {
+    background: var(--color-surface-default);
     border: 2px solid var(--color-surface-accent);
   }
 
