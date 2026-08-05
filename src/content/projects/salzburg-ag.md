@@ -1,38 +1,95 @@
 ---
-title: Salzburg AG
-subtitle: Design system and UX for energy products
+title: UX Concept guiding Households Energy Usage
+subtitle: Master's thesis on load shifting of households with solar panels.
 description: >-
-  Design system and UI for the AVA mobile app plus user research methodology
-  for IoT solutions in decentralized energy systems.
+  Solar power peaks usually at midday, while households consume before and after working hours. I
+  prototyped an assistant and studied eight solar households to conclude design strategies for a mobile app.
+summary: >-
+  Solar panels produce most usually at midday, when nobody is home. Closing that gap by
+  hand is tedious work. I designed AVA, a prototype energy assistant, and ran a
+  three-stage study with solar households to learn which routines a system can
+  take over and which ones it must leave alone.
 period: 2021 – 2022
 role: UX Designer (intern)
-client: Salzburg AG für Energie, Verkehr und Telekommunikation
+client: Salzburg AG
 keywords:
-  - UX/UI Design
-  - Interaction Design
   - User Research
+  - Persuasive Design
+  - Prototyping
+heroImage: ../../assets/projects/AVA-hero.jpg
 featured: false
-order: 6
-draft: true
+order: 3
+achievements:
+  - Three-stage user-centered study (expert workshop, pilot, eight solar households across Austria and Germany)
+  - AVA reached over 1,500 users in the initial rollout
+  - Household member focus carried from the research into the shipped product, where it is still a key feature
+  - Five empirical themes and four design strategies for load shifting technology
 ---
 
-## Problem
+## Problem statement
 
-Domestic solar systems produce data that homeowners rarely understand — and
-the app meant to make energy tangible was being built from scratch, with no
-design foundation to keep a growing feature set consistent.
+Solar panels produce most around midday, while households consume before and after working hours, when everyone is home. However, energy surplus is either stored in an expensive battery, the EV or sold back to the utility at an unfavorable rate.
 
-## Approach
+![Solar generation peaks at midday while household demand peaks morning and evening](../../assets/projects/AVA-solar_mismatch.jpg)
+_Energy demand and solar peaks rarely line up. What the household does not use is stored or sold back to the grid cheaply_
 
-I built the design system and designed the UI for
-[AVA](https://presse.salzburg-ag.at/news-ava-app-die-persoenliche-energie-steuerung-fuer-daheim?id=177009&menueid=30119&l=deutsch),
-Salzburg AG's mobile app for managing home solar systems — tokens,
-components and patterns first, screens second. In parallel I designed the
-user research methodology for [enox.energy](https://www.enox.energy/de-at),
-an IoT platform for decentralized energy systems.
+This behavior is also known as load shifting: moving consumption to the hours when your own panels are producing. Households already do it, but often manually. It means checking the weather, the tariff, the generation forecast and tasks around the household. They balance their routines around the energy production. Research also shows that this kind of behavior change fades once the novelty wears off.
+
+After this insight, I structured the research in three stages of user-centered design, each one testing the assumptions of the prevoius stage.
+
+![Three stages: expert workshop, prototype and pilot study, main study with solar households](../../assets/projects/AVA-research_approach.jpg)
+_A user-centered process from ideation to synthesis in three stages_
+
+## Stage 1: the workshop
+
+I ran a workshop with four experts from software development, business development and data science. Through Brainstorming techniques, the Golden Circle, and user scenarios, we sharpened the vision of the product. User journeys helped a lot to translate user needs into feautres, as we followed a persona through a normal day and marked where the system would have to speak up.
+
+![Morning routine scenario mapped across motivation, action, app and meta layers](../../assets/projects/AVA-user_scenario.jpg)
+_The morning routine, mapped step by step. Pain points first, interface second_
+
+The result was AVA, an assistant to support on the following use cases: transparency about what energy costs right now, knowledge transfer in the form of recommendations, and automation for appliances during peak solar hours.
+
+## Stage 2: prototype and pilot
+
+I built AVA in Figma from low fidelity upward and used the Persuasive Systems Design framework to choose its mechanics deliberately. Such as reduction and liking throughout, simulation for the cost forecast, self-monitoring for the saving widgets, suggestion and reminders for the recommendations and social role for the push notifications.
+
+![AVA prototype screens: recommendations, ecosystem, charging schedule and a push notification](../../assets/projects/AVA-prototype.jpg)
+_Part of the screens used for the pilot study: recommendations, ecosystem and charging schedule_
+
+Seven users with either solar panels or an electric vehicle tested it. They commented on and critiqued the concept such as the voice and text input, because nobody wanted to start a conversation with their energy assistant. Rather, they expected it to notice things on its own. The energy profile moved into the ecosystem, where the tariff and the panels already lived. The clock metaphor for the cost forecast was addressed, since people wanted to plan further than nine hours ahead. Device photos became icons, and the palette shrank.
+
+![Before and after comparison of the ecosystem, home screen and energy profile](../../assets/projects/AVA-iteration.jpg)
+_What the pilot changed. The clock was the clearest failure and the easiest fix_
+
+## The turning point
+
+During research, I read Strengers' critique of the "Resource Man": the assumption, built into most energy solutions, that people respond rationally to consumption data. However, it does not necessarily apply to households. They respond to schedules, habits and each other. That theme reframed the trajectory. The question stopped being how to display energy data well and became how load shifting is actually practiced at home.
+
+## Stage 3: eight households
+
+The main study went to eight solar households in Austria and Germany, recruited for a spread of gender, age and household size. Instead of demonstrating features, I showed a five-minute narrative called _One Day with AVA_, tailored to each participant with their own name and car: they forget to plug in the vehicle and AVA notices, the next morning it suggests taking the bike so the car can charge on solar. Then a family member spontaneously has to take the car and the plan has to be rearranged. Building it from Figma components made that per-participant tailoring cheap.
+
+![Affinity diagram with over 1,200 notes clustered into codes, categories and themes](../../assets/projects/AVA-affinity_diagram.jpg)
+_Over 1,200 notes sorted into 41 categories, then narrowed to five themes_
+
+I transcribed the interviews and analyzed them with an affinity diagram, alternating between immersion and deliberate distance to avoid sorting fatigue.
+
+## What the households said
+
+Load shifting is a household activity, not an individual one. There is usually one enthusiast who bought the panels and keeps recruiting everyone else, and the chores that consume the energy are spread across people. Only large appliances get shifted, since scheduling small ones costs more attention than it saves. In addition, new unwritten rules appear: run the machines one after another, never overnight, bake bread when the sun is out.
+
+Comfort turned out to be the hard limit. Participants shift what they can and pay for the rest rather than lower their standard of living. Notifications were the second limit: every smart device in the house already has an app, so more messages read as noise. People only wanted to hear about mistakes and conflicts. And trust needs an explanation, as one participant put it: "I need to know the consequences of following the advice I am given."
+
+The motives had shifted too. Money outweighed the environment, which contradicts comparable studies. Those related studies were run before the pandemic and the 2022 energy crisis.
 
 ## Outcome
 
-AVA launched from zero and reached over 1,500 users in the initial rollout;
-the enox research led to concrete accessibility improvements. My first
-end-to-end run of the pattern I still work by: system before screens.
+The thesis produced five empirical themes on how energy demand and technology are woven into domestic routines, and four design strategies built on them: design for household diversity, support through scheduling and automation, account for regulation beyond the household, and design for long-term behavior rather than short-term compliance. Therefore, an assistant might be able keep people involved in their own energy use, not quietly take it over, because agency is what makes the change last.
+
+After research,
+[AVA](https://presse.salzburg-ag.at/news-ava-app-die-persoenliche-energie-steuerung-fuer-daheim?id=177009&menueid=30119&l=deutsch)
+launched from scratch and reached over 1,500 users in its initial rollou. It runs today under the enox brand as _enox.coach_, and the UI has moved on. However, the finding lasts: the app is not built for one person but for the household.
+
+## Lessons learned
+
+The pilot study is where the project turned, and it turned because a piece of theory contradicted the brief I was working to. The other lesson is about method: tailoring the scenario to each participant cost me an hour of component work and bought a level of engagement that a feature demo would never have reached.
