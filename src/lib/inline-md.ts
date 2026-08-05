@@ -7,8 +7,5 @@ export function inlineMarkdown(text: string): string {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
-  return escaped.replace(
-    /\[([^\]]+)\]\(([^)\s]+)\)/g,
-    '<a href="$2">$1</a>',
-  );
+  return escaped.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 }

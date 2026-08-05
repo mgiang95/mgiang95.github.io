@@ -61,9 +61,18 @@ test("referenceToCssVar rewrites DTCG aliases to var()", () => {
 });
 
 test("classifyTier maps /tokens paths to tiers", () => {
-  assert.equal(classifyTier("../../tokens/primitives/color.tokens.json"), "primitive");
-  assert.equal(classifyTier("../../tokens/semantic/motion.tokens.json"), "semantic");
-  assert.equal(classifyTier("../../tokens/component/button.tokens.json"), "component");
+  assert.equal(
+    classifyTier("../../tokens/primitives/color.tokens.json"),
+    "primitive",
+  );
+  assert.equal(
+    classifyTier("../../tokens/semantic/motion.tokens.json"),
+    "semantic",
+  );
+  assert.equal(
+    classifyTier("../../tokens/component/button.tokens.json"),
+    "component",
+  );
 });
 
 test("buildTiers dedupes variant re-declarations within a tier", () => {
@@ -73,9 +82,10 @@ test("buildTiers dedupes variant re-declarations within a tier", () => {
   const tiers = buildTiers([
     ["tokens/semantic/color-light.tokens.json", semanticColor],
     ["tokens/semantic/color-dark.tokens.json", semanticColor],
-    ["tokens/primitives/color.tokens.json", tree.color.accent
-      ? { color: { accent: tree.color.accent } }
-      : {}],
+    [
+      "tokens/primitives/color.tokens.json",
+      tree.color.accent ? { color: { accent: tree.color.accent } } : {},
+    ],
   ]);
   assert.deepEqual(tiers.semantic, ["--color-text-primary"]);
   assert.deepEqual(tiers.primitive, ["--color-accent-600"]);
@@ -84,5 +94,8 @@ test("buildTiers dedupes variant re-declarations within a tier", () => {
 
 test("ACCENT_RAMP_STEPS is the ordered 11-step ramp", () => {
   assert.equal(ACCENT_RAMP_STEPS.length, 11);
-  assert.deepEqual([...ACCENT_RAMP_STEPS], [...ACCENT_RAMP_STEPS].sort((a, b) => a - b));
+  assert.deepEqual(
+    [...ACCENT_RAMP_STEPS],
+    [...ACCENT_RAMP_STEPS].sort((a, b) => a - b),
+  );
 });

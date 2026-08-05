@@ -61,7 +61,10 @@ const encode = (c) =>
   c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
 
 /** @param {number} n */
-const hex2 = (n) => Math.round(n * 255).toString(16).padStart(2, "0");
+const hex2 = (n) =>
+  Math.round(n * 255)
+    .toString(16)
+    .padStart(2, "0");
 
 /** Root font size Figma assumes; rem values resolve against it. */
 const REM_PX = 16;
@@ -110,7 +113,9 @@ export function transform(node, hue = HUE) {
       out.$value = node.$value.join(", ");
     } else if (typeof node.$value === "string") {
       out.$value =
-        bakeOklch(node.$value, hue) ?? bakeDimension(node.$value) ?? node.$value;
+        bakeOklch(node.$value, hue) ??
+        bakeDimension(node.$value) ??
+        node.$value;
     }
     return out;
   }

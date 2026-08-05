@@ -5,9 +5,7 @@
   "jsRequired": false,
   "variants": [],
   "usage": {
-    "useCases": [
-      "Primitive ramp documentation on /system"
-    ],
+    "useCases": ["Primitive ramp documentation on /system"],
     "antiPatterns": [
       {
         "scenario": "Using ColorRamp to present semantic tokens",

@@ -1,0 +1,139 @@
+---
+/**
+ * Outro — the closing contact field: a full-bleed accent surface with the
+ * brand mark cropped against its top edge, a headline, a lead and one
+ * contact row (mail address, GitHub, LinkedIn).
+ *
+ * The poster's field returns as the bookend, so every page ends the same
+ * way. Copy is a prop; the contact row is not — it is the same row
+ * everywhere on purpose.
+ */
+import Cloud from "./Cloud.astro";
+import contact from "../data/contact.json";
+
+interface Props {
+  /** Headline of the field. */
+  heading?: string;
+  /** One or two sentences under the headline. */
+  lead?: string;
+}
+
+const {
+  heading = "Interested in connecting?",
+  lead = "I'd love to hear from you! Whether you have questions, or just feel like saying hi, don't hesitate to reach out.",
+} = Astro.props;
+
+// Unique per instance: a demo on the docs page must not collide with the
+// real field further down the same document.
+const headingId = `outro-heading-${crypto.randomUUID().slice(0, 8)}`;
+---
+
+<section class="outro" aria-labelledby={headingId}>
+  <div class="outro__field">
+    <Cloud class="outro__cloud" />
+    <h2 class="outro__heading" id={headingId}>{heading}</h2>
+    <p class="outro__lead">{lead}</p>
+    <div class="outro__actions">
+      <a
+        class="outro__email"
+        href={`mailto:${contact.email}`}
+        data-copy-email={contact.email}
+      >
+        <span data-contact-label>{contact.email}</span>
+      </a>
+      <a class="outro__link" href={contact.github}>GitHub</a>
+      <a class="outro__link" href={contact.linkedin}>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .outro {
+    margin-block-start: var(--space-stack-xl);
+  }
+
+  .outro__field {
+    position: relative;
+    overflow: hidden;
+    /* Full bleed out of the layout's text column, back to the viewport. */
+    margin-inline: calc(50% - 50vw);
+    padding-block: var(--outro-field-padding-block);
+    padding-inline: calc(
+      max(0px, 50vw - 36rem) + var(--outro-field-padding-inline)
+    );
+    background: var(--outro-field-background);
+    color: var(--outro-field-text);
+    display: grid;
+    gap: var(--outro-field-gap);
+    justify-items: start;
+  }
+
+  /* The bookend: the same mark, upright, cropped against the top edge
+     instead of the bottom — the poster's shape returns from the other
+     side. */
+  .outro__cloud {
+    position: absolute;
+    z-index: 0;
+    inset-inline-end: -4vw;
+    inset-block-start: -22%;
+    inline-size: clamp(18rem, 40vw, 44rem);
+    aspect-ratio: 1668 / 1091;
+  }
+
+  @media (max-width: 60rem) {
+    .outro__cloud {
+      display: none;
+    }
+  }
+
+  .outro__heading,
+  .outro__actions {
+    position: relative;
+    z-index: 1;
+  }
+
+  .outro__heading {
+    font-size: var(--outro-heading-size);
+    font-stretch: 115%;
+    line-height: var(--outro-heading-line-height);
+    max-width: 24ch;
+  }
+
+  .outro__lead {
+    max-width: 65ch;
+  }
+
+  .outro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--outro-actions-gap);
+  }
+
+  .outro__email {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    padding: var(--outro-email-padding-block) var(--outro-email-padding-inline);
+    border: 1px solid var(--outro-field-text);
+    color: var(--outro-field-text);
+    text-decoration: none;
+    transition:
+      background-color var(--motion-state-duration) var(--motion-state-easing),
+      color var(--motion-state-duration) var(--motion-state-easing);
+  }
+
+  .outro__email:hover {
+    background: var(--outro-field-text);
+    color: var(--outro-field-background);
+  }
+
+  .outro__link {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--outro-field-text);
+  }
+
+  .outro__link:hover {
+    color: var(--outro-field-text);
+  }
+</style>

@@ -57,9 +57,7 @@ export interface WorstPair {
  */
 export function unresolvedPairs(theme: ThemeName): string[] {
   const palette = palettes[theme];
-  return PAIRS.flatMap(([fg, bg]) =>
-    [fg, bg].filter((name) => !palette[name]),
-  );
+  return PAIRS.flatMap(([fg, bg]) => [fg, bg].filter((name) => !palette[name]));
 }
 
 /**

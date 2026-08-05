@@ -1,0 +1,44 @@
+{
+  "name": "Reel",
+  "description": "Rotating stack of muted clips on a flat color field. Plays one clip after another, draws a segmented progress bar, and offers real pause and skip buttons. Bandwidth first: only the first clip ships a src, the next one is fetched about three seconds before its turn, and nothing plays while the reel is off-screen.",
+  "renderer": "astro",
+  "jsRequired": false,
+  "variants": [
+    {
+      "name": "default",
+      "use": "Portrait clips at 4:5 next to a text column (About: personal footage instead of a portrait photo)."
+    }
+  ],
+  "usage": {
+    "useCases": [
+      "Short personal or atmospheric footage that replaces a single static photo",
+      "Any set of silent clips where the sequence itself is the point and no clip carries information the page depends on"
+    ],
+    "antiPatterns": [
+      {
+        "scenario": "Rotating content the reader needs (statements, features, testimonials)",
+        "reason": "Moving essential content without user intent fails WCAG 2.2.2 and is easy to miss — the reader cannot get a clip back except by waiting out the round.",
+        "alternative": "Gallery: the user scrolls, nothing moves on its own."
+      },
+      {
+        "scenario": "Clips with sound or with speech",
+        "reason": "The component encodes and plays muted; audio would have no control surface and autoplay with sound is blocked anyway.",
+        "alternative": "A single <video controls> with captions and a transcript."
+      },
+      {
+        "scenario": "Long or heavy clips",
+        "reason": "Sequential loading keeps the first paint cheap, but a long clip still holds the field for its whole duration and burns bandwidth on mobile.",
+        "alternative": "Encode short clips (under ~15s, a few hundred KB) or use a poster image."
+      }
+    ]
+  },
+  "tokenPrefixes": ["reel"],
+  "a11y": [
+    "Real <button> elements for pause/play and skip; the label switches between Pause and Play",
+    "WCAG 2.2.2: the rotation can be stopped, and it never carries content the page depends on",
+    "prefers-reduced-motion: the reel starts paused and waits for the play button",
+    "Each clip carries an aria-label describing what it shows; the progress segments name their clip for screen readers",
+    "Clips are muted and have no audio track at all",
+    "Without JS the first clip loops and the controls stay hidden — no dead buttons"
+  ]
+}

@@ -37,7 +37,11 @@ test("inline caption: image and *em* in one paragraph become a figure", () => {
 });
 
 test("separate caption: image paragraph then *em* paragraph merge", () => {
-  const out = transform([para(img()), text("\n"), para(em("Next-line caption"))]);
+  const out = transform([
+    para(img()),
+    text("\n"),
+    para(em("Next-line caption")),
+  ]);
   assert.equal(out.length, 1);
   assert.equal(out[0].tagName, "figure");
   assert.deepEqual(

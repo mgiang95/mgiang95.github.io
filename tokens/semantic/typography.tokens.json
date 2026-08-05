@@ -24,12 +24,30 @@
     },
     "heading-sm": {
       "$description": "Compact headings inside components (card titles, timeline entries).",
-      "size": { "$value": "{font.size.500}", "$type": "dimension" }
+      "size": { "$value": "{font.size.500}", "$type": "dimension" },
+      "line-height": {
+        "$value": "{font.line-height.tight}",
+        "$type": "number",
+        "$description": "Tight heading leading; also the basis for optical marker alignment."
+      }
     },
     "heading-lg": {
       "$description": "Large editorial headings inside components (project index rows). Fluid via the display steps of the scale.",
       "size": { "$value": "{font.size.700}", "$type": "dimension" },
-      "line-height": { "$value": "{font.line-height.tight}", "$type": "number" }
+      "line-height": {
+        "$value": "{font.line-height.snug}",
+        "$type": "number",
+        "$description": "Snug, not tight: display leading is calibrated for the poster caps, but headings at this size wrap into two or three lines at reading distance — at 1.1 those lines close up. One step more air keeps the block reading as lines instead of a slab."
+      }
+    },
+    "heading-xl": {
+      "$description": "Section headlines that carry a full-width field on their own (the closing contact field). One step above heading-lg — poster scale, but still a heading and not the page title.",
+      "size": { "$value": "{font.size.800}", "$type": "dimension" },
+      "line-height": {
+        "$value": "{font.line-height.tight}",
+        "$type": "number",
+        "$description": "Display leading: at this size the caps carry the line and 1.1 still leaves an open line."
+      }
     },
     "lead": {
       "$description": "Intro/lead paragraphs, slightly above body size.",

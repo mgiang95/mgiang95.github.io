@@ -106,7 +106,10 @@ const stripped = parts.map((css) => css.replace(/^\/\*\*[\s\S]*?\*\/\n*/, ""));
 // prefers-color-scheme media query, scoped so an explicit data-theme wins.
 const systemDark =
   "@media (prefers-color-scheme: dark) {\n" +
-  stripped[1].replace('[data-theme="dark"]', ':root:not([data-theme="light"])') +
+  stripped[1].replace(
+    '[data-theme="dark"]',
+    ':root:not([data-theme="light"])',
+  ) +
   "}\n";
 
 await mkdir(path.dirname(OUT_FILE), { recursive: true });

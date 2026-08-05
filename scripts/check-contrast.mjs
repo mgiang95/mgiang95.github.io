@@ -77,7 +77,9 @@ for (const [theme, colors] of Object.entries(themes)) {
 }
 
 if (failures) {
-  console.error(`\n${failures} pair(s) below AA. Adjust L/C steps or mappings.`);
+  console.error(
+    `\n${failures} pair(s) below AA. Adjust L/C steps or mappings.`,
+  );
   process.exit(1);
 }
 console.log("\nAll pairs pass WCAG AA for every hue.");

@@ -1,29 +1,15 @@
 ---
 name: Michael Giang
-tagline: >-
-  I'm a Design System Engineer and UX Designer with deep interest in design
-  operations and UX governance.
-based: Based in Zurich
-profileImage: ../../assets/about/img-profile.png
-memojiImage: ../../assets/about/img-memoji.png
-draft: true
 ---
 
-I started in web development in 2014, but my curiosity of the "why" behind
-products led me to transition into design in 2018.
+I work as a Design System Engineer and UX Designer in Zurich, mostly on the
+infrastructure side of design: token architectures, component libraries, and
+the rules that keep them consistent while a product grows. Beyond the
+technical side, a design system is defined by the people who use it.
+Stakeholder work, onboarding, and steady communication get just as much of
+my attention as the components themselves.
 
-Since then, I've focused on creating and managing design systems, which are
-sets of guidelines that help make products look and work consistently. I've
-also become interested in UX governance and web accessibility, which is about
-setting rules to ensure a good, unified user experience across all products.
-Essentially, I make sure that the user experience is well-planned and aligns
-with the needs of everyone involved.
-
-I've been lucky to learn from amazing colleagues and from experts like Alice
-Packard, Diana Mounter, and Nathan Curtis. Outside of work, I enjoy connecting
-with others in Zurich at design events like Last Thursday Talks or Friends of
-Figma.
-
-Thanks to the broad nature of UX, I've been able to apply my design system
-work to both consumer-focused (B2C) and business-focused (B2B) products, which
-you can see in the following sections of my portfolio.
+I started in web development in 2014 and switched to design in 2018, mostly
+because I kept wanting to know why we were building things a certain way. I
+never left the technical side though, the work I like most is where both
+worlds meet. Outside of projects you can find me outdoors in the Swiss Alps.

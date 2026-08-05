@@ -98,10 +98,16 @@ export default function ThemePanel({ variant = "panel" }: Props) {
   useEffect(
     () =>
       onPrefChange(({ kind, value }) => {
-        if (kind === "scheme" && (value === "system" || value === "light" || value === "dark")) {
+        if (
+          kind === "scheme" &&
+          (value === "system" || value === "light" || value === "dark")
+        ) {
           setScheme(value);
         }
-        if (kind === "density" && (value === "tight" || value === "normal" || value === "comfy")) {
+        if (
+          kind === "density" &&
+          (value === "tight" || value === "normal" || value === "comfy")
+        ) {
           setDensity(value);
         }
       }),
@@ -128,7 +134,10 @@ export default function ThemePanel({ variant = "panel" }: Props) {
     // the final value after the drag settles needs to survive a reload.
     const timeout = setTimeout(() => {
       try {
-        localStorage.setItem("pref-hue", String(hue));
+        // The default hue is stored as "no preference", like scheme and
+        // density below — so a reset leaves no pref-* key behind.
+        if (hue === DEFAULT_HUE) localStorage.removeItem("pref-hue");
+        else localStorage.setItem("pref-hue", String(hue));
       } catch {
         /* storage unavailable */
       }
@@ -184,6 +193,41 @@ export default function ThemePanel({ variant = "panel" }: Props) {
   );
   const passes = worst.margin >= 1;
 
+  // "Default" is the state the site ships with — the same one a visitor
+  // without stored preferences sees.
+  const isDefault =
+    hue === DEFAULT_HUE && scheme === "system" && density === "normal";
+
+  /**
+   * Back to the shipped defaults in one step. Three independent controls can
+   * drift far from them (the hue is dragged, not typed), and only the panel
+   * knows what "default" means — the state effects clear the pref-* keys on
+   * their own once the values are back.
+   */
+  function resetTheming() {
+    withModeTransition();
+    setHue(DEFAULT_HUE);
+    setScheme("system");
+    setDensity("normal");
+    // Other instances and the poster readouts follow the same contract the
+    // input handlers use — dispatched once per changed dimension.
+    dispatchHueChange(DEFAULT_HUE);
+    dispatchPrefChange("scheme", "system");
+    dispatchPrefChange("density", "normal");
+  }
+
+  const resetButton = (
+    <button
+      type="button"
+      className="theme-panel__reset"
+      onClick={resetTheming}
+      disabled={isDefault}
+      aria-label="Reset theme to defaults"
+    >
+      {variant === "strip" ? "reset theme" : "reset"}
+    </button>
+  );
+
   const schemeGroup = (
     <fieldset className="theme-panel__group">
       <legend className="theme-panel__label">Color scheme</legend>
@@ -233,18 +277,28 @@ export default function ThemePanel({ variant = "panel" }: Props) {
       <div className="theme-panel theme-panel--strip">
         {schemeGroup}
         {densityGroup}
+        {resetButton}
       </div>
     );
   }
 
   return (
-    <section className="theme-panel" aria-labelledby={`theme-panel-heading-${uid}`}>
-      <h2 className="theme-panel__heading" id={`theme-panel-heading-${uid}`}>
-        Theme
-      </h2>
+    <section
+      className="theme-panel"
+      aria-labelledby={`theme-panel-heading-${uid}`}
+    >
+      <div className="theme-panel__head">
+        <h2 className="theme-panel__heading" id={`theme-panel-heading-${uid}`}>
+          Theme
+        </h2>
+        {resetButton}
+      </div>
 
       <div className="theme-panel__control">
-        <label className="theme-panel__label" htmlFor={`theme-panel-hue-${uid}`}>
+        <label
+          className="theme-panel__label"
+          htmlFor={`theme-panel-hue-${uid}`}
+        >
           Hue <code className="theme-panel__token">--hue: {hue}</code>
         </label>
         <input

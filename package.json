@@ -8,10 +8,12 @@
     "tokens:figma": "node scripts/build-figma-tokens.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "audit": "node scripts/audit-tokens.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "node --experimental-strip-types --test",
     "clean": "rm -rf dist .astro node_modules/.astro .tokens-build",
     "dev": "npm run tokens && astro dev",
-    "build": "npm run tokens && npm run check:contrast && npm run audit && npm test && astro build",
+    "build": "npm run format:check && npm run tokens && npm run check:contrast && npm run audit && npm test && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -28,6 +30,8 @@
   "devDependencies": {
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
     "style-dictionary": "^5.5.0"
   }
 }

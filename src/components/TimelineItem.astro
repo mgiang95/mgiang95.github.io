@@ -2,8 +2,12 @@
 /**
  * TimelineItem — one entry of the CV timeline. The square marker on the
  * vertical line encodes the entry type: filled = work, outlined = education
- * (system-coded, not decorative). Consumes only `timeline.*` component
- * tokens plus semantic text colors.
+ * (system-coded, not decorative). The period leads the entry as a mono
+ * eyebrow line; the marker aligns with the title line below it — the
+ * squint test pairs the square with the heaviest element on the page.
+ * Facts (grades, focus areas) render as quiet mono lines, keeping the
+ * chevron list in the slot for real achievements. Consumes only
+ * `timeline.*` component tokens plus semantic text/typography tokens.
  */
 interface Props {
   /** Role or degree, e.g. "Design System Engineer". */
@@ -12,19 +16,24 @@ interface Props {
   meta: string;
   /** Human-readable period, e.g. "2018 – 2020". */
   period: string;
+  /** Supplementary period note, e.g. an earlier internship at the same place. */
+  note?: string;
+  /** Data lines (grade, focus) — metadata, not achievements. */
+  facts?: string[];
   /** Entry type; drives the marker coding and the page-level filter. */
   type?: "work" | "education";
 }
 
-const { title, meta, period, type = "work" } = Astro.props;
+const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
 ---
 
 <li class={`timeline-item timeline-item--${type}`}>
   <span class="timeline-item__marker" aria-hidden="true"></span>
   <div class="timeline-item__content">
+    <p class="timeline-item__period">{period}{note && ` · ${note}`}</p>
     <h3 class="timeline-item__title">{title}</h3>
     <p class="timeline-item__meta">{meta}</p>
-    <p class="timeline-item__period">{period}</p>
+    {facts.map((fact) => <p class="timeline-item__fact">{fact}</p>)}
     <div class="timeline-item__body">
       <slot />
     </div>
@@ -39,6 +48,25 @@ const { title, meta, period, type = "work" } = Astro.props;
     list-style: none;
     position: relative;
     padding-block-end: var(--space-stack-lg);
+    /* Half step between the head lines: a full stack-xs pulls the
+       date/title/meta group apart; the half step separates without
+       breaking the unit. */
+    --head-gap: calc(var(--space-stack-xs) / 2);
+    /* Marker offset: skip the period eyebrow line and the title's top
+       margin, then center on the title's line box. The squint test pairs
+       the square with the heaviest element — the title — so that is the
+       alignment target. Uses the same tokens as the head spacing below,
+       so the alignment holds in every density. */
+    --marker-offset: calc(
+      var(--typography-label-size) * var(--typography-label-line-height) +
+        var(--head-gap) +
+        (
+          var(--typography-heading-sm-size) *
+            var(--typography-heading-sm-line-height) -
+            var(--timeline-marker-size)
+        ) /
+        2
+    );
   }
 
   /* Vertical line through the marker column. */
@@ -50,9 +78,14 @@ const { title, meta, period, type = "work" } = Astro.props;
     border-inline-start: 1px solid var(--timeline-line-color);
   }
 
+  /* The timeline starts at the first marker, not above it. */
+  .timeline-item:first-child::before {
+    inset-block-start: var(--marker-offset);
+  }
+
   .timeline-item:last-child::before {
     inset-block-end: auto;
-    height: var(--timeline-marker-size);
+    height: calc(var(--marker-offset) + var(--timeline-marker-size));
   }
 
   .timeline-item__marker {
@@ -61,6 +94,7 @@ const { title, meta, period, type = "work" } = Astro.props;
     inline-size: var(--timeline-marker-size);
     block-size: var(--timeline-marker-size);
     background: var(--timeline-marker-background);
+    margin-block-start: var(--marker-offset);
   }
 
   /* Education: outlined square — same color, different fill. */
@@ -69,17 +103,28 @@ const { title, meta, period, type = "work" } = Astro.props;
     border: 2px solid var(--timeline-marker-background);
   }
 
-  .timeline-item__meta {
-    color: var(--color-text-secondary);
+  .timeline-item__title {
+    font-size: var(--typography-heading-sm-size);
+    /* Explicit: the marker offset calc above depends on this line box
+       and on this margin. */
+    line-height: var(--typography-heading-sm-line-height);
+    margin-block-start: var(--head-gap);
   }
 
-  .timeline-item__period {
+  .timeline-item__meta {
+    color: var(--color-text-secondary);
+    margin-block-start: var(--head-gap);
+  }
+
+  .timeline-item__period,
+  .timeline-item__fact {
     color: var(--color-text-muted);
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
+    line-height: var(--typography-label-line-height);
   }
 
   .timeline-item__body {
-    margin-block-start: var(--space-stack-xs);
+    margin-block-start: var(--space-stack-sm);
   }
 </style>

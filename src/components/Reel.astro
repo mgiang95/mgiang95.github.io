@@ -1,0 +1,285 @@
+---
+/**
+ * Reel — a stack of muted clips that plays one after another on a flat
+ * color field. Bandwidth first: only the first clip carries a `src`, the
+ * rest are fetched shortly before their turn. A segmented bar shows how
+ * long the running clip still has; pause and skip are real buttons.
+ *
+ * Progressive enhancement: without JS the first clip loops on its own and
+ * the controls stay hidden — nothing here is content the page depends on.
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Clip {
+  /** Resolved video URL (imported asset). */
+  src: string;
+  /** Still frame shown before the clip has loaded. */
+  poster: ImageMetadata;
+  /** What the clip shows — the accessible name of the video element. */
+  alt: string;
+}
+
+interface Props {
+  /** Accessible name of the whole reel. */
+  label: string;
+  clips: Clip[];
+}
+
+const { label, clips } = Astro.props;
+
+// Posters go through the image pipeline like every other asset; the clips
+// are encoded at 576px, so that is all the poster needs.
+const posters = await Promise.all(
+  clips.map((clip) =>
+    getImage({ src: clip.poster, width: 576, format: "webp", quality: 70 }),
+  ),
+);
+---
+
+<figure class="reel" aria-label={label} data-reel>
+  <div class="reel__stage">
+    {
+      clips.map((clip, index) => (
+        <video
+          class="reel__clip"
+          data-reel-clip
+          src={index === 0 ? clip.src : undefined}
+          data-src={clip.src}
+          poster={posters[index].src}
+          preload={index === 0 ? "auto" : "none"}
+          autoplay={index === 0}
+          loop={index === 0}
+          hidden={index > 0}
+          aria-label={clip.alt}
+          muted
+          playsinline
+          disablepictureinpicture
+        />
+      ))
+    }
+  </div>
+
+  <!-- Hidden until the script takes over: without JS these do nothing. -->
+  <div class="reel__controls" hidden data-reel-controls>
+    <ol class="reel__bars">
+      {
+        clips.map((clip) => (
+          <li class="reel__bar" data-reel-bar>
+            <span class="reel__bar-fill" />
+            <span class="reel__bar-name">{clip.alt}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="reel__actions">
+      <button class="reel__button" type="button" data-reel-toggle>Pause</button>
+      <button class="reel__button" type="button" data-reel-skip>Skip</button>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .reel {
+    margin: 0;
+    display: grid;
+  }
+
+  .reel__stage {
+    display: grid;
+    /* Clips are encoded 4:5 — the field keeps its box before they load. */
+    aspect-ratio: 4 / 5;
+    background: var(--reel-field-background);
+    overflow: hidden;
+  }
+
+  .reel__clip {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Grid placement would otherwise beat the hidden attribute. */
+  .reel__clip[hidden] {
+    display: none;
+  }
+
+  .reel__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--reel-controls-gap);
+    padding-block-start: var(--reel-controls-padding-block-start);
+  }
+
+  .reel__bars {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--reel-bar-gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .reel__bar {
+    /* Set by the script from the clip's currentTime — 0 … 1. */
+    --reel-progress: 0;
+    flex: 1 1 0;
+    block-size: var(--reel-bar-thickness);
+    background: var(--reel-bar-track);
+    overflow: hidden;
+  }
+
+  .reel__bar-fill {
+    display: block;
+    block-size: 100%;
+    background: var(--reel-bar-fill);
+    transform: scaleX(var(--reel-progress));
+    transform-origin: left center;
+  }
+
+  /* The label names the clip for screen readers without showing up. */
+  .reel__bar-name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .reel__actions {
+    display: flex;
+    gap: var(--reel-button-gap);
+  }
+
+  .reel__button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--reel-button-text);
+    cursor: pointer;
+    transition: color var(--motion-state-duration) var(--motion-state-easing);
+  }
+
+  .reel__button:hover {
+    color: var(--reel-button-text-hover);
+  }
+</style>
+
+<script>
+  // Reel behaviour: rotate the clips, draw the progress bar, load the next
+  // clip only when it is nearly due. The markup already plays clip one on
+  // a loop, so everything here is an upgrade, never a requirement.
+  const PRELOAD_LEAD_SECONDS = 3;
+
+  for (const reel of document.querySelectorAll<HTMLElement>("[data-reel]")) {
+    const clips = [
+      ...reel.querySelectorAll<HTMLVideoElement>("[data-reel-clip]"),
+    ];
+    const bars = [...reel.querySelectorAll<HTMLElement>("[data-reel-bar]")];
+    const controls = reel.querySelector<HTMLElement>("[data-reel-controls]");
+    const toggle = reel.querySelector<HTMLButtonElement>("[data-reel-toggle]");
+    const skip = reel.querySelector<HTMLButtonElement>("[data-reel-skip]");
+    if (clips.length === 0 || !controls || !toggle || !skip) continue;
+
+    // The looping single clip becomes a rotation now that we can advance.
+    clips[0].loop = false;
+    controls.hidden = false;
+    skip.hidden = clips.length < 2;
+
+    let index = 0;
+    let frame = 0;
+    // Reduced motion: the reel is ready but waits for an explicit play.
+    let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const setProgress = (i: number, ratio: number) =>
+      bars[i]?.style.setProperty("--reel-progress", String(ratio));
+
+    /** Attaches the source of a clip that was left unloaded on purpose. */
+    const load = (i: number) => {
+      const clip = clips[i];
+      if (!clip.getAttribute("src") && clip.dataset.src) {
+        clip.src = clip.dataset.src;
+      }
+    };
+
+    const draw = () => {
+      const clip = clips[index];
+      if (clip.duration) setProgress(index, clip.currentTime / clip.duration);
+      // Fetch the next clip while this one plays out, not before.
+      if (clip.duration - clip.currentTime < PRELOAD_LEAD_SECONDS) {
+        load((index + 1) % clips.length);
+      }
+      frame = requestAnimationFrame(draw);
+    };
+
+    const stopDrawing = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const setPlaying = (next: boolean) => {
+      playing = next;
+      toggle.textContent = playing ? "Pause" : "Play";
+      if (playing) {
+        // A clip that is not buffered yet rejects play() — fall back to
+        // the paused state instead of leaving a lying button label.
+        clips[index].play().catch(() => setPlaying(false));
+        if (!frame) frame = requestAnimationFrame(draw);
+      } else {
+        clips[index].pause();
+        stopDrawing();
+      }
+    };
+
+    const show = (next: number) => {
+      const previous = clips[index];
+      previous.pause();
+      previous.hidden = true;
+      // Played segments stay filled; a new round clears the whole bar.
+      if (next > index) setProgress(index, 1);
+      else clips.forEach((_, i) => setProgress(i, 0));
+
+      index = next;
+      load(index);
+      const clip = clips[index];
+      clip.hidden = false;
+      clip.currentTime = 0;
+      if (playing) setPlaying(true);
+    };
+
+    for (const clip of clips) {
+      clip.addEventListener("ended", () => show((index + 1) % clips.length));
+    }
+
+    toggle.addEventListener("click", () => setPlaying(!playing));
+    skip.addEventListener("click", () => {
+      show((index + 1) % clips.length);
+      // Skipping is an explicit request to see the next clip.
+      if (!playing) setPlaying(true);
+    });
+
+    // Nothing plays off-screen: an invisible reel costs neither bandwidth
+    // nor battery, and it must not run through its clips unwatched.
+    let pausedByViewport = false;
+    new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && playing) {
+          pausedByViewport = true;
+          setPlaying(false);
+        } else if (entry.isIntersecting && pausedByViewport) {
+          pausedByViewport = false;
+          setPlaying(true);
+        }
+      },
+      { threshold: 0.2 },
+    ).observe(reel);
+
+    setPlaying(playing);
+  }
+</script>

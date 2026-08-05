@@ -1,0 +1,52 @@
+{
+  "outro": {
+    "$description": "Closing contact field: a full-bleed accent surface with the brand mark cropped against its top edge. The poster's field returns as the bookend of a page.",
+    "field": {
+      "background": {
+        "$value": "{color.surface.accent}",
+        "$type": "color",
+        "$description": "Flat accent surface — follows the hue slider like the poster field."
+      },
+      "text": {
+        "$value": "{color.text.on-accent}",
+        "$type": "color",
+        "$description": "Everything on the field, including the outlined mail button."
+      },
+      "padding-block": {
+        "$value": "{space.stack.xl}",
+        "$type": "dimension"
+      },
+      "padding-inline": {
+        "$value": "{space.inset.lg}",
+        "$type": "dimension",
+        "$description": "Added to the gutter the full-bleed field claims outside the text column."
+      },
+      "gap": {
+        "$value": "{space.stack.lg}",
+        "$type": "dimension",
+        "$description": "Between headline, lead and the contact row."
+      }
+    },
+    "heading": {
+      "size": {
+        "$value": "{typography.heading-xl.size}",
+        "$type": "dimension"
+      },
+      "line-height": {
+        "$value": "{typography.heading-xl.line-height}",
+        "$type": "number"
+      }
+    },
+    "actions": {
+      "gap": {
+        "$value": "{space.inline.lg}",
+        "$type": "dimension",
+        "$description": "Between the mail button and the profile links."
+      }
+    },
+    "email": {
+      "padding-block": { "$value": "{space.inset.xs}", "$type": "dimension" },
+      "padding-inline": { "$value": "{space.inset.md}", "$type": "dimension" }
+    }
+  }
+}

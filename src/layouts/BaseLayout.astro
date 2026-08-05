@@ -187,7 +187,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   // Contact: on precise pointers, copy the address instead of launching a
   // mail client that is often unconfigured on desktops. The plain mailto
   // stays the no-JS and touch fallback (mail apps work well there).
-  // Several copy buttons can exist (instrument bar, home outro).
+  // Several copy buttons can exist (instrument bar, the Outro on any page).
   if (navigator.clipboard && matchMedia("(pointer: fine)").matches) {
     for (const link of document.querySelectorAll<HTMLAnchorElement>(
       "[data-copy-email]",

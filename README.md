@@ -16,13 +16,13 @@ token pipeline. Full plan in [SPEC.md](SPEC.md), working rules in
 
 ## Commands
 
-| Command           | Action                                          |
-| ----------------- | ----------------------------------------------- |
-| `npm install`     | Install dependencies                            |
-| `npm run tokens`  | Build `/tokens` → `src/styles/tokens.css`       |
-| `npm run dev`     | Token build + dev server at `localhost:4321`    |
-| `npm run build`   | Token build + production build to `./dist/`     |
-| `npm run preview` | Preview the production build locally            |
+| Command           | Action                                       |
+| ----------------- | -------------------------------------------- |
+| `npm install`     | Install dependencies                         |
+| `npm run tokens`  | Build `/tokens` → `src/styles/tokens.css`    |
+| `npm run dev`     | Token build + dev server at `localhost:4321` |
+| `npm run build`   | Token build + production build to `./dist/`  |
+| `npm run preview` | Preview the production build locally         |
 
 ## Structure
 

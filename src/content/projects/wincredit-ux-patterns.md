@@ -1,14 +1,14 @@
 ---
 title: Redesign and UX patterns for the new software generation
-subtitle: Guided workflows and UI density for WinCredit 3, a B2B credit tool
+subtitle: Guided workflows for WinCredit 3, a B2B credit tool
 description: >-
   Within a cross-functional team I redesigned core features and established UX
-  patterns for the new version of WinCredit — from high-fidelity screens and
+  patterns for the new version of WinCredit. From high-fidelity screens and
   user journey maps to feedback loops with the development team.
 period: 2024 – 2025
 role: UX Designer
-client: BaseNet Informatik AG
-externalUrl: https://www.basenet.ch/en/solutions-en/wincredit/
+client: Finnofleet Schweiz AG
+externalUrl: https://finnofleet.ch/ch-de/loesungen/lendaro/
 related: wincredit-design-system
 keywords:
   - UX Patterns
@@ -17,28 +17,24 @@ keywords:
 heroImage: ../../assets/projects/BNI_redesign-hero.jpg
 featured: true
 order: 2
-draft: true
 achievements:
-  - Streamlined collaboration with fewer design iterations
   - Conceptualized solutions balancing functionality and usability
-  - Redesigned dashboard and features
   - Improved workflows with clear interactions and error prevention
+  - Streamlined collaboration with fewer design iterations
 ---
 
 ## Overview
 
-BaseNet Informatik offers WinCredit, a B2B credit software solution, for over
-two decades: an overview of credit initiation, administration, and associated
-securities for individuals and legal entities. After more than 20 years in
+Finnofleet Schweiz AG offers WinCredit, a B2B credit software solution, which provides an overview of credit initiation and administration for individuals and legal entities. After more than 20 years in
 use, the application had an outdated UI and required updates to support cloud
-migration — with *WinCredit 3*, usability became a key part of the new
+migration with _WinCredit 3_, usability became a key part of the new
 software generation.
 
 As part of a cross-functional team that included business analysts, product
-owners, developers, and designers, I contributed to redesigning core features
-and establishing UX patterns for the new version of WinCredit. My
+owners, developers, and designers, I added value by redesigning core features
+and establishing UX patterns for the new software generation. My
 responsibilities spanned from the initial setup of the design system to
-working as a product designer in an agile environment. Together with the team,
+working as a UX designer in an agile environment. Together with the team,
 we defined requirements and mapped user flows. I created high-fidelity screens
 that visualized new concepts, helping us gather feedback and align on the
 development process.
@@ -54,7 +50,7 @@ inconsistencies and confusion among users and stakeholders maintaining the
 software.
 
 ![Redesign input fields](../../assets/projects/BNI_redesign-input_fields.jpg)
-*Input masks were unrestrictive, which led to inconsistencies and confusion among users*
+_Input masks were unrestrictive, which led to inconsistencies and confusion among users_
 
 ## My responsibilities
 
@@ -79,7 +75,7 @@ the core functionality, but also maintained the customizability required for
 different clients, such as the complexity of a notepad field.
 
 ![Modal-based editing mask](../../assets/projects/BNI_redesign-modal.jpg)
-*Modal-based editing masks ensured that users were aware of the impact of their actions*
+_Modal-based editing masks ensured that users were aware of the impact of their actions_
 
 ## Dashboard development
 
@@ -101,7 +97,7 @@ fulfil the task, and making the dashboard a vital pivot point in the user
 journey.
 
 ![Redesigned dashboard](../../assets/projects/BNI_redesign-dashboard.jpg)
-*From a UX lens, we challenged the value of some features in the dashboard*
+_From a UX lens, we challenged the value of some features in the dashboard_
 
 ## User journey map and complexity reduction
 
@@ -121,7 +117,7 @@ for refining workflows and ensuring alignment across the project, improving
 the overall efficiency of the process.
 
 ![Project summary](../../assets/projects/BNI_redesign-project_summary.jpg)
-*The user journey map compressed the entire use case to question elements in the requirement list*
+_The user journey map compressed the entire use case to question elements in the requirement list_
 
 ## Collaboration with development team
 
@@ -139,14 +135,14 @@ development team, ensuring both the technical and usability aspects were
 optimized.
 
 ![Collaboration](../../assets/projects/BNI_redesign-collaboration.jpg)
-*Data-sync issues were addressed by methods like timestamps and a manual refresh*
+_Data-sync issues were addressed by methods like timestamps and a manual refresh_
 
 ## Challenges faced
 
 The main challenge we faced was gaining traction in a newly established,
 multidisciplinary team. As a UX team, we suggested improvements to ensure
 alignment with development goals such as reviewing HTML/CSS code architecture
-to ensure the maintenance of the components.
+to ensure the maintenance and accessibility of the components.
 
 Another challenge was that some initial features were conceptualized without
 fully considering the technical limitations, which became tangible during the
@@ -156,13 +152,13 @@ proactive approach helped prevent issues and reduced friction as the project
 progressed.
 
 ![UI review](../../assets/projects/BNI_redesign-ui_review.jpg)
-*As UX team, we supported the development team with component construction*
+_As UX team, we supported the development team with component construction_
 
 ## Outcome
 
-In the end, our team successfully streamlined the collaboration process,
+In the end, our team streamlined the collaboration process,
 improving it with each sprint. Our redesigns of the dashboard and core
-features adhered to the principle of UI density, guiding users through the
+features followed the principle of UI density, guiding users through the
 workflow with clear interaction patterns and less visual clutter.
 
 ## Lessons learned
@@ -171,13 +167,11 @@ My takeaway from this project reinforced the importance of pragmatism in UX
 design, balancing ideal design solutions with real-world constraints like
 technology, user needs, and business goals. The success of our work wasn't
 just about making the software visually appealing. It was about making it
-usable, scalable, and adaptable for future growth. Through close
-collaboration, user-centric design, and technical feasibility, we delivered a
-product that was both functional and future-proof.
+usable, scalable, and adaptable for future development.
 
 ## Shoutout
 
-I want to thank Rafael Adame and Sonja Frey for the opportunity to work on
+I want to thank Rafael and Sonja for the opportunity to work on
 this project. Their high-level UX design approach was impressive and something
-I aim to apply in future projects. Lastly, I appreciate the product team,
-especially Damian Hofmann, for their technical explanations on the context.
+I aim to apply in future projects. Lastly, I appreciate the development team,
+especially Damian, for their technical explanations on the context.

@@ -6,10 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
-  worstPair,
-  unresolvedPairs,
-} from "../src/lib/live-contrast.ts";
+import { worstPair, unresolvedPairs } from "../src/lib/live-contrast.ts";
 import { PAIRS } from "../src/lib/color-math.js";
 
 test("palette resolution covers every proof pair, both themes", () => {

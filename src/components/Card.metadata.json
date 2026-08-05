@@ -12,7 +12,7 @@
     "antiPatterns": [
       {
         "scenario": "Card inside Card",
-        "reason": "Nested raised surfaces flatten the elevation logic — raised on raised means nothing.",
+        "reason": "Nested raised surfaces flatten the elevation logic: raised on raised means nothing.",
         "alternative": "Structure the inner content with spacing tokens instead."
       },
       {
@@ -23,7 +23,5 @@
     ]
   },
   "tokenPrefixes": ["card"],
-  "a11y": [
-    "Pass as=\"article\"/\"li\" so the DOM role matches the context"
-  ]
+  "a11y": ["Pass as=\"article\"/\"li\" so the DOM role matches the context"]
 }

@@ -3,15 +3,34 @@
     "family": {
       "$description": "One grotesque, one mono, one origin: Archivo (variable, poster DNA, wdth axis) for display AND body; Fragment Mono (a monospace derived from the Swiss grotesque form) for tokens, annotations, ordinals. Decision documented in the /system case study. Self-hosted via fontsource.",
       "display": {
-        "$value": ["Archivo Variable", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+        "$value": [
+          "Archivo Variable",
+          "Helvetica Neue",
+          "Helvetica",
+          "Arial",
+          "sans-serif"
+        ],
         "$type": "fontFamily"
       },
       "body": {
-        "$value": ["Archivo Variable", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+        "$value": [
+          "Archivo Variable",
+          "Helvetica Neue",
+          "Helvetica",
+          "Arial",
+          "sans-serif"
+        ],
         "$type": "fontFamily"
       },
       "mono": {
-        "$value": ["Fragment Mono", "ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
+        "$value": [
+          "Fragment Mono",
+          "ui-monospace",
+          "SF Mono",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ],
         "$type": "fontFamily"
       }
     },
@@ -19,13 +38,28 @@
       "$description": "Type scale with large contrasts between steps (Swiss typography). Steps 300-400 and 700-900 are fluid: clamp() interpolates between ~375px and ~1280px viewports; the rem term keeps browser zoom working (WCAG 1.4.4), and rem bounds keep the caps zoomable too. Reading sizes ramp gently (300: 16px to 18px, 400: 18px to 20px) — 16px stays the floor on narrow screens where larger type costs line length; labels and code (100-200) stay static.",
       "100": { "$value": "0.75rem", "$type": "dimension" },
       "200": { "$value": "0.875rem", "$type": "dimension" },
-      "300": { "$value": "clamp(1rem, 0.948rem + 0.221vw, 1.125rem)", "$type": "dimension" },
-      "400": { "$value": "clamp(1.125rem, 1.073rem + 0.221vw, 1.25rem)", "$type": "dimension" },
+      "300": {
+        "$value": "clamp(1rem, 0.948rem + 0.221vw, 1.125rem)",
+        "$type": "dimension"
+      },
+      "400": {
+        "$value": "clamp(1.125rem, 1.073rem + 0.221vw, 1.25rem)",
+        "$type": "dimension"
+      },
       "500": { "$value": "1.25rem", "$type": "dimension" },
       "600": { "$value": "1.5rem", "$type": "dimension" },
-      "700": { "$value": "clamp(1.5rem, 1.29rem + 0.88vw, 2rem)", "$type": "dimension" },
-      "800": { "$value": "clamp(2rem, 1.59rem + 1.77vw, 3rem)", "$type": "dimension" },
-      "900": { "$value": "clamp(2.75rem, 2.03rem + 3.09vw, 4.5rem)", "$type": "dimension" }
+      "700": {
+        "$value": "clamp(1.5rem, 1.29rem + 0.88vw, 2rem)",
+        "$type": "dimension"
+      },
+      "800": {
+        "$value": "clamp(2rem, 1.59rem + 1.77vw, 3rem)",
+        "$type": "dimension"
+      },
+      "900": {
+        "$value": "clamp(2.75rem, 2.03rem + 3.09vw, 4.5rem)",
+        "$type": "dimension"
+      }
     },
     "weight": {
       "regular": { "$value": 400, "$type": "fontWeight" },
@@ -33,7 +67,9 @@
       "bold": { "$value": 700, "$type": "fontWeight" }
     },
     "line-height": {
+      "$description": "Four steps, chosen by type size, not by taste: tight is display leading (calibrated for the 800/900 caps, where 1.1 still leaves an open line), snug is the step for headings that actually wrap at reading distance (500-700), base is the reading default, relaxed is for long-form prose.",
       "tight": { "$value": 1.1, "$type": "number" },
+      "snug": { "$value": 1.25, "$type": "number" },
       "base": { "$value": 1.5, "$type": "number" },
       "relaxed": { "$value": 1.7, "$type": "number" }
     }

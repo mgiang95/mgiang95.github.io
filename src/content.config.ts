@@ -66,6 +66,8 @@ const timeline = defineCollection({
     dateStart: z.date(),
     dateEnd: z.date().nullable(),
     note: z.string().optional(),
+    /** Data lines (grade, focus) — rendered as quiet mono lines, not bullets. */
+    facts: z.array(z.string()).default([]),
     // Markdown strings; may contain internal links to /projects/[slug]
     highlights: z.array(z.string()),
   }),
@@ -80,7 +82,6 @@ const certifications = defineCollection({
     issuer: z.string(),
     date: z.string(), // YYYY-MM
     url: z.string().url().optional(),
-    emoji: z.string().optional(),
     description: z.string().optional(),
   }),
 });
@@ -116,13 +117,9 @@ const books = defineCollection({
 /** Prose snippets about the person (intro/bio). */
 const about = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/about" }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       name: z.string(),
-      tagline: z.string(),
-      based: z.string(),
-      profileImage: image().optional(),
-      memojiImage: image().optional(),
       draft: z.boolean().default(false),
     }),
 });

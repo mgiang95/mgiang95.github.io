@@ -19,7 +19,13 @@ const Heading = heading;
 
 <details class="accordion" open={open}>
   <summary class="accordion__summary">
-    {Heading ? <Heading class="accordion__heading">{summary}</Heading> : summary}
+    {
+      Heading ? (
+        <Heading class="accordion__heading">{summary}</Heading>
+      ) : (
+        summary
+      )
+    }
   </summary>
   <div class="accordion__content">
     <slot />

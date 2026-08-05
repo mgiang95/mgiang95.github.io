@@ -4,9 +4,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ThemePanel from "../components/ThemePanel.tsx";
 import ProjectRow from "../components/ProjectRow.astro";
 import Cloud from "../components/Cloud.astro";
+import Outro from "../components/Outro.astro";
 import { ACCENT_RAMP_STEPS } from "../lib/tokens";
 import { tokenTiers } from "../lib/token-tiers";
-import contact from "../data/contact.json";
 
 const tiers = tokenTiers();
 
@@ -25,20 +25,19 @@ const more = (
 >
   <section class="poster" aria-labelledby="poster-headline">
     <p class="poster__kicker">Multidisciplinary designer based in Zurich, CH</p>
-    <h1 class="poster__headline" id="poster-headline">
-      Michael Giang <br /> UX Designer
-    </h1>
+    <h1 class="poster__headline" id="poster-headline">Michael Giang</h1>
 
     <div class="poster__annotations">
       <p class="poster__description">
-        I make complex problems manageable through accessible abstractions. I
-        like to think in sustainable systems and to develop ideas by building
-        them as prototypes, models or notation.
+        I make complex problems manageable by turning them into clear
+        abstractions. I look for patterns, translate them into design systems,
+        and test ideas by building them as prototypes.
       </p>
       <p class="poster__description">
-        This portfolio runs on the same foundation and principles. Every color,
-        space and size on this page resolves from design tokens while keeping
-        accessibility in mind. Feel free to change them and explore my work.
+        This portfolio runs on the same foundation about consistency and
+        maintainability. Every color, space and size on this page resolves from
+        design tokens while keeping accessibility in mind. Feel free to change
+        them and explore my work.
       </p>
     </div>
 
@@ -47,9 +46,8 @@ const more = (
         <Cloud class="poster__cloud" />
         <p class="poster__claim">Drag to shift the hue.</p>
         <p class="poster__facts" aria-hidden="true">
-          <code>--hue: <span data-hue-readout>220</span></code>
+          <code>--hue: <span data-hue-readout>220</span> for</code>
           <code>color.accent.&lbrace;50 … 950&rbrace;</code>
-          <code data-contrast-readout>contrast ≥ 4.5:1 for every hue</code>
         </p>
         <code class="poster__field-label" aria-hidden="true">
           --color-surface-accent
@@ -129,62 +127,11 @@ const more = (
     </div>
   </section>
 
-  <section class="outro" aria-labelledby="outro-heading">
-    <div class="outro__field">
-      <Cloud class="outro__cloud" />
-      <h2 class="outro__heading" id="outro-heading">
-        Interested in connecting?
-      </h2>
-      <p class="outro__lead">
-        I'd love to hear from you! Whether you have questions, or just feel like
-        saying hi, don't hesitate to reach out.
-      </p>
-      <div class="outro__actions">
-        <a
-          class="outro__email"
-          href={`mailto:${contact.email}`}
-          data-copy-email={contact.email}
-        >
-          <span data-contact-label>{contact.email}</span>
-        </a>
-        <a class="outro__link" href={contact.github}>GitHub</a>
-        <a class="outro__link" href={contact.linkedin}>LinkedIn</a>
-      </div>
-    </div>
-  </section>
+  <Outro />
 </BaseLayout>
 
 <script>
-  import { worstPair, currentTheme } from "../lib/live-contrast";
   import { dispatchHueChange, onHueChange } from "../lib/theme-events";
-
-  // Live contrast badge in the annotations: the static claim becomes the
-  // computed proof, following hue drags and scheme switches. The no-JS
-  // markup keeps the static (and still true) guarantee.
-  const contrastReadout = document.querySelector("[data-contrast-readout]");
-  function updateContrast(hueOverride?: number) {
-    if (!contrastReadout) return;
-    const hue =
-      hueOverride ??
-      (Number.parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue("--hue"),
-      ) ||
-        220);
-    const worst = worstPair(currentTheme(), hue);
-    contrastReadout.textContent = `contrast ${worst.ratio.toFixed(2)}:1 @ worst pair · AA ${
-      worst.margin >= 1 ? "✓" : "✗"
-    }`;
-  }
-  updateContrast();
-  // data-theme is applied by a React effect AFTER the pref-change event
-  // fires — observe the attribute itself instead of racing the event.
-  new MutationObserver(() => updateContrast()).observe(
-    document.documentElement,
-    { attributes: true, attributeFilter: ["data-theme"] },
-  );
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () =>
-    updateContrast(),
-  );
 
   // Hue scrubbing on the poster canvas: horizontal dragging maps the full
   // canvas width to 360 degrees. Pointer-only enhancement — the accessible
@@ -246,11 +193,10 @@ const more = (
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
 
-    // Keep the annotation readouts live when the panel slider is the
-    // source. The payload carries the hue — ordering rule in theme-events.
+    // Keep the hue readout live when the panel slider is the source. The
+    // payload carries the hue — ordering rule in theme-events.
     onHueChange((value) => {
       if (readout) readout.textContent = String(Math.round(value));
-      updateContrast(value);
     });
   }
 </script>
@@ -296,11 +242,11 @@ const more = (
   .poster__facts {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-inline-lg);
+    gap: var(--space-inline-sm);
     font-size: var(--typography-label-size);
     /* Held to the text column so the readouts stop running into the half of
        the field the mark occupies — the line wraps instead of colliding. */
-    max-inline-size: 40ch;
+    max-inline-size: 60ch;
   }
 
   /* Pushed to the trailing edge of the instrument row — control typography,
@@ -322,7 +268,7 @@ const more = (
      and runs edge to edge — the one deliberate grid violation (SPEC §7). */
   .poster__canvas {
     margin-inline: calc(50% - 50vw);
-    margin-block-start: var(--space-stack-md);
+    margin-block-start: var(--space-stack-xl);
     display: grid;
     min-block-size: clamp(18rem, 55svh, 34rem);
     cursor: ew-resize;
@@ -528,12 +474,16 @@ const more = (
     color: var(--color-text-secondary);
   }
 
+  /* Baseline, not top: the period is mono at label size, project and focus
+     are prose at body size. Aligning the boxes puts three different line
+     boxes flush at the top, so their first lines land at three different
+     heights; aligning the baselines makes the row read as one line. */
   .more__table th,
   .more__table td {
     padding: var(--space-inset-xs) var(--space-inline-lg) var(--space-inset-xs)
       0;
     border-block-end: 1px solid var(--color-border-default);
-    vertical-align: top;
+    vertical-align: baseline;
   }
 
   .more__period {
@@ -545,91 +495,5 @@ const more = (
 
   .more__focus {
     color: var(--color-text-secondary);
-  }
-
-  /* Outro: the poster's accent field returns as the closing bookend. */
-  .outro {
-    margin-block-start: var(--space-stack-xl);
-  }
-
-  .outro__field {
-    position: relative;
-    overflow: hidden;
-    margin-inline: calc(50% - 50vw);
-    padding-block: var(--space-stack-xl);
-    padding-inline: calc(max(0px, 50vw - 36rem) + var(--space-inset-lg));
-    background: var(--color-surface-accent);
-    color: var(--color-text-on-accent);
-    display: grid;
-    gap: var(--space-stack-lg);
-    justify-items: start;
-  }
-
-  /* The bookend: the same mark, upright, cropped against the top edge instead
-     of the bottom — the poster's shape returns from the other side. */
-  .outro__cloud {
-    position: absolute;
-    z-index: 0;
-    inset-inline-end: -4vw;
-    inset-block-start: -22%;
-    inline-size: clamp(18rem, 40vw, 44rem);
-    aspect-ratio: 1668 / 1091;
-  }
-
-  @media (max-width: 60rem) {
-    .outro__cloud {
-      display: none;
-    }
-  }
-
-  .outro__heading,
-  .outro__actions {
-    position: relative;
-    z-index: 1;
-  }
-
-  .outro__heading {
-    font-size: var(--font-size-800);
-    font-stretch: 115%;
-    line-height: var(--font-line-height-tight);
-    max-width: 24ch;
-  }
-
-  .outro__lead {
-    max-width: 65ch;
-  }
-
-  .outro__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-inline-lg);
-  }
-
-  .outro__email {
-    font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    padding: var(--space-inset-xs) var(--space-inset-md);
-    border: 1px solid var(--color-text-on-accent);
-    color: var(--color-text-on-accent);
-    text-decoration: none;
-    transition:
-      background-color var(--motion-state-duration) var(--motion-state-easing),
-      color var(--motion-state-duration) var(--motion-state-easing);
-  }
-
-  .outro__email:hover {
-    background: var(--color-text-on-accent);
-    color: var(--color-surface-accent);
-  }
-
-  .outro__link {
-    font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    color: var(--color-text-on-accent);
-  }
-
-  .outro__link:hover {
-    color: var(--color-text-on-accent);
   }
 </style>

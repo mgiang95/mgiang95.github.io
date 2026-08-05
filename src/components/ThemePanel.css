@@ -10,6 +10,18 @@
   max-inline-size: 28rem;
 }
 
+/* Title and the way back to the defaults share one line: the reset acts on
+   the whole panel, not on one of its groups, so it sits above them all — and
+   the hairline that used to belong to the heading now closes the head row. */
+.theme-panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-inline-md);
+  padding-block-end: var(--space-stack-xs);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
 .theme-panel__heading {
   font-family: var(--typography-label-family);
   font-size: var(--typography-label-size);
@@ -17,8 +29,32 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-text-primary);
-  padding-block-end: var(--space-stack-xs);
-  border-block-end: 1px solid var(--color-border-default);
+}
+
+/* Control typography, like the switches it undoes. Disabled while the theme
+   is already at its defaults — the state is the answer to "is this stock?". */
+.theme-panel__reset {
+  font-family: var(--typography-control-family);
+  font-size: var(--typography-control-size);
+  line-height: var(--typography-control-line-height);
+  color: var(--color-interactive-default);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--motion-state-duration) var(--motion-state-easing);
+}
+
+.theme-panel__reset:hover:not(:disabled) {
+  color: var(--color-interactive-hover);
+}
+
+.theme-panel__reset:disabled {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  cursor: default;
 }
 
 .theme-panel__label {

@@ -1,6 +1,6 @@
 {
   "name": "Badge",
-  "description": "Small technical label in mono type — skills, tech stack, token names, contrast values.",
+  "description": "Small technical label in mono type: skills, tech stack, token names, contrast values.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],

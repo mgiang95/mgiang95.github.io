@@ -5,9 +5,7 @@
   "jsRequired": false,
   "variants": [],
   "usage": {
-    "useCases": [
-      "Component documentation entries on /system"
-    ],
+    "useCases": ["Component documentation entries on /system"],
     "antiPatterns": [
       {
         "scenario": "Writing component docs as free-form markup next to it",

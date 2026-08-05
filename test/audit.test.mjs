@@ -32,7 +32,18 @@ test("audit: clean fixture reports zero violations", async () => {
 test("audit: broken fixture fires every rule at least once", async () => {
   const { violations } = await runAudit(fixtureConfig("bad"));
   const fired = new Set(violations.map((v) => v.rule));
-  for (const rule of ["T1", "T3", "T4", "C1", "C2", "C3", "C4", "C5", "M1", "P1"]) {
+  for (const rule of [
+    "T1",
+    "T3",
+    "T4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "M1",
+    "P1",
+  ]) {
     assert.ok(fired.has(rule), `expected rule ${rule} to fire`);
   }
 });

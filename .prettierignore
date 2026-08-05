@@ -1,0 +1,22 @@
+# Generated artefacts — the pipeline owns these files, no tool edits them by
+# hand (CLAUDE.md invariant 4). Paths mirror scripts/ds.config.mjs.
+src/styles/tokens.css
+figma/plugin/
+.tokens-build/
+
+# Build output
+dist/
+.astro/
+
+# Two hand-plotted SVG diagrams live here (105 lines of coordinates that read
+# as columns). prettier-plugin-astro cannot format around them: it expands
+# every attribute onto its own line, and `<!-- prettier-ignore -->` corrupts
+# the output — it eats the opening `<svg` tag. So the file opts out entirely.
+# It is a leaf page, not shared code. The token auditor still covers it.
+src/pages/system.astro
+
+# Migration source only, never deployed, never imported.
+legacy/
+
+# Lockfile
+package-lock.json
