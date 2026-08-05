@@ -17,7 +17,6 @@ keywords:
 heroImage: ../../assets/projects/BNI_DS-hero.jpg
 featured: true
 order: 1
-draft: true
 achievements:
   - A fully production-ready design system used across multiple products
   - Improved consistency, scalability and flexibility of the design system
@@ -26,13 +25,12 @@ achievements:
 
 ## Project context
 
-WinCredit is a B2B credit software solution that provides an overview of credit initiation, administration, and associated collateral for both individuals and legal entities. With _WinCredit 3_, the application moved from a Windows desktop client to a web application built in Angular. Also its design foundation had to move with it, rebuilt on top of Bootstrap as CSS Framework.
+WinCredit is a B2B credit software solution that provides an overview of credit initiation and administration for both individuals and legal entiteis. With _WinCredit 3_, the application moved from a Windows desktop client to a web application built in Angular. Also its design foundation had to move with it, rebuilt on top of Bootstrap as CSS Framework.
 
 As part of the _WinCredit 3_ project, our design team migrated the component library from Adobe XD to Figma. The goal was to establish a scalable and efficient design system that could support not only _WinCredit 3_ but also
-other company products. This system became a central source of truth, accessible to designers and stakeholders for assets, common patterns and code components.
+other company software products. This system became a central source of truth, accessible to designers and stakeholders for assets, common patterns and code components.
 
-There was a central design language, but individual child themes were derived depending on the project. These individual themes mostly affected color,
-fonts, spacing, assets or border radiuses. Since every product had Bootstrap 5 as foundational framework, this would also streamline processes within the design team.
+There was a central design language, but individual child themes were derived depending on the project. Since every product had Bootstrap 5 as foundational framework, this would also streamline processes within the design team.
 
 ![CSS hierarchy](../../assets/projects/BNI_DS-css-hierarchy.jpg)
 _There was a central design language, but individual child themes were derived depending on the project_
@@ -41,7 +39,7 @@ _There was a central design language, but individual child themes were derived d
 
 Before the project began, Adobe XD was the main tool to design components, but it had become outdated in recent years. Tasks like creating high-fidelity screens became increasingly tedious as projects grew in complexity.
 
-The other two designers had primarily been focused on cross-functional work and developing new features, which left less time for maintaining the components.
+The other two designers had primarily been focused on cross-functional work and meeting project deadlines, which left less time for the maintenance of the compoents.
 
 Although an initial cost-benefit analysis suggested that migrating to Figma might not be essential, growing design requirements, new functionality, and the launch of WinCredit 3 made the transition viable.
 
@@ -76,14 +74,10 @@ to Figma. For the process I drew inspiration from articles by
 [Alice Packard](https://www.alicepackarddesign.com/blog/12-ways-to-make-your-figma-components-more-delightful-to-use)
 and the
 [design team of Doctolib](https://medium.com/doctolib/building-smarter-figma-components-crafting-for-efficiency-91704229643)
-while adhering to the specified QA standards.
+while adhering to the QA standards specified by the team.
 
-This process involved rebuilding each component from scratch to ensure
-consistency and precision. I established patterns for layer naming conventions
-and usage guides to improve clarity. In addition, I set conventions to
-leverage advanced design components such as instance swap properties (before Figma implemented them natively) and starter kits to streamline the workflow.
-
-During the transition, I encountered initial performance issues with stakeholders, particularly related to layer count and file size, which I addressed by optimizing the components, for example by reducing hidden layers
+This process involved rebuilding each component from scratch and I established patterns for layer naming conventions
+and usage guides to improve clarity. During the transition, I encountered initial performance issues with stakeholders, particularly related to layer count and file size, which I addressed by optimizing the components, for example by reducing hidden layers
 and separating loaded design files in feature epics.
 
 ![Quality assurance](../../assets/projects/BNI_DS-qa_assurance.jpg)
@@ -91,17 +85,18 @@ _Components were built from scratch adhering to specified QA standards_
 
 ## Standardized design library for cross-project consistency
 
-In the trajectory of the project, standards for design components and interaction patterns were defined in a library in collaboration with the design team. It follows
+Standards for design components and interaction patterns were defined in a library in collaboration with the design team. It follows
 [Brad Frost's atomic design paradigm](https://atomicdesign.bradfrost.com/chapter-2/) while reflecting the documentation structure of Bootstrap 5, which is the visual code base of the product family. Instead of atoms, molecules and
-organisms, we categorized our files into components, layout, forms and content. This step helped to ensure that all designers and developers were able to navigate across four different projects.
+organisms, we categorized our files into components, layout, forms and content. This step helped to ensure that all designers and developers were able to navigate across four different products.
+
+Buttons, form fields, tables, modals and navigation carried across all of the four products and became the core library, while components that only one domain required stayed in that product's own files. Therefore, a change made for one could no longer ripple into three others. Visual differences ran through the theme layer instead of through duplicated components and each product overrides color, typography, spacing, assets and border radiuses on the same Bootstrap foundation.
 
 ![Design system components](../../assets/projects/BNI_DS-design_system_components.jpg)
 _The hierarchy of the design files reflected the Bootstrap 5 documentation_
 
 ## Continuous optimization of components and screen design process
 
-As part of my responsibility, I continuously improved the components based on feedback from the design team. For example, I introduced the switch from base components to the use of instance swap component properties in the component library to facilitate maintainability. This approach ensured that the components not only met the current project requirements, but were modular to implement in future
-applications.
+As part of my responsibility, I continuously improved the components based on feedback from the design team. For example, I set conventions to leverage advanced design components such as instance swap properties (before Figma implemented them natively) and starter kits to streamline the workflow. This ensured that the components not only met the current project requirements, but were modular to implement in future applications.
 
 With new component iterations, I introduced a process to indicate and archive deprecated components (inspired by the
 [Verizon product team](https://www.youtube.com/watch?t=703&v=LjFIUk1MNp8&feature=youtu.be)).
@@ -113,7 +108,7 @@ _A deprecation process indicated and archived outdated components_
 
 ## Stakeholder education
 
-Finally, I facilitated brown-bag sessions to onboard the design team and development team. These sessions ensured that everyone involved could get familiar with Figma and navigate through the new design system in their
+Finally, I held brown-bag sessions to onboard the design team and development team. These sessions ensured that everyone involved could get familiar with Figma and navigate through the new design system in their
 respective roles. It also involved weekly open hours to improve component composition and monthly sessions to discuss further opportunities such as
 implementing variables or plugins.
 
@@ -122,12 +117,10 @@ _Brown-bag sessions helped to introduce how to navigate through the file structu
 
 ## Challenges faced
 
-The main challenge was to create an appropriate shared resource and understanding for all stakeholders, while ensuring that this design system was ready for production. Whilst I had experience of setting up Figma components
-from previous projects, in most cases the system was set up for other designers. Therefore, this project required attention to detail as well as
-collaboration between the different disciplines and the pace to finish deliverables.
+My main challenge was to create an appropriate shared resource and understanding for all stakeholders, while ensuring that this design system was ready for production. Whilst I had experience of setting up Figma components
+from previous projects, in most cases the system was set up for mostly designers. Therefore, this project required attention to detail as well as collaboration between the different disciplines and the pace to finish deliverables.
 
-Another challenge during the design was the performance and file size of the components within Figma. While in the project, we had issues with loading times as all the designs were located in a few files. Splitting the files into
-several was one option, but to find a sustainable solution I also had to rework the component files to reduce complexity and layer count.
+Another challenge was the performance of the components within Figma. Wwe had issues with loading times as all the designs were located in a few files. Splitting the files into several was one option, but to find a sustainable solution I also had to rework the component files to reduce complexity and layer count.
 
 ## Outcome
 
@@ -137,5 +130,5 @@ The transition to Figma not only improved the scalability of the design system b
 
 Looking back, the decision to migrate to Figma was a crucial step in future-proofing the design system, both for this and future projects. In an earlier design job in 2021, I had suggested the creation of a dedicated "librarian" role to manage component libraries.
 
-This project highlighted the significance of that role even more, as maintaining a healthy design system requires ongoing attention. Nevertheless, it was a balancing act between the maintenance of the library and the primary
-goal of shipping deliverables. When the project roadmap became more urgent, it was tangible that the library was getting dusty, highlighting that it is a living document after all.
+This project highlighted the significance of that role even more, as maintaining a healthy design system requires ongoing attention. In the end, it was a balancing act between the maintenance of the library and the primary
+goal of shipping deliverables.

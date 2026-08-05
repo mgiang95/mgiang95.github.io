@@ -63,17 +63,9 @@ const semanticOther = [
   ...flattenTokens(semanticMotion),
 ];
 
-// Annotation facts — computed, not written, so they cannot go stale.
-const componentCount = Object.keys(
-  import.meta.glob("../components/*.metadata.json"),
-).length;
-
 // Tier lists for the TokenInspector — globbed from the same DTCG sources
 // as everything else (shared with the instrument bar in BaseLayout).
 const tiers = tokenTiers();
-
-const tokenVarCount =
-  tiers.primitive.length + tiers.semantic.length + tiers.component.length;
 
 // Reel demo clips — same assets and resolution logic as the About page.
 const reelClipModules = import.meta.glob<string>(
@@ -112,11 +104,6 @@ const componentTabs = [
   description="How this site is built: token architecture, theming mechanics, guardrails and component docs."
 >
   <h1>How this site is built</h1>
-  <p class="annotations" aria-hidden="true">
-    <code>{componentCount} components</code>
-    <code>{tokenVarCount} custom properties</code>
-    <code>audit passing</code>
-  </p>
   <p class="system__lead">
     Every page you have seen runs on the system documented here. This page
     explains the decisions behind it. Its reference docs are generated from
@@ -344,8 +331,8 @@ const componentTabs = [
     <p>
       A portfolio whose central claim can be checked in the browser instead
       of asserted in prose. Drag the hue, flip the scheme, inspect any
-      element: nothing breaks, and the numbers under the heading above are
-      computed from the same files that style this page.
+      element: nothing breaks, and the reference below is generated from the
+      same files that style this page.
     </p>
   </div>
 

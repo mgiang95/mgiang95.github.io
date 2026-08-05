@@ -5,8 +5,8 @@ description: >-
   Years of added features left the UI cluttered and slow for large fleets. We
   made the software modular, so customers enable only the functions they need.
 summary: >-
-  A desktop application that analyses forklift data used by single warehouses
-  and international companies alike. This one-size-fits-all approach had bloated the software. Our design team made it
+  A desktop application that analyses forklift data used by small warehouses
+  to international companies. This one-size-fits-all approach had bloated the software. Our design team made it
   modular, modernized the UI and evolved the component library underneath.
 period: 2018 – 2020
 role: Interaction Designer
@@ -19,7 +19,6 @@ keywords:
 heroImage: ../../assets/projects/connect_desk-hero.jpg
 featured: true
 order: 4
-draft: true
 achievements:
   - Software modularization for performance improvements
   - New features such as Zone Control, battery management and driver reports
@@ -29,8 +28,8 @@ achievements:
 ## About connect:desk
 
 Linde Material Handling GmbH, a leading industrial truck manufacturer, offers
-_connect:desk_ as a complementing software tool. It provides an overview in
-managing and analyzing data from connected industrial trucks. This enables
+_connect:desk_ as complementing software tool. It provides an overview in
+managing and analyzing data from connected vehicles. This enables
 features like accident detection, usage data and further detailed reports on
 vehicle performance.
 
@@ -74,7 +73,7 @@ settings, but since this was also a process with sensitive dependencies,
 access was restricted by an additional permission system to prevent
 unauthorized adjustments.
 
-The development of this approach also involved close collaboration with the
+THis approach also involved close collaboration with the
 development team. It was crucial to update the component library regularly and
 maintain system stability across the platform, ensuring that new or modified
 features integrated seamlessly with existing ones.
@@ -115,25 +114,19 @@ _The feature required new UI elements, such as draggable radii for adjusting zon
 As part of the connect:desk redesign, our team focused on modernizing the UI,
 originally released in 2012 when skeuomorphism was still broadly represented.
 With stacking features and newly introduced UI elements, we faced performance
-issues, especially for clients managing larger fleets. To tackle this, we
-streamlined our component library, collaborating closely with the development
-team to ensure all updates aligned with evolving design requirements.
+issues, especially for clients managing larger fleets.
 
 We explored several design variants, from minimal tweaks to more radical
 facelifts. Ultimately, we chose a minimal approach, retaining the existing
 information architecture and focusing on interchangeable icons and subtle
 color adjustments, especially given the constraints of JavaFX. Key UI elements
-like buttons, input fields, and the app frame were updated, leading to better
-performance, particularly through modularization.
+like buttons, input fields, and the app frame were updated, leading to faster loading times, particularly through modularization.
 
 Removing skeuomorphism and transitioning to a cleaner, more modern design
 required us to adjust the component library which followed
 [Brad Frost's Atomic Design methodology](https://atomicdesign.bradfrost.com/chapter-2/).
-During the process, we encountered challenges such as naming conventions,
-which were resolved through close collaboration with developers, aligning
-mental models and ensuring consistency in the final components. Clear
-communication with the development team ensured smooth implementation
-throughout the process.
+During the process, we streamlined naming conventions,
+which were aligned with the mental models of the development team, ensuring consistency in the final components.
 
 ![Isometric view](../../assets/projects/connect_desk-isometric.jpg)
 _The facelift removed skeuomorphic patterns and transitioned to a cleaner, more modern design_
@@ -146,7 +139,7 @@ against, but the feedback from customers and from our the service teams was
 consistent. The software felt noticeably faster, especially for the large
 fleets that had suffered most from the clutter.
 
-Zone control, battery management and driver reports went live as new features,
+Zone control, battery management, driver reports and smaller quality of life updates went live as new features,
 and the component library came out of the project in a state where the next
 feature could be built from existing parts instead of new ones.
 
@@ -161,6 +154,5 @@ product life cycle.
 
 ## Shoutout
 
-Thanks to the design team at stellar design und engineering GmbH, who challenged me daily
-to push my design skills to their boundaries and expand my knowledge of the
-tools for this client project.
+Thanks to the Marcel, Kai, Michael and Kim at stellar design und engineering GmbH, who challenged me daily
+to push my design skills to their boundaries and expand my knowledge of the tools.

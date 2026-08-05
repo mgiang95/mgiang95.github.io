@@ -104,7 +104,7 @@ const paragraph = summary ?? description;
   .project-row__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-inline-lg);
+    gap: var(--space-stack-xs) var(--space-inline-lg);
     inline-size: 100%;
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
@@ -122,15 +122,23 @@ const paragraph = summary ?? description;
   }
 
   .project-row__subtitle {
-    max-width: 45ch;
+    max-width: 55ch;
     color: var(--color-text-secondary);
   }
 
   /* The period runs out to the trailing edge of the row, opposite the deck:
-     all cases share one date axis, so the index scans as a column of dates. */
+     all cases share one date axis, so the index scans as a column of dates.
+     Only once the row is wide enough to hold both on one line — on narrow
+     screens the meta line wraps, and a trailing-edge date would float alone
+     on the right instead of sitting on the text's left axis. */
   .project-row__period {
-    margin-inline-start: auto;
     white-space: nowrap;
+  }
+
+  @media (min-width: 45rem) {
+    .project-row__period {
+      margin-inline-start: auto;
+    }
   }
 
   /* The paragraph carries the case: what the product is, what was wrong,
