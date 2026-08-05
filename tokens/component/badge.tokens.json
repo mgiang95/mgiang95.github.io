@@ -7,6 +7,9 @@
     "padding-block": { "$value": "{space.inline.xs}", "$type": "dimension" },
     "radius": { "$value": "{radius.control}", "$type": "dimension" },
     "font-size": { "$value": "{typography.label.size}", "$type": "dimension" },
-    "font-family": { "$value": "{typography.label.family}", "$type": "fontFamily" }
+    "font-family": {
+      "$value": "{typography.label.family}",
+      "$type": "fontFamily"
+    }
   }
 }

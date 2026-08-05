@@ -98,10 +98,16 @@ export default function ThemePanel({ variant = "panel" }: Props) {
   useEffect(
     () =>
       onPrefChange(({ kind, value }) => {
-        if (kind === "scheme" && (value === "system" || value === "light" || value === "dark")) {
+        if (
+          kind === "scheme" &&
+          (value === "system" || value === "light" || value === "dark")
+        ) {
           setScheme(value);
         }
-        if (kind === "density" && (value === "tight" || value === "normal" || value === "comfy")) {
+        if (
+          kind === "density" &&
+          (value === "tight" || value === "normal" || value === "comfy")
+        ) {
           setDensity(value);
         }
       }),
@@ -277,7 +283,10 @@ export default function ThemePanel({ variant = "panel" }: Props) {
   }
 
   return (
-    <section className="theme-panel" aria-labelledby={`theme-panel-heading-${uid}`}>
+    <section
+      className="theme-panel"
+      aria-labelledby={`theme-panel-heading-${uid}`}
+    >
       <div className="theme-panel__head">
         <h2 className="theme-panel__heading" id={`theme-panel-heading-${uid}`}>
           Theme
@@ -286,7 +295,10 @@ export default function ThemePanel({ variant = "panel" }: Props) {
       </div>
 
       <div className="theme-panel__control">
-        <label className="theme-panel__label" htmlFor={`theme-panel-hue-${uid}`}>
+        <label
+          className="theme-panel__label"
+          htmlFor={`theme-panel-hue-${uid}`}
+        >
           Hue <code className="theme-panel__token">--hue: {hue}</code>
         </label>
         <input

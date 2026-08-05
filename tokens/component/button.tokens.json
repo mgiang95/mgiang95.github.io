@@ -1,9 +1,18 @@
 {
   "button": {
     "primary": {
-      "background": { "$value": "{color.interactive.default}", "$type": "color" },
-      "background-hover": { "$value": "{color.interactive.hover}", "$type": "color" },
-      "background-active": { "$value": "{color.interactive.active}", "$type": "color" },
+      "background": {
+        "$value": "{color.interactive.default}",
+        "$type": "color"
+      },
+      "background-hover": {
+        "$value": "{color.interactive.hover}",
+        "$type": "color"
+      },
+      "background-active": {
+        "$value": "{color.interactive.active}",
+        "$type": "color"
+      },
       "text": { "$value": "{color.text.on-accent}", "$type": "color" }
     },
     "secondary": {
@@ -14,11 +23,17 @@
         "$type": "color",
         "$description": "Outline sharpens with the text on hover."
       },
-      "background-hover": { "$value": "{color.surface.sunken}", "$type": "color" }
+      "background-hover": {
+        "$value": "{color.surface.sunken}",
+        "$type": "color"
+      }
     },
     "ghost": {
       "text": { "$value": "{color.interactive.default}", "$type": "color" },
-      "background-hover": { "$value": "{color.surface.sunken}", "$type": "color" }
+      "background-hover": {
+        "$value": "{color.surface.sunken}",
+        "$type": "color"
+      }
     },
     "padding-inline": { "$value": "{space.inset.md}", "$type": "dimension" },
     "padding-block": { "$value": "{space.inset.xs}", "$type": "dimension" },

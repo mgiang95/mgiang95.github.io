@@ -23,7 +23,5 @@
     ]
   },
   "tokenPrefixes": ["card"],
-  "a11y": [
-    "Pass as=\"article\"/\"li\" so the DOM role matches the context"
-  ]
+  "a11y": ["Pass as=\"article\"/\"li\" so the DOM role matches the context"]
 }

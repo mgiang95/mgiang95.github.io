@@ -34,12 +34,15 @@ Die wichtigsten Konzepte:
   // Er läuft NUR beim Build, nie im Browser.
   const name = "Michael";
   ---
+
   <!-- Ab hier: HTML mit {Ausdrücken} wie in JSX -->
   <h1>Hello, {name}</h1>
 
   <style>
     /* Scoped: gilt nur für diese Komponente */
-    h1 { color: var(--color-text-primary); }
+    h1 {
+      color: var(--color-text-primary);
+    }
   </style>
   ```
 
@@ -57,11 +60,11 @@ Die wichtigsten Konzepte:
 
 ### Warum drei UI-Technologien?
 
-| Technologie | Wofür | Beispiel |
-|---|---|---|
-| **Astro** | Alles Statische: Struktur, Inhalt | `Button`, `Card`, `TimelineItem` |
-| **React** | Interaktive Inseln mit State | `ThemePanel` (Hue-Regler, Kontrast-Badge) |
-| **Lit (Web Component)** | Wiederverwendbares Verhalten, auch außerhalb dieses Projekts | `TokenInspector` |
+| Technologie             | Wofür                                                        | Beispiel                                  |
+| ----------------------- | ------------------------------------------------------------ | ----------------------------------------- |
+| **Astro**               | Alles Statische: Struktur, Inhalt                            | `Button`, `Card`, `TimelineItem`          |
+| **React**               | Interaktive Inseln mit State                                 | `ThemePanel` (Hue-Regler, Kontrast-Badge) |
+| **Lit (Web Component)** | Wiederverwendbares Verhalten, auch außerhalb dieses Projekts | `TokenInspector`                          |
 
 Faustregel: Neue Komponenten sind **Astro**, außer sie brauchen zwingend
 Interaktivität im Browser.
@@ -118,17 +121,17 @@ wo verletzt wurde.
 
 Alle Befehle laufen im Projekt-Root:
 
-| Befehl | Was er tut |
-|---|---|
-| `npm install` | Abhängigkeiten installieren (einmalig / nach `git pull`) |
-| `npm run dev` | Tokens bauen + Dev-Server starten (`http://localhost:4321`), lädt bei Dateiänderungen automatisch neu |
-| `npm run build` | Kompletter Produktions-Build: Tokens → Kontrast-Proof → Auditor → Tests → Astro-Build nach `dist/` |
-| `npm run preview` | Den fertigen `dist/`-Build lokal anschauen |
-| `npm run tokens` | Nur die Token-Pipeline laufen lassen (JSON → CSS) |
-| `npm run check:contrast` | Beweist, dass alle Text/Flächen-Paare für jeden Hue WCAG AA erfüllen |
-| `npm run audit` | Regel-Wächter (Token-Hierarchie, BEM, Metadata) |
-| `npm test` | Unit-Tests in `/test` (testet die Wächter-Scripts selbst) |
-| `npm run clean` | Build-Caches löschen (hilft bei komischen Cache-Problemen) |
+| Befehl                   | Was er tut                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `npm install`            | Abhängigkeiten installieren (einmalig / nach `git pull`)                                              |
+| `npm run dev`            | Tokens bauen + Dev-Server starten (`http://localhost:4321`), lädt bei Dateiänderungen automatisch neu |
+| `npm run build`          | Kompletter Produktions-Build: Tokens → Kontrast-Proof → Auditor → Tests → Astro-Build nach `dist/`    |
+| `npm run preview`        | Den fertigen `dist/`-Build lokal anschauen                                                            |
+| `npm run tokens`         | Nur die Token-Pipeline laufen lassen (JSON → CSS)                                                     |
+| `npm run check:contrast` | Beweist, dass alle Text/Flächen-Paare für jeden Hue WCAG AA erfüllen                                  |
+| `npm run audit`          | Regel-Wächter (Token-Hierarchie, BEM, Metadata)                                                       |
+| `npm test`               | Unit-Tests in `/test` (testet die Wächter-Scripts selbst)                                             |
+| `npm run clean`          | Build-Caches löschen (hilft bei komischen Cache-Problemen)                                            |
 
 **Vor jedem Commit:** `npm run build` einmal durchlaufen lassen — das führt
 alle Prüfungen in der richtigen Reihenfolge aus.
@@ -225,6 +228,7 @@ interface Props {
 }
 const { variant = "default" } = Astro.props;
 ---
+
 <div class={`mein-block mein-block--${variant}`}>
   <slot />
 </div>
@@ -258,14 +262,14 @@ Alle Texte der Seite liegen in `src/content/` — du änderst Inhalte, indem du
 diese Dateien bearbeitest. Kein Code nötig. **Sichtbare Inhalte sind immer
 auf Englisch.**
 
-| Ordner | Format | Was |
-|---|---|---|
-| `projects/` | Markdown | Case Studies und kleinere Projekte |
-| `notes/` | Markdown | Notes (Blog-artige Einträge) |
-| `books/` | JSON | Reading-Log auf /about (eine Datei pro Buch) |
-| `timeline/` | YAML | CV-Timeline auf /about |
-| `certifications/` | JSON | Zertifikate, Stipendien, Awards |
-| `about/` | Markdown | Intro/Bio-Text |
+| Ordner            | Format   | Was                                          |
+| ----------------- | -------- | -------------------------------------------- |
+| `projects/`       | Markdown | Case Studies und kleinere Projekte           |
+| `notes/`          | Markdown | Notes (Blog-artige Einträge)                 |
+| `books/`          | JSON     | Reading-Log auf /about (eine Datei pro Buch) |
+| `timeline/`       | YAML     | CV-Timeline auf /about                       |
+| `certifications/` | JSON     | Zertifikate, Stipendien, Awards              |
+| `about/`          | Markdown | Intro/Bio-Text                               |
 
 Jede Datei hat **Frontmatter** (der `---`-Block oben): Metadaten wie Titel
 und Datum. Welche Felder erlaubt/Pflicht sind, definiert

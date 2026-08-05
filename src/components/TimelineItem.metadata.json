@@ -5,7 +5,10 @@
   "jsRequired": false,
   "variants": [
     { "name": "work", "use": "Employment stations: filled accent square." },
-    { "name": "education", "use": "Degrees and studies: outlined accent square." }
+    {
+      "name": "education",
+      "use": "Degrees and studies: outlined accent square."
+    }
   ],
   "usage": {
     "useCases": [

@@ -28,7 +28,10 @@
       }
     },
     "heading": {
-      "size": { "$value": "{typography.heading-xl.size}", "$type": "dimension" },
+      "size": {
+        "$value": "{typography.heading-xl.size}",
+        "$type": "dimension"
+      },
       "line-height": {
         "$value": "{typography.heading-xl.line-height}",
         "$type": "number"

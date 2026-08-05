@@ -4,9 +4,18 @@
   "renderer": "lit",
   "jsRequired": true,
   "variants": [
-    { "name": "default", "use": "Labelled text button: the /system docs demo." },
-    { "name": "compact", "use": "Outlined-pipette (eyedropper) icon trigger for the instrument bar: a single silhouette path that switches from stroked outline to solid fill on an accent chip while inspecting; counterpart to the filled theme swatch." },
-    { "name": "compact + label", "use": "Hint form (square + visible text, inherits surrounding color) that sits in the hero's instrument row next to scheme/density (never inside the drag canvas: pointer capture would steal its clicks). Only one instance is active at a time; activating one deactivates the others." }
+    {
+      "name": "default",
+      "use": "Labelled text button: the /system docs demo."
+    },
+    {
+      "name": "compact",
+      "use": "Outlined-pipette (eyedropper) icon trigger for the instrument bar: a single silhouette path that switches from stroked outline to solid fill on an accent chip while inspecting; counterpart to the filled theme swatch."
+    },
+    {
+      "name": "compact + label",
+      "use": "Hint form (square + visible text, inherits surrounding color) that sits in the hero's instrument row next to scheme/density (never inside the drag canvas: pointer capture would steal its clicks). Only one instance is active at a time; activating one deactivates the others."
+    }
   ],
   "usage": {
     "useCases": [

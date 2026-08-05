@@ -45,7 +45,11 @@ const { meta, tokens } = Astro.props;
     <Badge>{meta.renderer}</Badge>
     <Badge>{meta.jsRequired ? "requires JS" : "zero JS"}</Badge>
     <Badge>
-      {meta.tokenPrefixes.length ? `${meta.tokenPrefixes.join(", ")}.*` : "semantic tokens only"}
+      {
+        meta.tokenPrefixes.length
+          ? `${meta.tokenPrefixes.join(", ")}.*`
+          : "semantic tokens only"
+      }
     </Badge>
   </p>
   <p class="component-doc__description">{meta.description}</p>
@@ -78,9 +82,11 @@ const { meta, tokens } = Astro.props;
     }
   </div>
 
-  {tokens && tokens.length > 0 && (
-    <TokenTable label={`${meta.name} tokens`} tokens={tokens} />
-  )}
+  {
+    tokens && tokens.length > 0 && (
+      <TokenTable label={`${meta.name} tokens`} tokens={tokens} />
+    )
+  }
 </article>
 
 <style>

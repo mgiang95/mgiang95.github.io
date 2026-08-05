@@ -23,7 +23,10 @@ interface DtcgNode {
 const isToken = (node: DtcgNode): boolean => "$value" in node;
 
 /** Flattens a DTCG tree into a list of tokens (depth-first, stable order). */
-export function flattenTokens(node: DtcgNode, prefix: string[] = []): FlatToken[] {
+export function flattenTokens(
+  node: DtcgNode,
+  prefix: string[] = [],
+): FlatToken[] {
   if (isToken(node)) {
     const value = node["$value"];
     return [
@@ -38,7 +41,9 @@ export function flattenTokens(node: DtcgNode, prefix: string[] = []): FlatToken[
   }
   return Object.entries(node)
     .filter(([key, child]) => !key.startsWith("$") && typeof child === "object")
-    .flatMap(([key, child]) => flattenTokens(child as DtcgNode, [...prefix, key]));
+    .flatMap(([key, child]) =>
+      flattenTokens(child as DtcgNode, [...prefix, key]),
+    );
 }
 
 /**
@@ -51,7 +56,10 @@ export const ACCENT_RAMP_STEPS = [
 
 /** Rewrites a DTCG reference value into the custom property it compiles to. */
 export function referenceToCssVar(value: string): string {
-  return value.replace(/\{([^}]+)\}/g, (_, path: string) => `var(--${path.replace(/\./g, "-")})`);
+  return value.replace(
+    /\{([^}]+)\}/g,
+    (_, path: string) => `var(--${path.replace(/\./g, "-")})`,
+  );
 }
 
 export interface TokenTiers {

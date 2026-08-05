@@ -10,10 +10,10 @@ Portfolio eines Design System Engineers. Astro + React Islands. Die Website ist 
    - Semantic-Tokens referenzieren nur Primitives.
    - Component-Tokens referenzieren nur Semantic-Tokens.
    - Komponenten konsumieren nur Component- oder Semantic-Tokens, nie Primitives direkt.
-3. **Tokens liegen als DTCG-Format in `/tokens`** (`.tokens.json`, `$value`/`$type`/`$description`, Aliasing via `{pfad.zum.token}`). Änderungen an Design-Werten passieren *immer* in den Token-Dateien, nie in generiertem CSS.
+3. **Tokens liegen als DTCG-Format in `/tokens`** (`.tokens.json`, `$value`/`$type`/`$description`, Aliasing via `{pfad.zum.token}`). Änderungen an Design-Werten passieren _immer_ in den Token-Dateien, nie in generiertem CSS.
 4. **Generierte Dateien nicht von Hand editieren** (`tokens.css` u. ä. entstehen aus Style Dictionary; Build-Schritt ausführen statt patchen).
 5. **Alle Farb-Primitives in OKLCH**, mit festen Lightness-/Chroma-Stufen und `var(--hue)` als Hue. Neue Farben fügen sich in dieses Schema ein, sonst bricht die Kontrast-Garantie.
-6. **Kontrast per Konstruktion:** Jedes Text/Surface-Paar der semantischen Ebene muss WCAG AA erfüllen (≥ 4.5:1 Fließtext, ≥ 3:1 Large Text) — für *jeden* Hue-Wert. Wenn eine Änderung an L/C-Stufen nötig ist, alle Paare neu prüfen.
+6. **Kontrast per Konstruktion:** Jedes Text/Surface-Paar der semantischen Ebene muss WCAG AA erfüllen (≥ 4.5:1 Fließtext, ≥ 3:1 Large Text) — für _jeden_ Hue-Wert. Wenn eine Änderung an L/C-Stufen nötig ist, alle Paare neu prüfen.
 7. **Theming-Zustand** läuft über `data-theme` (light/dark) und `data-density` (tight/normal/comfy) am `<html>` plus `--hue` am `:root`. Keine parallelen Mechanismen einführen.
 8. **Wiederverwendbarkeit der Ebenen:** Primitives und Semantic-Tokens bleiben projekt-agnostisch (keine portfolio-spezifischen Namen oder Werte) — sie bilden zusammen mit der Pipeline das später extrahierbare Token-Paket. Component-Tokens gehören dem jeweiligen Projekt. Extraktion in ein eigenes Paket erst, wenn ein zweiter Konsument real existiert (SPEC.md §12).
 
