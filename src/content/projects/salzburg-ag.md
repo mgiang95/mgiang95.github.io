@@ -1,6 +1,6 @@
 ---
 title: UX Concept guiding Households Energy Usage
-subtitle: Master's thesis on load shifting of households with solar panels.
+subtitle: User research on load shifting activities of households with solar panels.
 description: >-
   Solar power peaks usually at midday, while households consume before and after working hours. I
   prototyped an assistant and studied eight solar households to conclude design strategies for a mobile app.
@@ -10,7 +10,7 @@ summary: >-
   three-stage study with solar households to learn which routines a system can
   take over and which ones it must leave alone.
 period: 2021 – 2022
-role: UX Designer (intern)
+role: UX Researcher
 client: Salzburg AG
 keywords:
   - User Research
@@ -42,7 +42,7 @@ _A user-centered process from ideation to synthesis in three stages_
 
 ## Stage 1: the workshop
 
-I ran a workshop with four experts from software development, business development and data science. Through Brainstorming techniques, the Golden Circle, and user scenarios, we sharpened the vision of the product. User journeys helped a lot to translate user needs into feautres, as we followed a persona through a normal day and marked where the system would have to speak up.
+I ran a workshop with four experts from software development, business development and data science. Through Brainstorming techniques, [the Golden Circle](https://simonsinek.com/books/start-with-why/), and user scenarios, we sharpened the vision of the product. User journeys helped a lot to translate user needs into feautres, as we followed a persona through a normal day and marked where the system would have to speak up.
 
 ![Morning routine scenario mapped across motivation, action, app and meta layers](../../assets/projects/AVA-user_scenario.jpg)
 _The morning routine, mapped step by step. Pain points first, interface second_
@@ -51,7 +51,7 @@ The result was AVA, an assistant to support on the following use cases: transpar
 
 ## Stage 2: prototype and pilot
 
-I built AVA in Figma from low fidelity upward and used the Persuasive Systems Design framework to choose its mechanics deliberately. Such as reduction and liking throughout, simulation for the cost forecast, self-monitoring for the saving widgets, suggestion and reminders for the recommendations and social role for the push notifications.
+I built AVA in Figma from low fidelity upward and used the [Persuasive Systems Design framework](https://aisel.aisnet.org/cais/vol24/iss1/28/) by Oinas-Kukkonen and Harjumaa to choose its mechanics deliberately. Such as reduction and liking throughout, simulation for the cost forecast, self-monitoring for the saving widgets, suggestion and reminders for the recommendations and social role for the push notifications.
 
 ![AVA prototype screens: recommendations, ecosystem, charging schedule and a push notification](../../assets/projects/AVA-prototype.jpg)
 _Part of the screens used for the pilot study: recommendations, ecosystem and charging schedule_
@@ -63,7 +63,7 @@ _What the pilot changed. The clock was the clearest failure and the easiest fix_
 
 ## The turning point
 
-During research, I read Strengers' critique of the "Resource Man": the assumption, built into most energy solutions, that people respond rationally to consumption data. However, it does not necessarily apply to households. They respond to schedules, habits and each other. That theme reframed the trajectory. The question stopped being how to display energy data well and became how load shifting is actually practiced at home.
+During research, I read [Strengers' critique of the "Resource Man"](https://dl.acm.org/doi/10.1145/2621931): the assumption, built into most energy solutions, that people respond rationally to consumption data. However, it does not necessarily apply to households. They respond to schedules, habits and each other. That theme reframed the trajectory. The question stopped being how to display energy data well and became how load shifting is actually practiced at home.
 
 ## Stage 3: eight households
 
@@ -88,7 +88,7 @@ The thesis produced five empirical themes on how energy demand and technology ar
 
 After research,
 [AVA](https://presse.salzburg-ag.at/news-ava-app-die-persoenliche-energie-steuerung-fuer-daheim?id=177009&menueid=30119&l=deutsch)
-launched from scratch and reached over 1,500 users in its initial rollou. It runs today under the enox brand as _enox.coach_, and the UI has moved on. However, the finding lasts: the app is not built for one person but for the household.
+launched from scratch and reached over 1,500 users in its initial rollou. It runs today under the enox brand as [_enox.coach_](https://www.enox.energy/de-at/enox-coach/enox-coach-experience), and the UI has moved on. However, the finding lasts: the app is not built for one person but for the household.
 
 ## Lessons learned
 
