@@ -28,6 +28,7 @@ const {
   heroImage,
   gallery,
   achievements,
+  foreword,
   related,
 } = entry.data;
 const { Content } = await render(entry);
@@ -91,6 +92,13 @@ const relatedEntry = related ? await getEntry(related) : undefined;
         </dd>
       </div>
     </dl>
+
+    {
+      /* Plain paragraph, not an aside: this speaks in the author's voice as
+         an opening to the case, so it belongs in the reading flow rather than
+         in a complementary landmark. The box is styling, not structure. */
+      foreword && <p class="case__foreword">{foreword}</p>
+    }
 
     {
       achievements && (
@@ -280,7 +288,10 @@ const relatedEntry = related ? await getEntry(related) : undefined;
     margin-block-end: var(--space-stack-sm);
   }
 
-  .case__achievements {
+  /* One box, two contents: a list of results or a prose note. Shared so the
+     accent bar and inset stay identical when a case carries both. */
+  .case__achievements,
+  .case__foreword {
     margin-block-start: var(--space-stack-xl);
     padding: var(--space-inset-lg);
     background: var(--color-surface-sunken);

@@ -47,6 +47,13 @@ const projects = defineCollection({
       order: z.number(),
       related: reference("projects").optional(),
       achievements: z.array(z.string()).optional(),
+      /**
+       * Prose note above the case body, in the same highlighted box as
+       * `achievements` but without heading or bullets. For cases where the
+       * point to make up front is a reason, not a list of results — the two
+       * can appear together.
+       */
+      foreword: z.string().optional(),
       draft: z.boolean().default(false),
     }),
 });

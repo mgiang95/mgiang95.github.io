@@ -1,6 +1,6 @@
 ---
 title: "App Concept: Cookflow"
-subtitle: Journey towards a high-fidelity interactive prototype
+subtitle: Journey towards a component library and high-fidelity interactive prototype from scratch
 description: >-
   An app concept designed to host cooking sessions. The focus is on the
   process from initial sketches to an interactive high-fidelity prototype,
@@ -15,8 +15,13 @@ keywords:
 heroImage: ../../assets/projects/Cookflow-hero.jpg
 featured: true
 order: 5
-achievements:
-  - You might be wondering why I prioritized a university project so high on the list. The reason is that this project introduced me to the foundational work of component-based systems. Although I had previously worked with and maintained such systems, I had never built one from scratch. This was a milestone on my journey that laid the groundwork and helped me understand that design is a fundamental process, and not just a superficial topic.
+foreword: >-
+  You might be wondering why I prioritized a university project so high on the
+  list. The reason is that this project introduced me to the foundational work
+  of component-based systems. Although I had previously worked with and
+  maintained such libraries, I had never built one from scratch. This was a
+  milestone on my journey that laid the groundwork and helped me understand
+  that design is a fundamental process, and not just a superficial topic.
 ---
 
 ## About Cookflow
