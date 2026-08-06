@@ -5,7 +5,7 @@ description: >-
   Years of added features left the UI cluttered and slow for large fleets. We
   made the software modular, so customers enable only the functions they need.
 summary: >-
-  A desktop application that analyses forklift data used by small warehouses
+  connect:desk analyses forklift data used by small warehouses
   to international companies. This one-size-fits-all approach had bloated the software. Our design team made it
   modular, modernized the UI and evolved the component library underneath.
 period: 2018 – 2020

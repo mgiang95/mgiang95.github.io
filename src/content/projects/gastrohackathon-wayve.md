@@ -61,9 +61,9 @@ The prototype runs on an Arduino UNO in C++, with an LED ring and a vibration mo
 
 ## Outcome
 
-The concept won the **Social Impact Winner and 3rd place** at the 2nd GastroHackathon on 7 November 2021, and the project was later featured by [FH Salzburg](https://www.fh-salzburg.ac.at/en/study/ct/human-computer-interaction-joint-master/projects/wayve-a-wearable-device-for-tourists). The code is on [GitHub](https://github.com/GastroHack/Wayve), and there is a [concept video](https://www.youtube.com/watch?v=wMQcfrJDEfM).
+The concept won the **Social Impact Award and 3rd place** at the 2nd GastroHackathon on 7 November 2021, and the project was later featured by [FH Salzburg](https://www.fh-salzburg.ac.at/en/study/ct/human-computer-interaction-joint-master/projects/wayve-a-wearable-device-for-tourists). The code is on [GitHub](https://github.com/GastroHack/Wayve), and there is a [concept video](https://www.youtube.com/watch?v=wMQcfrJDEfM).
 
 ![The team on stage holding an oversized cheque reading "IMPACT Winner, Gang of Five"](../../assets/projects/wayve-award.jpg)
 _The Gang of Five with the Social Impact Award and 3rd place, 7 November 2021_
 
-The paradigms taught in our HCI studies were very helpful for the design process. While screen-based applications certainly have their advantages, expanding beyond this space allowed us to explore additional interaction mechanisms during this hackathon, which featured by chance also provided delicious food.
+The paradigms taught in our HCI studies were very helpful for the design process. While screen-based applications certainly have their advantages, expanding beyond this space allowed us to explore additional interaction mechanisms during this hackathon, which by chance also provided delicious food.

@@ -2,7 +2,7 @@
 title: "App Concept: Cookflow"
 subtitle: Journey towards a component library and high-fidelity interactive prototype from scratch
 description: >-
-  An app concept designed to host cooking sessions. The focus is on the
+  The app is designed to host cooking sessions. The focus is on the
   process from initial sketches to an interactive high-fidelity prototype,
   including the development of a comprehensive component library.
 period: "2021"
