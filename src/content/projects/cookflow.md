@@ -16,9 +16,7 @@ heroImage: ../../assets/projects/Cookflow-hero.jpg
 featured: true
 order: 5
 achievements:
-  - Flow map, low-fidelity and interactive high-fidelity prototype delivered
-  - Understanding of efficiency and flexibility inbetween prototyping phases
-  - Elevation system inspired by Material Design to resolve visual hierarchy
+  - You might be wondering why I prioritized a university project so high on the list. The reason is that this project introduced me to the foundational work of component-based systems. Although I had previously worked with and maintained such systems, I had never built one from scratch. This was a milestone on my journey that laid the groundwork and helped me understand that design is a fundamental process, and not just a superficial topic.
 ---
 
 ## About Cookflow
