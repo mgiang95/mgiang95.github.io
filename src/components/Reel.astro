@@ -28,8 +28,10 @@ interface Props {
 
 const { label, clips } = Astro.props;
 
-// Posters go through the image pipeline like every other asset; the clips
-// are encoded at 576px, so that is all the poster needs.
+// Posters go through the image pipeline like every other asset. The clips
+// are encoded at 640px (twice the 320px stage, so every display scales them
+// by a whole number); the poster sources are only 576px wide and upscaling a
+// still buys nothing — a static frame cannot shimmer the way motion does.
 const posters = await Promise.all(
   clips.map((clip) =>
     getImage({ src: clip.poster, width: 576, format: "webp", quality: 70 }),
