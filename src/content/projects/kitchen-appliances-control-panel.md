@@ -1,36 +1,28 @@
 ---
-title: BSH Hausgeräte GmbH
-subtitle: Interaction concept for an oven control panel
+title: Interaction patterns for novel kitchen appliances
+subtitle: Innovation project for an oven control panel
 description: >-
-  Created an interaction concept visualized via a user journey, followed by a
-  physical prototype of an oven control panel with an NFC chip.
+  An innovation project around a new control element for ovens, exploring how a
+  control panel can carry maintenance and subscription services beyond cooking.
 period: "2016"
-role: Intern
-client: BSH Hausgeräte GmbH
+role: Interaction Designer (intern)
+client: Household appliance manufacturer
 keywords:
   - Interaction Design
   - Physical Prototyping
+foreword: >-
+  This project is strictly under NDA. The entry stays at the level of interaction mechanics.
 featured: false
 order: 10
-draft: true
+draft: false
 ---
 
-## Problem
+## Task
 
-Oven control panels compress many functions into a small surface — and the
-people using them have wet hands, hot trays and little patience for menu
-diving. The task: rethink the interaction, not just the interface.
+An innovation project with a new type of control element allowed novel interactions patterns. Beyond operating the oven, the panel had to keep maintenance manageable over the life of the appliance and open a route for subscription services.
 
 ## Approach
 
-I mapped the cooking flow as a user journey to find where controls actually
-matter, then translated the concept into a physical prototype of an oven
-control panel — including an NFC chip so settings could travel to the device
-instead of being dialed in by hand.
+I mapped the cooking flow as a user journey to find the moments where controls actually matter, then built a physical prototype of the panel.
 
-## Outcome
-
-The journey-first framing moved the discussion from "which buttons" to
-"which moments", and the tangible prototype made the concept testable with
-real gestures — groundwork for my later focus on interaction design beyond
-the screen.
+The panel carries an NFC tag. Scanning it opens the manual or installs a progressive web app that leads to the manufacturer's platform. This added services such as recipes tailored to the appliance.
