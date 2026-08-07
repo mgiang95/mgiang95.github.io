@@ -1,5 +1,5 @@
 ---
-title: Exploring places through a wristband
+title: Exploring Places with a Wristband
 subtitle: Hackathon with a tangible interface concept for screenless city exploration
 description: >-
   In 24 hours our team built Wayve, a screenless wearable that guides tourists

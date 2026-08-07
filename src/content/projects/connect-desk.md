@@ -1,5 +1,5 @@
 ---
-title: Rebuilding fleet management software around modules
+title: Rebuilding Fleet Management Software around Modules
 subtitle: connect:desk, a desktop app for analysing connected forklift and truck fleets
 description: >-
   Years of added features left the UI cluttered and slow for large fleets. We
