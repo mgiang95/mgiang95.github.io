@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, subtitle, description, summary, period, keywords, heroImage } =
+const { title, client, description, summary, period, keywords, heroImage } =
   project.data;
 // `description` doubles as the page's meta description and stays short; a row
 // may carry a longer paragraph via `summary`.
@@ -37,7 +37,7 @@ const paragraph = summary ?? description;
     <div class="project-row__content">
       <h3 class="project-row__title">{title}</h3>
       <p class="project-row__meta">
-        <span class="project-row__subtitle">{subtitle}</span>
+        <span class="project-row__client">{client}</span>
         <span class="project-row__period">{period}</span>
       </p>
       <p class="project-row__description">{paragraph}</p>
@@ -121,8 +121,7 @@ const paragraph = summary ?? description;
     color: var(--color-interactive-hover);
   }
 
-  .project-row__subtitle {
-    max-width: 55ch;
+  .project-row__client {
     color: var(--color-text-secondary);
   }
 
@@ -142,7 +141,7 @@ const paragraph = summary ?? description;
   }
 
   /* The paragraph carries the case: what the product is, what was wrong,
-     what I did. The subtitle above stays a one-line deck. */
+     what I did. The meta line above stays facts only. */
   .project-row__description {
     max-width: 58ch;
     color: var(--color-text-muted);

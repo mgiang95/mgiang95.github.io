@@ -107,7 +107,7 @@ const more = (
           <tr>
             <th scope="col">Period</th>
             <th scope="col">Project</th>
-            <th scope="col">Focus</th>
+            <th scope="col">Client</th>
           </tr>
         </thead>
         <tbody>
@@ -118,7 +118,7 @@ const more = (
                 <td class="more__title">
                   <a href={`/projects/${entry.id}`}>{entry.data.title}</a>
                 </td>
-                <td class="more__focus">{entry.data.keywords.join(", ")}</td>
+                <td class="more__client">{entry.data.client ?? "—"}</td>
               </tr>
             ))
           }
@@ -474,7 +474,7 @@ const more = (
     color: var(--color-text-secondary);
   }
 
-  /* Baseline, not top: the period is mono at label size, project and focus
+  /* Baseline, not top: the period is mono at label size, project and client
      are prose at body size. Aligning the boxes puts three different line
      boxes flush at the top, so their first lines land at three different
      heights; aligning the baselines makes the row read as one line. */
@@ -493,7 +493,7 @@ const more = (
     white-space: nowrap;
   }
 
-  .more__focus {
+  .more__client {
     color: var(--color-text-secondary);
   }
 </style>

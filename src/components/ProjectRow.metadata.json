@@ -1,6 +1,6 @@
 {
   "name": "ProjectRow",
-  "description": "Editorial index row for one case study: full-width, hairline-separated, image beside large type. Title, a mono fact line (deck on the left, period flush to the trailing edge so all rows share one date axis), a short paragraph on the case and the key areas as badges — enough to judge the project without opening it. Hovering colors the top edge with the poster accent.",
+  "description": "Editorial index row for one case study: full-width, hairline-separated, image beside large type. Title, a mono fact line (client on the left, period flush to the trailing edge so all rows share one date axis), a short paragraph on the case and the key areas as badges — enough to judge the project without opening it. Hovering colors the top edge with the poster accent.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
