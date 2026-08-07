@@ -78,7 +78,8 @@ const more = (
     </div>
   </section>
 
-  <section class="work" aria-labelledby="work-heading">
+  <!-- id: jump target for "All projects" at the foot of every case study. -->
+  <section class="work" id="work" aria-labelledby="work-heading">
     <h2 id="work-heading">Selected work</h2>
     <div class="work__rows">
       {featured.map((project) => <ProjectRow project={project} />)}
@@ -413,6 +414,9 @@ const more = (
 
   .work {
     padding-block: var(--space-stack-xl) var(--space-stack-lg);
+    /* Arriving from a case study via /#work: the site bar is sticky, so the
+       jump has to stop short of it or the heading lands underneath. */
+    scroll-margin-block-start: var(--space-stack-xl);
   }
 
   .work__rows {
