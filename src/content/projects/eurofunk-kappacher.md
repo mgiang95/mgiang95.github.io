@@ -1,5 +1,5 @@
 ---
-title: Moving an emergency system into the dashboard
+title: Moving an Emergency System into the Dashboard
 subtitle: Industry project on in-vehicle software for fire brigades and paramedics
 description: >-
   A law banned the extra screen in emergency vehicles, so the system had to move

@@ -1,5 +1,5 @@
 ---
-title: Redesign and UX patterns for the new software generation
+title: Redesign and UX patterns for the new Software Generation
 subtitle: Guided workflows for WinCredit 3, a B2B credit tool
 description: >-
   Within a cross-functional team I redesigned core features and established UX
