@@ -1,5 +1,5 @@
 ---
-title: Coding a virtual keyboard
+title: Coding a Virtual Keyboard
 subtitle: Interaction design for route navigation in a car prototype
 description: >-
   A virtual keyboard for entering destinations in a car prototype, with route
@@ -20,13 +20,13 @@ draft: false
 
 ## Task
 
-The keyboard served route navigation. Few keystrokes, suggestions offered while typing, and quick selections, were part of this project.
+The keyboard served route navigation in the infotainment dashboard. The task involved prototyping interaction concepts using few and efficient keystrokes, suggestions offered while typing, and quick selections.
 
 ## Approach
 
 The prototype was built with Apache Cordova, HTML, CSS, jQuery and JSON. Destinations arrived as JSON with map coordinates and were drawn on a customised OpenStreetMap, with brand aligned design elements for points of interest, destination and route.
 
-Two interaction decisions were highlighted: Each keypress mirrors the letter above the key, because the finger covers the key it presses. And reopening the keyboard lists the most recent destinations first, since the common case is a route already driven.
+Interaction decisions that were highlighted: Where the keyboard function is located on the UI and how it is invoked. Each press on the keyboard mirrors the letter above the key, because the finger covers the key it presses. And reopening the keyboard lists the most recent destinations first, since the common case is a route already driven.
 
 ## Outcome
 
