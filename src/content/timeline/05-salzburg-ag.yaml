@@ -9,5 +9,9 @@ dateStart: 2021-10-01
 dateEnd: 2022-09-30
 highlights:
   - >-
-    Built a design system for
-    [a domestic solar management app](https://presse.salzburg-ag.at/news-ava-app-die-persoenliche-energie-steuerung-fuer-daheim?id=177009&menueid=30119&l=deutsch), launched from scratch to 1,500+ users.
+    Built a design system and the UI for
+    [a domestic solar management app](/projects/salzburg-ag), launched from
+    scratch to 1,500+ users.
+  - >-
+    Designed and ran user research for a web application in decentralised
+    energy systems, which led to accessibility improvements.
