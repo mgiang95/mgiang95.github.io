@@ -12,9 +12,9 @@ keywords:
   - Component Library
   - Prototyping
   - User Flow Mapping
-heroImage: ../../assets/projects/Cookflow-hero.jpg
+heroImage: ../../assets/projects/cookflow/Cookflow-hero.jpg
 featured: true
-order: 5
+order: 4
 foreword: >-
   You might be wondering why I prioritized a university project so high on the
   list. The reason is that this project introduced me to the foundational work
@@ -31,7 +31,7 @@ build a component library from scratch. I envisioned a platform where users
 could host cooking sessions, splitting the cost of ingredients to fight food
 waste. This concept, named _Cookflow_, introduced users to new recipes and cooking techniques among the community.
 
-![Cookflow app mockup](../../assets/projects/Cookflow-app.jpg)
+![Cookflow app mockup](../../assets/projects/cookflow/Cookflow-app.jpg)
 _Cookflow is an app concept designed to host cooking sessions_
 
 ## Deliverables
@@ -47,7 +47,7 @@ deliverables:
   the main features, showcasing full functionality in a detailed, visually
   polished design.
 
-![Vertical prototype](../../assets/projects/Cookflow-vertical_prototype.jpg)
+![Vertical prototype](../../assets/projects/cookflow/Cookflow-vertical_prototype.jpg)
 _The vertical prototype showcases the main features in a detailed, visually polished design_
 
 ## Low-fidelity wireframes and component library setup
@@ -61,7 +61,7 @@ repetitive elements and screens involved. However, depending on the fidelity
 it also brought challenges, especially in the beginning when the speed of
 developing variations was affected.
 
-![Low-fidelity wireframes](../../assets/projects/Cookflow-lowfi.jpg)
+![Low-fidelity wireframes](../../assets/projects/cookflow/Cookflow-lowfi.jpg)
 _Creating a reusable component library early introduced challenges in composition, slowing down design variations_
 
 ## Transition to high-fidelity wireframes
@@ -71,29 +71,26 @@ refining visual elements like font sizes, color schemes, and hierarchy. Using
 nested components ensured consistent assets across screens to systematize
 properties like padding and margins.
 
+![Component creation](../../assets/projects/cookflow/Cookflow-component_library.jpg)
+_The layered structure of components increased file size and slowed down the design process_
+
 While nested components streamlined iterations, they introduced complexity and
 performance issues, slowing the design process due to increased file size and
 layer count. The layered structure of these components ultimately slowed down
 the design process, revealing the trade-off between flexibility and
 efficiency.
 
-![Component creation](../../assets/projects/Cookflow-component_creation.jpg)
-_The layered structure of components increased file size and slowed down the design process_
+![A flow map of an Adobe XD prototype showing connected screens and interaction paths across log-in, discovery, and session areas.](../../assets/projects/cookflow/Cookflow-flow_map.jpg)
+_Flow map showing the connected screens and interaction paths of the prototype._
 
-In refining the design language, I embraced the challenge of aligning the
-visual hierarchy to create a cohesive and harmonious experience. This involved
-carefully determining suitable font sizes and establishing a unified color
-palette. As the process unfolded, I gained deeper insights into how various
-elements such as list items, cards, and overlays interact visually. These
-learnings guided iterative adjustments, allowing me to fine-tune the design
-and achieve a well-balanced and polished outcome.
+As I refined the design language, I focused on creating a consistent visual hierarchy throughout the screens. This involved adjusting font sizes, colours, and the hierarchy between elements such as list items, cards, and overlays. Working through these details helped me understand how changes to individual components affected the overall structure of the UI. I used these observations to make further adjustments throughout the design process.
 
-To address this, I drew inspiration from
+I als drew inspiration from
 [Google Material Design](https://m2.material.io/design/environment/elevation.html#elevation-in-material-design),
-creating a system that used z-index elevation levels paired with a fine-tuned
-color gradient to better reflect layer hierarchy.
+to create a system that used z-index elevation levels paired with a fine-tuned
+color gradient in order to better reflect layer hierarchy.
 
-![Elevation system](../../assets/projects/Cookflow-elevation.jpg)
+![Elevation system](../../assets/projects/cookflow/Cookflow-elevation.jpg)
 _Misaligned hierarchies were resolved by implementing an elevation system inspired by Google Material Design, using z-index levels and gradient adjustments_
 
 ## Outcome
@@ -105,7 +102,7 @@ project. Despite technical challenges with Adobe XD, the modular system I
 created retrospectively allowed for flexibility and scalability, laying the
 methodical groundwork for future design projects.
 
-![High-fidelity mosaic](../../assets/projects/Cookflow-hifi-mosaic.jpg)
+![High-fidelity mosaic](../../assets/projects/cookflow/Cookflow-hifi-mosaic.jpg)
 _The modular system allowed for flexibility and scalability across different screens_
 
 ## Lessons learned
