@@ -16,9 +16,9 @@ keywords:
   - Modularization
   - Facelift
   - Design System
-heroImage: ../../assets/projects/connect_desk-hero.jpg
+heroImage: ../../assets/projects/connect_desk/connect_desk-hero.jpg
 featured: true
-order: 4
+order: 3
 achievements:
   - Software modularization for performance improvements
   - New features such as Zone Control, battery management and driver reports
@@ -33,7 +33,7 @@ managing and analyzing data from connected vehicles. This enables
 features like accident detection, usage data and further detailed reports on
 vehicle performance.
 
-![connect:desk dashboard](../../assets/projects/connect_desk-dashboard.jpg)
+![connect:desk dashboard](../../assets/projects/connect_desk/connect_desk-dashboard.jpg)
 _connect:desk provides an overview in managing and analyzing data from connected industrial trucks with features such as the dashboard_
 
 ## Challenges and contribution
@@ -56,7 +56,7 @@ Our design team tackled this by:
 - Updating the UI
 - Evolving and optimizing the design system
 
-![Feature bloat](../../assets/projects/connect_desk-feature_bloat.jpg)
+![A screen of connect:desk with many options for the warehouse vehicle.](../../assets/projects/connect_desk/connect_desk-feature_bloat.jpg)
 _Feature bloat led to a cluttered UI, causing issues due to insufficient space for new features and reports_
 
 ## Modularizing the software
@@ -78,13 +78,12 @@ development team. It was crucial to update the component library regularly and
 maintain system stability across the platform, ensuring that new or modified
 features integrated seamlessly with existing ones.
 
-![Modularization](../../assets/projects/connect_desk-modules.jpg)
+![Modularization](../../assets/projects/connect_desk/connect_desk-modules.jpg)
 _Modularization enabled toggling features, ensuring usability and stability through careful dependency and permissions mapping_
 
 ## Introducing zone control
 
-A huge addition to the software was the introduction of the zone control
-feature. Physical transmitters are placed in the warehouse allowing users to
+A huge addition to the software was the introduction of the feature Zone Control. Physical transmitters are placed in the warehouse allowing users to
 define specific geo-fences where automatic rules like speed regulations could
 be applied to vehicles.
 
@@ -106,7 +105,7 @@ an additional control layer prevents modifications by accident. Our focus with
 this concept was on balancing flexibility with reliability, making sure the UI
 was both intuitive and secure for various user needs.
 
-![Zone control](../../assets/projects/connect_desk-zones.jpg)
+![Zone control](../../assets/projects/connect_desk/connect_desk-zones.jpg)
 _The feature required new UI elements, such as draggable radii for adjusting zone sizes and map navigation tools_
 
 ## Modernizing UI and component library
@@ -128,7 +127,7 @@ required us to adjust the component library which followed
 During the process, we streamlined naming conventions,
 which were aligned with the mental models of the development team, ensuring consistency in the final components.
 
-![Isometric view](../../assets/projects/connect_desk-isometric.jpg)
+![Isometric view](../../assets/projects/connect_desk/connect_desk-isometric.jpg)
 _The facelift removed skeuomorphic patterns and transitioned to a cleaner, more modern design_
 
 ## Outcome
@@ -149,7 +148,7 @@ Being part of a skilled design team with well-established processes allowed me
 to learn collaboration in a multidisciplinary team. Over time, we developed best practices, which were made easier
 through methods like Photoshop scripts. The experience highlighted the
 importance of collaboration and keeping a flexible design system, grounded in
-Brad Frost's atomic design, to manage scalability and changes during the
+Brad Frost's Atomic Design paradigm, to manage scalability and changes during the
 product life cycle.
 
 ## Shoutout
