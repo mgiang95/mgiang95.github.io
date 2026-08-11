@@ -16,9 +16,9 @@ keywords:
   - User Research
   - Persuasive Design
   - Prototyping
-heroImage: ../../assets/projects/AVA-hero.jpg
+heroImage: ../../assets/projects/ava/AVA-hero.jpg
 featured: false
-order: 3
+order: 6
 achievements:
   - Three-stage user-centered study (expert workshop, pilot, eight solar households across Austria and Germany)
   - AVA reached over 1,500 users in the initial rollout
@@ -28,24 +28,24 @@ achievements:
 
 ## Problem statement
 
-Solar panels produce most around midday, while households consume before and after working hours, when everyone is home. However, energy surplus is either stored in an expensive battery, the EV or sold back to the utility at an unfavorable rate.
+Solar panels produce most around midday, while households consume before and after working hours, when someone is at home. However, energy surplus is either stored in an expensive battery, the EV or sold back to the grid at an unfavorable rate.
 
-![Solar generation peaks at midday while household demand peaks morning and evening](../../assets/projects/AVA-solar_mismatch.jpg)
+![Solar generation peaks at midday while household demand peaks morning and evening](../../assets/projects/ava/AVA-solar_mismatch.jpg)
 _Energy demand and solar peaks rarely line up. What the household does not use is stored or sold back to the grid cheaply_
 
-This behavior is also known as load shifting: moving consumption to the hours when your own panels are producing. Households already do it, but often manually. It means checking the weather, the tariff, the generation forecast and tasks around the household. They balance their routines around the energy production. Research also shows that this kind of behavior change fades once the novelty wears off.
+This behavior is also known as load shifting: moving consumption to the hours when your own panels are producing. Which is already reality in households, but often done manually. It means checking the weather, the tariff, the generation forecast and tasks around the household. They balance their routines around the energy production. Research also shows that this kind of behavior change fades once the novelty wears off.
 
 After this insight, I structured the research in three stages of user-centered design, each one testing the assumptions of the prevoius stage.
 
-![Three stages: expert workshop, prototype and pilot study, main study with solar households](../../assets/projects/AVA-research_approach.jpg)
+![Three stages: expert workshop, prototype and pilot study, main study with solar households](../../assets/projects/ava/AVA-research_stages.jpg)
 _A user-centered process from ideation to synthesis in three stages_
 
 ## Stage 1: the workshop
 
 I ran a workshop with four experts from software development, business development and data science. Through Brainstorming techniques, [the Golden Circle](https://simonsinek.com/books/start-with-why/), and user scenarios, we sharpened the vision of the product. User journeys helped a lot to translate user needs into feautres, as we followed a persona through a normal day and marked where the system would have to speak up.
 
-![Morning routine scenario mapped across motivation, action, app and meta layers](../../assets/projects/AVA-user_scenario.jpg)
-_The morning routine, mapped step by step. Pain points first, interface second_
+![Morning routine scenario mapped across motivation, action, app and meta layers](../../assets/projects/ava/AVA-user_scenario.jpg)
+_Morning routine scenario mapped across motivation, action, app and meta layers_
 
 The result was AVA, an assistant to support on the following use cases: transparency about what energy costs right now, knowledge transfer in the form of recommendations, and automation for appliances during peak solar hours.
 
@@ -53,12 +53,12 @@ The result was AVA, an assistant to support on the following use cases: transpar
 
 I built AVA in Figma from low fidelity upward and used the [Persuasive Systems Design framework](https://aisel.aisnet.org/cais/vol24/iss1/28/) by Oinas-Kukkonen and Harjumaa to choose its mechanics deliberately. Such as reduction and liking throughout, simulation for the cost forecast, self-monitoring for the saving widgets, suggestion and reminders for the recommendations and social role for the push notifications.
 
-![AVA prototype screens: recommendations, ecosystem, charging schedule and a push notification](../../assets/projects/AVA-prototype.jpg)
+![AVA prototype screens: recommendations, ecosystem, charging schedule and a push notification](../../assets/projects/ava/AVA-prototype_mechanics.jpg)
 _Part of the screens used for the pilot study: recommendations, ecosystem and charging schedule_
 
 Seven users with either solar panels or an electric vehicle tested it. They commented on and critiqued the concept such as the voice and text input, because nobody wanted to start a conversation with their energy assistant. Rather, they expected it to notice things on its own. The energy profile moved into the ecosystem, where the tariff and the panels already lived. The clock metaphor for the cost forecast was addressed, since people wanted to plan further than nine hours ahead. Device photos became icons, and the palette shrank.
 
-![Before and after comparison of the ecosystem, home screen and energy profile](../../assets/projects/AVA-iteration.jpg)
+![Before and after comparison of the ecosystem, home screen and energy profile](../../assets/projects/ava/AVA-iteration_pairs.jpg)
 _What the pilot changed. The clock was the clearest failure and the easiest fix_
 
 ## The turning point
@@ -67,12 +67,11 @@ During research, I read [Strengers' critique of the "Resource Man"](https://dl.a
 
 ## Stage 3: eight households
 
-The main study went to eight solar households in Austria and Germany, recruited for a spread of gender, age and household size. Instead of demonstrating features, I showed a five-minute narrative called _One Day with AVA_, tailored to each participant with their own name and car: they forget to plug in the vehicle and AVA notices, the next morning it suggests taking the bike so the car can charge on solar. Then a family member spontaneously has to take the car and the plan has to be rearranged. Building it from Figma components made that per-participant tailoring cheap.
-
-![Affinity diagram with over 1,200 notes clustered into codes, categories and themes](../../assets/projects/AVA-affinity_diagram.jpg)
-_Over 1,200 notes sorted into 41 categories, then narrowed to five themes_
-
+The main study went to eight solar households in Austria and Germany, recruited for a spread of gender, age and household size. Instead of demonstrating features, I showed a five-minute narrative called _One Day with AVA_, tailored to each participant with their own name and car: they forget to plug in the vehicle and AVA notices, the next morning it suggests taking the bike so the car can charge on solar. Then a family member spontaneously has to take the car and the plan has to be rearranged.
 I transcribed the interviews and analyzed them with an affinity diagram, alternating between immersion and deliberate distance to avoid sorting fatigue.
+
+![Affinity diagram with over 1,200 notes clustered into codes, categories and themes](../../assets/projects/ava/AVA-affinity_diagram.jpg)
+_Over 1,200 notes sorted into 41 categories, then narrowed to five themes_
 
 ## What the households said
 
@@ -88,8 +87,8 @@ The thesis produced five empirical themes on how energy demand and technology ar
 
 After research,
 [AVA](https://presse.salzburg-ag.at/news-ava-app-die-persoenliche-energie-steuerung-fuer-daheim?id=177009&menueid=30119&l=deutsch)
-launched from scratch and reached over 1,500 users in its initial rollou. It runs today under the enox brand as [_enox.coach_](https://www.enox.energy/de-at/enox-coach/enox-coach-experience), and the UI has moved on. However, the finding lasts: the app is not built for one person but for the household.
+launched from scratch and reached over 1,500 users in its initial rollou. It runs today under the enox brand as [_enox.coach_](https://www.enox.energy/de-at/enox-coach/enox-coach-experience). One of the finding remains in the rebrand: the app is not built for one person but for the household.
 
 ## Lessons learned
 
-The pilot study is where the project turned, and it turned because a piece of theory contradicted the brief I was working to. The other lesson is about method: tailoring the scenario to each participant cost me an hour of component work and bought a level of engagement that a feature demo would never have reached.
+The pilot study became an important turning point in the project because it revealed a contradiction between the theoretical assumptions and the brief I was working with. It also changed how I approached the method. Adapting the scenario to each participant required around an hour of additional component work, but it resulted in more meaningful engagement than I had observed with a standard feature demonstration.
