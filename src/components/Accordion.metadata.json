@@ -1,13 +1,14 @@
 {
   "name": "Accordion",
-  "description": "Disclosure on native <details>/<summary>. Keyboard, state and semantics come from the browser, zero JS shipped. Plus/minus text marker, hairline separators.",
+  "description": "Disclosure on native <details>/<summary>. Keyboard, state and semantics come from the browser, zero JS shipped. Plus/minus text marker; hairline separators in the default variant, none in the bare one.",
   "renderer": "astro",
   "jsRequired": false,
-  "variants": [],
+  "variants": ["default", "bare"],
   "usage": {
     "useCases": [
       "Long reference sections that would otherwise dominate the page (token tables on /system)",
-      "Progressive disclosure of secondary detail in authored pages"
+      "Progressive disclosure of secondary detail in authored pages",
+      "Overflow inside a host block that already draws its own boundary — the trailing timeline highlights on /about use the bare variant"
     ],
     "antiPatterns": [
       {

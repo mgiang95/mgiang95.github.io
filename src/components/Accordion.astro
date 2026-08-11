@@ -11,13 +11,19 @@ interface Props {
   heading?: "h2" | "h3" | "h4";
   /** Expanded on load. */
   open?: boolean;
+  /**
+   * `default` sits in a stacked list and carries hairlines above and below.
+   * `bare` drops them for use inside another block — a timeline entry, a
+   * card — where the surrounding element already provides the boundary.
+   */
+  variant?: "default" | "bare";
 }
 
-const { summary, heading, open = false } = Astro.props;
+const { summary, heading, open = false, variant = "default" } = Astro.props;
 const Heading = heading;
 ---
 
-<details class="accordion" open={open}>
+<details class={`accordion accordion--${variant}`} open={open}>
   <summary class="accordion__summary">
     {
       Heading ? (
@@ -34,9 +40,12 @@ const Heading = heading;
 
 <style>
   .accordion {
-    border-block-end: 1px solid var(--accordion-border);
     /* Lets block-size animate to/from `auto` in supporting browsers. */
     interpolate-size: allow-keywords;
+  }
+
+  .accordion--default {
+    border-block-end: 1px solid var(--accordion-border);
   }
 
   /* Animated expand/collapse — progressive enhancement: browsers without
@@ -54,8 +63,20 @@ const Heading = heading;
     block-size: auto;
   }
 
-  .accordion:first-of-type {
+  .accordion--default:first-of-type {
     border-block-start: 1px solid var(--accordion-border);
+  }
+
+  /* Bare: no hairlines, and the summary loses the padding that separates
+     stacked accordions — inside a host block it would read as a gap. */
+  .accordion--bare > .accordion__summary {
+    padding-block: 0;
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+  }
+
+  .accordion--bare > .accordion__content {
+    padding-block-end: 0;
   }
 
   .accordion__summary {
