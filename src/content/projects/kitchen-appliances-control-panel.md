@@ -23,6 +23,6 @@ An innovation project with a new type of control element allowed novel interacti
 
 ## Approach
 
-I mapped the life span of a kitchen appliance as a user journey to map out customer and service touch point. To provide better guidance for maintenance and connection to services, we as a design team then built a physical prototype of the panel.
+I mapped the life span of a kitchen appliance as a user journey to map out customer and service touch point. To provide better guidance for maintenance and connection to services, we as a design team of 4 then built a physical prototype of the panel using a Raspberry Pi.
 
 The panel carries an NFC tag. Scanning it opens the manual or installs a progressive web app that leads to the manufacturer's platform. This added services such maintenace contacts and a portal to recipes tailored to the appliance.

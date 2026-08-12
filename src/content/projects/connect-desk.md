@@ -42,7 +42,7 @@ Initially intended as an integrated system with a specific, limited use case
 in mind, connect:desk experienced feature bloat over time. New features and
 reports were necessary due to emerging technologies such as electric engines
 or fuel cell forklifts. However, customers spanning from small warehouses to
-large international organisations had different requirements. Therefore a
+large international organisations had different requirements to expand the software. Therefore a
 rigid software led to a cluttered UI with unnecessary complexity and
 performance issues.
 

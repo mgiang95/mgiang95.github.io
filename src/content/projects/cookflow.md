@@ -21,7 +21,7 @@ foreword: >-
   of component-based systems. Although I had previously worked with and
   maintained such libraries, I had never built one from scratch. This was a
   milestone on my journey that laid the groundwork and helped me understand
-  that design is a fundamental process, and not just a superficial topic.
+  the fundamental process about design systems and component libraries.
 ---
 
 ## About Cookflow

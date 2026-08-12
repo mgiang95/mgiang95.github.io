@@ -26,7 +26,7 @@ The keyboard served route navigation in the infotainment dashboard. The task inv
 
 The prototype was built with Apache Cordova, HTML, CSS, jQuery and JSON. Destinations arrived as JSON with map coordinates and were drawn on a customised OpenStreetMap, with brand aligned design elements for points of interest, destination and route.
 
-Interaction decisions that were highlighted: Where the keyboard function is located on the UI and how it is invoked. Each press on the keyboard mirrors the letter above the key, because the finger covers the key it presses. And reopening the keyboard lists the most recent destinations first, since the common case is a route already driven.
+Interaction decisions that were highlighted: Where the keyboard function is located on the UI and how it is invoked. Each press on the keyboard mirrors the letter above the key, because the finger covers the key it presses. And reopening the keyboard lists the most recent destinations first and recommended suggestions.
 
 ## Outcome
 

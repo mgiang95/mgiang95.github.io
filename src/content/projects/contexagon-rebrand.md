@@ -31,7 +31,7 @@ achievements:
 
 ## Task
 
-Contexagon builds interactive experiences for museums through sensors, screens, light and sound. The brand stayed consistent since its founding in 2014 and the site focused on the technological possibilities of cutting-edge technologies. They are tied together by a platform called Pulsar. Pulsar provided a lot of features from object database, media player, IoT control, visitor analytics, and even a storytelling engine. The internal feature list of Pulsar ran to about sixty options.
+Contexagon builds interactive experiences for museums through sensors, screens, light and sound. The brand stayed consistent since its founding in 2014 and the site focused on the possibilities of cutting-edge technologies. They are tied together by a platform called Pulsar. Pulsar provided a lot of features from object database, media player, IoT control, visitor analytics, and even a storytelling engine. The internal feature list of Pulsar ran to about sixty options.
 
 ## Approach on Brand Redesign
 
