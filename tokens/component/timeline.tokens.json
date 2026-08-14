@@ -5,7 +5,7 @@
       "background": {
         "$value": "{color.surface.accent}",
         "$type": "color",
-        "$description": "Flat accent square — visibly reacts to the hue slider."
+        "$description": "Flat accent square, visibly reacts to the hue slider."
       }
     },
     "line": {

@@ -3,7 +3,7 @@
     "control": {
       "$value": "{radius.none}",
       "$type": "dimension",
-      "$description": "Corner radius for interactive controls (buttons, inputs). Square: poster geometry — rectangles, not pills."
+      "$description": "Corner radius for interactive controls (buttons, inputs). Square: poster geometry are rectangles, not pills."
     },
     "surface": {
       "$value": "{radius.none}",

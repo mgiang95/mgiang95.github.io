@@ -12,7 +12,7 @@
       "accent-mark": {
         "$value": "{color.accent.900}",
         "$type": "color",
-        "$description": "Tonal graphic layer inside accent zones (brand mark, cropped figures). Always steps AWAY from text.on-accent — darker where the text is light, lighter where it is dark — so anything printed over it keeps or gains contrast."
+        "$description": "Tonal graphic layer inside accent zones (brand mark, cropped figures). Always steps AWAY from text.on-accent, darker where the text is light and lighter where it is dark. Anything printed over it keeps or gains contrast."
       }
     },
     "text": {

@@ -5,7 +5,7 @@
       "background": {
         "$value": "{color.surface.sunken}",
         "$type": "color",
-        "$description": "Field behind the clip — visible while a clip is still loading."
+        "$description": "Field behind the clip, visible while a clip is still loading."
       }
     },
     "controls": {
@@ -29,7 +29,7 @@
       "gap": {
         "$value": "{space.inline.xs}",
         "$type": "dimension",
-        "$description": "Gap between the segments — one segment per clip."
+        "$description": "Gap between the segments. One segment per clip."
       },
       "track": {
         "$value": "{color.border.default}",
@@ -46,7 +46,7 @@
       "text": {
         "$value": "{color.text.secondary}",
         "$type": "color",
-        "$description": "Control labels stay quiet — the clip is the content."
+        "$description": "Control labels stay quiet and the clip is the content."
       },
       "text-hover": {
         "$value": "{color.interactive.hover}",

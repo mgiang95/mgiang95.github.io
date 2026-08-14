@@ -5,7 +5,7 @@
       "background": {
         "$value": "{color.surface.accent}",
         "$type": "color",
-        "$description": "Flat accent surface — follows the hue slider like the poster field."
+        "$description": "Flat accent surface and follows the hue slider like the poster field."
       },
       "text": {
         "$value": "{color.text.on-accent}",

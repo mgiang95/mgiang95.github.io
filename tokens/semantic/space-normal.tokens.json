@@ -26,7 +26,7 @@
       "xxl": {
         "$value": "{space.6}",
         "$type": "dimension",
-        "$description": "Separates groups of inline siblings from each other — one step above the gap used inside a group."
+        "$description": "Separates groups of inline siblings from each other. One step above the gap used inside a group."
       }
     }
   }
