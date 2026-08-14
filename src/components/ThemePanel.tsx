@@ -27,6 +27,13 @@ interface Props {
    * badge in the annotations.
    */
   variant?: "panel" | "strip";
+  /**
+   * Outline level of the panel heading. The panel is a labelled section, so
+   * it always has one; where it sits decides the level. 2 as a page-level
+   * instrument (nav popover), 3 under a section heading, 4 inside the docs
+   * demo, which is itself an h3. Ignored by the strip variant.
+   */
+  headingLevel?: 2 | 3 | 4;
 }
 
 const DEFAULT_HUE = 220;
@@ -62,7 +69,10 @@ function readInitial<T>(read: () => T, fallback: T): T {
   }
 }
 
-export default function ThemePanel({ variant = "panel" }: Props) {
+export default function ThemePanel({
+  variant = "panel",
+  headingLevel = 2,
+}: Props) {
   // Several instances can coexist (hero, nav popover, /system docs) — ids
   // and radio-group names must be unique per instance or the native radio
   // grouping couples them across panels.
@@ -282,15 +292,22 @@ export default function ThemePanel({ variant = "panel" }: Props) {
     );
   }
 
+  // The heading keeps its look in every position; only its outline level
+  // follows the surrounding document.
+  const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+
   return (
     <section
       className="theme-panel"
       aria-labelledby={`theme-panel-heading-${uid}`}
     >
       <div className="theme-panel__head">
-        <h2 className="theme-panel__heading" id={`theme-panel-heading-${uid}`}>
+        <Heading
+          className="theme-panel__heading"
+          id={`theme-panel-heading-${uid}`}
+        >
           Theme
-        </h2>
+        </Heading>
         {resetButton}
       </div>
 

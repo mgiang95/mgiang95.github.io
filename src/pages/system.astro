@@ -525,7 +525,8 @@ const componentTabs = [
             meta={themePanelMeta}
             tokens={flattenTokens(themePanelTokens)}
           >
-            <ThemePanel client:visible />
+            {/* The doc entry itself is an h3, so the demo's heading is an h4. */}
+            <ThemePanel client:visible headingLevel={4} />
           </ComponentDoc>
         </div>
 
