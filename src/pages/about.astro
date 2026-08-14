@@ -109,19 +109,21 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   <section class="about__values" aria-labelledby="values-heading">
     <h2 id="values-heading">How I work</h2>
-    <ul class="about__values-list">
+    <ol class="about__values-list">
       {
         values.map((value, i) => (
           <li class="about__value">
             <span class="about__value-index" aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 class="about__value-title">{value.title}</h3>
-            <p>{value.body}</p>
+            <div class="about__value-body">
+              <h3 class="about__value-title">{value.title}</h3>
+              <p>{value.body}</p>
+            </div>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </section>
 
   <section class="about__journey" aria-labelledby="journey-heading">
@@ -321,28 +323,46 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin-block-start: var(--space-stack-xl);
   }
 
-  /* Positions as an index: a hairline over each, no numbering. Reads as a
-     set of statements rather than a ranked list. */
+  /* Editorial split: the heading holds a narrow left axis, the positions
+     take the wide column. The void under the heading is the point, not an
+     accident: it gives the three statements room to read as statements. */
+  @media (min-width: 60rem) {
+    .about__values {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      column-gap: var(--space-inline-xxl);
+      align-items: start;
+    }
+  }
+
   .about__values-list {
     list-style: none;
     margin: var(--space-stack-md) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-stack-lg) var(--space-inline-xl);
+    /* Loose between statements, tight inside one. That contrast is what
+       makes the whitespace read as intentional. */
+    gap: var(--space-stack-xl);
   }
 
   .about__value {
     display: grid;
-    gap: var(--space-stack-xs);
-    align-content: start;
-    padding-block-start: var(--space-stack-sm);
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-inline-xl);
+    align-items: baseline;
+    padding-block-start: var(--space-stack-md);
     border-block-start: 1px solid var(--color-border-default);
   }
 
-  /* The size jump does the work: mono ordinal at display scale over a
-     heading and body copy. Same index vocabulary as the decisions list on
-     /system, one step louder because this block carries no other figure. */
+  .about__value-body {
+    display: grid;
+    gap: var(--space-stack-xs);
+    max-width: 54ch;
+  }
+
+  /* The ordinal hangs in its own track, so every title starts on one axis
+     however wide the numeral gets. Same index vocabulary as the decisions
+     list on /system, one step louder because nothing else here is a figure. */
   .about__value-index {
     font-family: var(--typography-label-family);
     font-size: var(--typography-heading-lg-size);
@@ -359,26 +379,26 @@ function formatPeriod(start: Date, end: Date | null): string {
     color: var(--color-text-secondary);
   }
 
-  /* Discipline index above the timeline. Same hairline vocabulary as the
-     positions above, so the two read as one family, and no marker or line
-     that would let it compete with the marked timeline below. */
+  /* Discipline index: one continuous rule the four steps hang from, rather
+     than four boxed cells. Horizontal on purpose, so it cannot be mistaken
+     for the marked vertical timeline it introduces. */
   .about__steps {
     list-style: none;
-    margin: var(--space-stack-md) 0 var(--space-stack-lg);
+    margin: var(--space-stack-md) 0 var(--space-stack-xl);
     padding: 0;
+    padding-block-start: var(--space-stack-sm);
+    border-block-start: 1px solid var(--color-border-default);
     display: grid;
     /* 9rem is the widest track that still pairs the steps two-up on a
        phone; wider and the four disciplines stack into a column. */
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: var(--space-stack-sm) var(--space-inline-lg);
+    gap: var(--space-stack-md) var(--space-inline-lg);
   }
 
   .about__step {
     display: grid;
     gap: var(--space-stack-xs);
     align-content: start;
-    padding-block-start: var(--space-stack-xs);
-    border-block-start: 1px solid var(--color-border-default);
   }
 
   /* The years are the content here, so they get the display size and the
@@ -392,10 +412,21 @@ function formatPeriod(start: Date, end: Date | null): string {
   }
 
   /* The discipline still in progress. Colour is the statement, not
-     decoration: it marks where the timeline below arrives. */
+     decoration: it marks where the timeline below arrives. An accent
+     segment sits on the shared rule above this cell only, so the axis
+     stays continuous and the marker is a thickening of it. */
   .about__step--current {
-    border-block-start-color: var(--color-interactive-default);
-    border-block-start-width: 2px;
+    position: relative;
+  }
+
+  .about__step--current::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    /* Back onto the list's rule: past this cell's top padding and the
+       1px hairline itself. */
+    inset-block-start: calc(-1 * var(--space-stack-sm) - 1px);
+    border-block-start: 2px solid var(--color-interactive-default);
   }
 
   .about__step--current .about__step-year {
