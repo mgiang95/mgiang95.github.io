@@ -22,7 +22,7 @@
       {
         "scenario": "Two of them on one page",
         "reason": "The field is the bookend — a second one turns the closing gesture into a banner and doubles the accent surface.",
-        "alternative": "One per page, as the last section."
+        "alternative": "One bleeding instance per page, as the last section. A boxed documentation preview does not count against it: it is bounded, sits inside a docs panel and is not a closing gesture."
       },
       {
         "scenario": "Different contact details per page",
