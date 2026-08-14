@@ -171,10 +171,23 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         }
       </div>
       <div class="site-footer__content">
-        <p class="site-footer__note">
-          <code>v{pkg.version}</code> · <code>{tokenCount} tokens</code> · Astro +
-          React + Lit — <a href="/system">how this site is built</a>
-        </p>
+        {
+          /* Two registers: the generated stamp above (the token count is read
+            from the real token files, so the line proves the pipeline), the
+            authorship below. The disclosure points at the rules rather than
+            asserting diligence — they are in the repo and the build enforces
+            them, so the link carries the evidence. */
+        }
+        <div class="site-footer__colophon">
+          <p class="site-footer__note">
+            <code>v{pkg.version}</code> · <code>{tokenCount} tokens</code> · Astro
+            + React + Lit
+          </p>
+          <p class="site-footer__authorship">
+            Built with Claude with guardrails I wrote.{" "}
+            <a href="/system#ai-heading">Explore how this site is built</a>
+          </p>
+        </div>
         <p class="site-footer__links">
           <a href={contact.github}>GitHub</a> ·
           <a href={contact.linkedin}>LinkedIn</a> ·
@@ -432,6 +445,14 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     padding: var(--space-inset-lg);
     color: var(--color-text-secondary);
     font-size: var(--font-size-200);
+  }
+
+  /* Keeps the footer row at three columns: the stamp and the authorship
+     stack instead of competing for space with the links. */
+  .site-footer__colophon {
+    display: grid;
+    gap: var(--space-stack-xs);
+    max-inline-size: 52ch;
   }
 
   .site-footer__links {
