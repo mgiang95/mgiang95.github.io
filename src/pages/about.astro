@@ -108,7 +108,14 @@ function formatPeriod(start: Date, end: Date | null): string {
   </section>
 
   <section class="about__values" aria-labelledby="values-heading">
-    <h2 id="values-heading">How I work</h2>
+    {
+      /* Heading and its annotation travel together as one sticky block, so
+        the narrow column stays occupied while the statements scroll. */
+    }
+    <div class="about__values-head">
+      <h2 id="values-heading">How I work</h2>
+      <p class="about__values-count" aria-hidden="true">Three positions</p>
+    </div>
     <ol class="about__values-list">
       {
         values.map((value, i) => (
@@ -298,13 +305,6 @@ function formatPeriod(start: Date, end: Date | null): string {
     padding-block-end: var(--space-stack-xl);
   }
 
-  @media (min-width: 60rem) {
-    .about__intro {
-      grid-template-columns: 1fr 20rem;
-      column-gap: var(--space-inline-xl);
-    }
-  }
-
   .about__bio {
     display: grid;
     gap: var(--space-stack-md);
@@ -313,8 +313,16 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   /* Portrait format: the reel keeps the width of its desktop column even
      when the intro collapses to one column. */
+  /* Below the grid breakpoint the reel keeps a portrait-friendly cap; on
+     the grid its columns set the width so the right edge lands on an axis. */
   .about__reel {
     max-inline-size: 20rem;
+  }
+
+  @media (min-width: 60rem) {
+    .about__reel {
+      max-inline-size: none;
+    }
   }
 
   .about__values,
@@ -323,16 +331,13 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin-block-start: var(--space-stack-xl);
   }
 
-  /* Editorial split: the heading holds a narrow left axis, the positions
-     take the wide column. The void under the heading is the point, not an
-     accident: it gives the three statements room to read as statements. */
-  @media (min-width: 60rem) {
-    .about__values {
-      display: grid;
-      grid-template-columns: 1fr 2.2fr;
-      column-gap: var(--space-inline-xxl);
-      align-items: start;
-    }
+  /* A structural annotation, not a lead sentence: it gives the narrow
+     column enough weight to balance the dense one beside it. */
+  .about__values-count {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-stack-sm);
   }
 
   .about__values-list {
@@ -613,5 +618,75 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   .about__certs-issuer {
     color: var(--color-text-secondary);
+  }
+  /* One grid for the whole page. Every section places its blocks on the
+     same twelve columns, so the axes relate to each other instead of each
+     section inventing its own split. Spans vary deliberately (3, 7, 8, 12)
+     because a grid where everything spans alike is the rigid kind.
+
+     Horizontal placement only: row-gap stays 0 and the existing block
+     margins keep the vertical rhythm, so this changes axes and nothing
+     else. The gutter is space.inline.lg rather than a new token, and it
+     follows the density modes for free. A layout token package waits for
+     a second consumer (SPEC.md 12). */
+  @media (min-width: 60rem) {
+    .about__intro,
+    .about__values,
+    .about__journey,
+    .about__certs {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-inline-lg);
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .about__bio {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+    }
+
+    .about__reel {
+      grid-column: 9 / -1;
+      grid-row: 1;
+    }
+
+    /* Column 4 is held empty on purpose. A gap that is kept reads as a
+       decision; a gap that is left over reads as a margin. */
+    .about__values-head {
+      grid-column: 1 / span 3;
+      grid-row: 1;
+      /* Clears the sticky site bar. The narrow column stops being dead
+         space once the block in it travels with the statements. */
+      position: sticky;
+      inset-block-start: var(--space-stack-xl);
+    }
+
+    .about__values-list {
+      grid-column: 5 / -1;
+      grid-row: 1;
+    }
+
+    .about__journey > *,
+    .about__certs > * {
+      grid-column: 1 / -1;
+    }
+
+    /* Reading measure on the grid instead of a ch value that lands
+       between two axes. */
+    .about__journey > .about__note,
+    .about__certs > .about__note {
+      grid-column: 1 / span 7;
+    }
+
+    /* Subgrid: the four steps inherit the page columns, so their edges are
+       the page axes rather than four equal quarters that nearly match. */
+    .about__steps {
+      grid-template-columns: subgrid;
+    }
+
+    .about__step {
+      grid-column: span 3;
+    }
   }
 </style>
