@@ -136,29 +136,24 @@ function formatPeriod(start: Date, end: Date | null): string {
   <section class="about__journey" aria-labelledby="journey-heading">
     <h2 id="journey-heading">My Journey So Far</h2>
     {
-      /* The four disciplines as an index, ahead of the entries that evidence
-        them. Deliberately no markers and no line: the vertical timeline
-        below owns that vocabulary, and two of them would read as two
-        timelines rather than summary and detail. */
+      /* A labelled caption line, not a control. Four cells in a row under a
+         shared rule, one of them underlined in the accent, is the signature
+         of a tab bar; it read as something to click. As running text with a
+         label in the margin it can only be read, which is what it is. */
     }
-    <ol class="about__steps">
+    <p class="about__disciplines-label">Disciplines</p>
+    <ul class="about__disciplines">
       {
-        steps.map((step, i) => (
-          <li
-            class:list={[
-              "about__step",
-              { "about__step--current": i === steps.length - 1 },
-            ]}
-          >
-            <span class="about__step-year">{step.year}</span>
-            <span class="about__step-label">{step.label}</span>
+        steps.map((step) => (
+          <li class="about__discipline">
+            <span class="about__discipline-year">{step.year}</span>
+            {step.label}
           </li>
         ))
       }
-    </ol>
+    </ul>
     <p class="about__note">
-      A visual timeline of my career and education. Filled squares represent my
-      professional roles, while outlined squares mark my academic studies.
+      Filled squares mark professional roles, outlined squares academic studies.
     </p>
     <fieldset class="about__filter">
       <legend class="about__filter-legend">Show</legend>
@@ -385,76 +380,38 @@ function formatPeriod(start: Date, end: Date | null): string {
     color: var(--color-text-secondary);
   }
 
-  /* Discipline index: one continuous rule the four steps hang from, rather
-     than four boxed cells. Horizontal on purpose, so it cannot be mistaken
-     for the marked vertical timeline it introduces. */
-  .about__steps {
-    list-style: none;
-    margin: var(--space-stack-md) 0 var(--space-stack-xl);
-    padding: 0;
-    /* The rule closes the block instead of splitting it off the heading:
-       the steps stand on the axis, they do not hang under a divider. */
-    padding-block-end: var(--space-stack-sm);
-    border-block-end: 1px solid var(--color-border-default);
-    display: grid;
-    /* 9rem is the widest track that still pairs the steps two-up on a
-       phone; wider and the four disciplines stack into a column. */
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: var(--space-stack-md) var(--space-inline-lg);
-  }
-
-  .about__step {
-    display: grid;
-    gap: var(--space-stack-xs);
-    align-content: start;
-  }
-
-  /* Mono year as an eyebrow over the discipline, the same order TimelineItem
-     uses for period over title directly below. The discipline is what the
-     reader takes away, so it carries the size. */
-  .about__step-year {
+  /* Disciplines as a caption line: a mono label in the margin and the four
+     pairs as running text. No cells, no shared rule, nothing marked as
+     active, because none of it is operable. The years stay mono so the
+     line scans as data; the disciplines are plain reading text. */
+  .about__disciplines-label {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
-    line-height: var(--typography-label-line-height);
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-stack-md);
+  }
+
+  .about__disciplines {
+    list-style: none;
+    margin: var(--space-stack-xs) 0 var(--space-stack-xl);
+    padding: 0;
+  }
+
+  .about__discipline {
+    display: inline;
+  }
+
+  .about__discipline + .about__discipline::before {
+    content: " · ";
     color: var(--color-text-muted);
   }
 
-  .about__step-label {
-    font-size: var(--typography-heading-sm-size);
-    line-height: var(--typography-heading-sm-line-height);
-  }
-
-  /* The discipline still in progress. Colour is the statement, not
-     decoration: it marks where the timeline below arrives. An accent
-     segment sits on the shared rule above this cell only, so the axis
-     stays continuous and the marker is a thickening of it. */
-  .about__step--current {
-    position: relative;
-  }
-
-  .about__step--current::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    /* Onto the list's rule: past this cell's bottom padding and the 1px
-       hairline itself. */
-    inset-block-end: calc(-1 * var(--space-stack-sm) - 1px);
-    border-block-end: 2px solid var(--color-interactive-default);
-  }
-
-  .about__step--current .about__step-year {
-    color: var(--color-interactive-default);
-  }
-
-  .about__step--current .about__step-label {
-    color: var(--color-text-primary);
-  }
-
-  .about__note {
-    margin-block: var(--space-stack-xs) var(--space-stack-md);
-    max-width: 65ch;
-    color: var(--color-text-secondary);
+  .about__discipline-year {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--color-text-muted);
+    margin-inline-end: var(--space-inline-xs);
   }
 
   .about__filter {
@@ -688,14 +645,18 @@ function formatPeriod(start: Date, end: Date | null): string {
       grid-column: 1 / span 7;
     }
 
-    /* Subgrid: the four steps inherit the page columns, so their edges are
-       the page axes rather than four equal quarters that nearly match. */
-    .about__steps {
-      grid-template-columns: subgrid;
+    /* Label in the margin, line beside it: the same left-label figure the
+       positions above use, so the two sections rhyme. Written as a child
+       selector to match the specificity of the blanket rule above, which
+       Astro's scoping would otherwise let win. */
+    .about__journey > .about__disciplines-label {
+      grid-column: 1 / span 2;
+      margin-block-start: 0;
     }
 
-    .about__step {
-      grid-column: span 3;
+    .about__journey > .about__disciplines {
+      grid-column: 3 / span 9;
+      margin-block-start: 0;
     }
   }
 </style>
