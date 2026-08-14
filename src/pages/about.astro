@@ -141,7 +141,7 @@ function formatPeriod(start: Date, end: Date | null): string {
          of a tab bar; it read as something to click. As running text with a
          label in the margin it can only be read, which is what it is. */
     }
-    <p class="about__disciplines-label">Disciplines</p>
+    <p class="about__disciplines-label">Focus over time</p>
     <ul class="about__disciplines">
       {
         steps.map((step) => (
@@ -384,17 +384,34 @@ function formatPeriod(start: Date, end: Date | null): string {
      pairs as running text. No cells, no shared rule, nothing marked as
      active, because none of it is operable. The years stay mono so the
      line scans as data; the disciplines are plain reading text. */
+  /* Legend for the timeline markers. Restored: a careless range replace
+     dropped this rule, so the note rendered full width in primary colour
+     with no spacing. Sits close to the filter it explains. */
+  .about__note {
+    margin-block: 0 var(--space-stack-sm);
+    max-width: 65ch;
+    color: var(--color-text-secondary);
+  }
+
+  /* Eyebrow, not a margin note: the label sits directly over the line it
+     names, both on the left axis. In the margin column it read as orphaned:
+     a small grey word marooned half a column from its own content. Uppercase
+     mono is the register the filter legend below already uses. */
   .about__disciplines-label {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--color-text-muted);
-    margin-block-start: var(--space-stack-md);
+    margin-block-start: var(--space-stack-lg);
   }
 
+  /* Tight to its label, generous below: the pair is one unit and the
+     legend underneath belongs to the timeline, not to this line. */
   .about__disciplines {
     list-style: none;
-    margin: var(--space-stack-xs) 0 var(--space-stack-xl);
+    margin: var(--space-stack-xs) 0 var(--space-stack-lg);
     padding: 0;
   }
 
@@ -645,18 +662,10 @@ function formatPeriod(start: Date, end: Date | null): string {
       grid-column: 1 / span 7;
     }
 
-    /* Label in the margin, line beside it: the same left-label figure the
-       positions above use, so the two sections rhyme. Written as a child
-       selector to match the specificity of the blanket rule above, which
-       Astro's scoping would otherwise let win. */
-    .about__journey > .about__disciplines-label {
-      grid-column: 1 / span 2;
-      margin-block-start: 0;
-    }
-
+    /* Full measure for the line: at nine columns "Design Systems" broke
+       across two lines and left "Systems" as a widow. */
     .about__journey > .about__disciplines {
-      grid-column: 3 / span 9;
-      margin-block-start: 0;
+      grid-column: 1 / -1;
     }
   }
 </style>
