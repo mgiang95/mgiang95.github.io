@@ -42,6 +42,33 @@ const clips = reel.clips.map((clip) => ({
   alt: clip.alt,
 }));
 
+// Positions, not a skills list: each one is a stance the reader could
+// disagree with. Kept next to the markup because they are page copy, not
+// content anyone edits independently.
+const values = [
+  {
+    title: "The technical side is part of the design work",
+    body: "I came into design from web development and kept the technical side. In design system work that means I can build the components and the pipeline, not only specify them.",
+  },
+  {
+    title: "Rules are checked automatically",
+    body: "Written guidelines depend on everyone reading and remembering them. I encode the ones that matter: token hierarchy, contrast, component contracts. A violation stops the build instead of reaching review, and that holds whether a person or an assistant made the change.",
+  },
+  {
+    title: "A system is defined by the people using it",
+    body: "Components are the smaller part of the work. Onboarding, stakeholder conversations and steady communication decide whether a system is adopted.",
+  },
+];
+
+// The disciplines the work moved through. Summarises the timeline below,
+// which carries the employers and degrees.
+const steps = [
+  { year: "2014", label: "Web Development" },
+  { year: "2018", label: "Interaction Design" },
+  { year: "2020", label: "Human-Computer Interaction" },
+  { year: "2023", label: "Design Systems" },
+];
+
 /** "2022-09" -> "Sep 2022" for display. */
 function formatDate(date: string): string {
   const [year, month] = date.split("-").map(Number);
@@ -80,8 +107,38 @@ function formatPeriod(start: Date, end: Date | null): string {
     </div>
   </section>
 
+  <section class="about__values" aria-labelledby="values-heading">
+    <h2 id="values-heading">How I work</h2>
+    <ul class="about__values-list">
+      {
+        values.map((value) => (
+          <li class="about__value">
+            <h3 class="about__value-title">{value.title}</h3>
+            <p>{value.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <section class="about__journey" aria-labelledby="journey-heading">
     <h2 id="journey-heading">My Journey So Far</h2>
+    {
+      /* The four disciplines as an index, ahead of the entries that evidence
+        them. Deliberately no markers and no line: the vertical timeline
+        below owns that vocabulary, and two of them would read as two
+        timelines rather than summary and detail. */
+    }
+    <ol class="about__steps">
+      {
+        steps.map((step) => (
+          <li class="about__step">
+            <span class="about__step-year">{step.year}</span>
+            <span class="about__step-label">{step.label}</span>
+          </li>
+        ))
+      }
+    </ol>
     <p class="about__note">
       A visual timeline of my career and education. Filled squares represent my
       professional roles, while outlined squares mark my academic studies.
@@ -250,9 +307,67 @@ function formatPeriod(start: Date, end: Date | null): string {
     max-inline-size: 20rem;
   }
 
+  .about__values,
   .about__journey,
   .about__certs {
     margin-block-start: var(--space-stack-xl);
+  }
+
+  /* Positions as an index: a hairline over each, no numbering. Reads as a
+     set of statements rather than a ranked list. */
+  .about__values-list {
+    list-style: none;
+    margin: var(--space-stack-md) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-stack-lg) var(--space-inline-xl);
+  }
+
+  .about__value {
+    display: grid;
+    gap: var(--space-stack-xs);
+    align-content: start;
+    padding-block-start: var(--space-stack-sm);
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
+  .about__value-title {
+    font-size: var(--typography-heading-sm-size);
+    line-height: var(--typography-heading-sm-line-height);
+  }
+
+  .about__value p {
+    color: var(--color-text-secondary);
+  }
+
+  /* Discipline index above the timeline. Same hairline vocabulary as the
+     positions above, so the two read as one family, and no marker or line
+     that would let it compete with the marked timeline below. */
+  .about__steps {
+    list-style: none;
+    margin: var(--space-stack-md) 0 var(--space-stack-lg);
+    padding: 0;
+    display: grid;
+    /* 9rem is the widest track that still pairs the steps two-up on a
+       phone; wider and the four disciplines stack into a column. */
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-stack-sm) var(--space-inline-lg);
+  }
+
+  .about__step {
+    display: grid;
+    gap: var(--space-stack-xs);
+    align-content: start;
+    padding-block-start: var(--space-stack-xs);
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
+  .about__step-year {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    color: var(--color-text-muted);
   }
 
   .about__note {
