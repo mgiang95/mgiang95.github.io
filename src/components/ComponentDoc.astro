@@ -43,7 +43,7 @@ const { meta, tokens } = Astro.props;
   <h3>{meta.name}</h3>
   <p class="component-doc__meta" aria-label="Technical profile">
     <Badge>{meta.renderer}</Badge>
-    <Badge>{meta.jsRequired ? "requires JS" : "zero JS"}</Badge>
+    <Badge>{meta.jsRequired ? "requires JS" : "no JS used"}</Badge>
     <Badge>
       {
         meta.tokenPrefixes.length
