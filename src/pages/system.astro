@@ -295,11 +295,18 @@ const componentTabs = [
   <div class="prose system__case">
     <h2>Outcome</h2>
     <p>
-      A portfolio whose central claim can be checked in the browser instead
-      of asserted in prose. Drag the hue, flip the scheme, inspect any
-      element: nothing breaks, and the reference below is generated from the
-      same files that style this page.
+      The result of these contracts is a portfolio that makes its design system approach visible in the browser. You can change hue and color scheme, and the site will adapt. The controls below are the ones in the site header. 
     </p>
+    <p>
+      You can also inspect any element to see which tokens style it, and you can read the component docs to understand how each component is built and how it should be used.
+    </p>
+  </div>
+
+  <!-- The panel is an instrument, not a paragraph: it leaves the prose flow
+       so it does not read as the next block of text, and its heading drops a
+       level below "Outcome". -->
+  <div class="system__try">
+    <ThemePanel client:visible headingLevel={3} />
   </div>
 
   <section class="system__section" aria-labelledby="tokens-heading">
@@ -838,6 +845,12 @@ src/components/Button.astro
 
   .system__section {
     margin-block-start: var(--space-stack-xl);
+  }
+
+  /* Try-it exhibit: shares the text's left edge, but sits in its own space
+     so the reader sees a control rather than another paragraph. */
+  .system__try {
+    margin-block-start: var(--space-stack-lg);
   }
 
   /* Decisions as a scannable index: mono ordinal | title + two sentences —
