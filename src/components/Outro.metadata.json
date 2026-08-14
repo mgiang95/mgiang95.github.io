@@ -3,7 +3,16 @@
   "description": "Closing contact field: a full-bleed accent surface with the brand mark cropped against its top edge, a headline, a lead and one contact row (mail address, GitHub, LinkedIn). The poster's field returns as the bookend, so every page ends the same way. Headline and lead are props; the contact row is fixed on purpose.",
   "renderer": "astro",
   "jsRequired": false,
-  "variants": [],
+  "variants": [
+    {
+      "name": "bleed (default)",
+      "use": "The real placement: the field breaks out of the text column to the viewport edges as the last section of a page."
+    },
+    {
+      "name": "boxed (bleed={false})",
+      "use": "Shows the field inside a bounded container without the bleed maths going wrong. For documentation only — the /system demo box; never a product placement."
+    }
+  ],
   "usage": {
     "useCases": [
       "The last section of a page, after the content and before the site footer",
@@ -22,8 +31,8 @@
       },
       {
         "scenario": "Inside a narrow column or a card",
-        "reason": "The field breaks out of the text column to the viewport edge; nested in a constrained container the bleed calculation goes wrong.",
-        "alternative": "Place it as a direct child of the page layout."
+        "reason": "The bleed resolves against the page layout: nested in a constrained container the field lands off-screen and keeps its viewport width.",
+        "alternative": "Place it as a direct child of the page layout. Only a documentation preview may pass bleed={false} to stay inside its box."
       }
     ]
   },

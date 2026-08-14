@@ -519,7 +519,12 @@ const componentTabs = [
 
         <div class="system__component-panel" id="component-outro">
           <ComponentDoc meta={outroMeta} tokens={flattenTokens(outroTokens)}>
+            {/* bleed={false}: the real field spans the viewport, which lands
+                off-screen inside this bounded demo box. See the anti-pattern
+                below — this is the one context where switching it off is
+                right. */}
             <Outro
+              bleed={false}
               heading="The bookend of every page"
               lead="Headline and lead are props, the contact row is not — that is what makes the ending recognisable instead of merely similar."
             />

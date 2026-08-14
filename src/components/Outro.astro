@@ -16,11 +16,19 @@ interface Props {
   heading?: string;
   /** One or two sentences under the headline. */
   lead?: string;
+  /**
+   * Full bleed to the viewport edges — the real placement, and the default.
+   * Set false only to show the field inside a bounded box (the /system docs
+   * demo): the bleed maths needs the page layout as its containing block and
+   * lands off-screen anywhere else. Not an option for product pages.
+   */
+  bleed?: boolean;
 }
 
 const {
   heading = "Interested in connecting?",
   lead = "I'd love to hear from you! Whether you have questions, or just feel like saying hi, don't hesitate to reach out.",
+  bleed = true,
 } = Astro.props;
 
 // Unique per instance: a demo on the docs page must not collide with the
@@ -28,7 +36,10 @@ const {
 const headingId = `outro-heading-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
-<section class="outro" aria-labelledby={headingId}>
+<section
+  class:list={["outro", { "outro--boxed": !bleed }]}
+  aria-labelledby={headingId}
+>
   <div class="outro__field">
     <Cloud class="outro__cloud" />
     <h2 class="outro__heading" id={headingId}>{heading}</h2>
@@ -84,6 +95,26 @@ const headingId = `outro-heading-${crypto.randomUUID().slice(0, 8)}`;
     .outro__cloud {
       display: none;
     }
+  }
+
+  /* Boxed: the field stays inside whatever container it was given. The bleed
+     and the gutter it claims both resolve against the viewport, so they are
+     undone together — and the mark measures against the box instead, since
+     40vw would swamp a column. Documentation affordance, not a placement. */
+  .outro--boxed {
+    margin-block-start: 0;
+    /* The docs demo is a flex row; without this the field would shrink to
+       its content instead of filling the box it is being shown in. */
+    inline-size: 100%;
+  }
+
+  .outro--boxed .outro__field {
+    margin-inline: 0;
+    padding-inline: var(--outro-field-padding-inline);
+  }
+
+  .outro--boxed .outro__cloud {
+    inline-size: clamp(10rem, 45%, 22rem);
   }
 
   .outro__heading,
