@@ -111,8 +111,11 @@ function formatPeriod(start: Date, end: Date | null): string {
     <h2 id="values-heading">How I work</h2>
     <ul class="about__values-list">
       {
-        values.map((value) => (
+        values.map((value, i) => (
           <li class="about__value">
+            <span class="about__value-index" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <h3 class="about__value-title">{value.title}</h3>
             <p>{value.body}</p>
           </li>
@@ -131,8 +134,13 @@ function formatPeriod(start: Date, end: Date | null): string {
     }
     <ol class="about__steps">
       {
-        steps.map((step) => (
-          <li class="about__step">
+        steps.map((step, i) => (
+          <li
+            class:list={[
+              "about__step",
+              { "about__step--current": i === steps.length - 1 },
+            ]}
+          >
             <span class="about__step-year">{step.year}</span>
             <span class="about__step-label">{step.label}</span>
           </li>
@@ -332,6 +340,16 @@ function formatPeriod(start: Date, end: Date | null): string {
     border-block-start: 1px solid var(--color-border-default);
   }
 
+  /* The size jump does the work: mono ordinal at display scale over a
+     heading and body copy. Same index vocabulary as the decisions list on
+     /system, one step louder because this block carries no other figure. */
+  .about__value-index {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-heading-lg-size);
+    line-height: var(--typography-heading-lg-line-height);
+    color: var(--color-text-muted);
+  }
+
   .about__value-title {
     font-size: var(--typography-heading-sm-size);
     line-height: var(--typography-heading-sm-line-height);
@@ -363,11 +381,29 @@ function formatPeriod(start: Date, end: Date | null): string {
     border-block-start: 1px solid var(--color-border-default);
   }
 
+  /* The years are the content here, so they get the display size and the
+     labels stay at reading size. Four mono numerals across the grid give
+     the section its rhythm without adding a graphic. */
   .about__step-year {
     font-family: var(--typography-label-family);
-    font-size: var(--typography-label-size);
-    font-weight: var(--typography-label-weight);
+    font-size: var(--typography-heading-lg-size);
+    line-height: var(--typography-heading-lg-line-height);
     color: var(--color-text-muted);
+  }
+
+  /* The discipline still in progress. Colour is the statement, not
+     decoration: it marks where the timeline below arrives. */
+  .about__step--current {
+    border-block-start-color: var(--color-interactive-default);
+    border-block-start-width: 2px;
+  }
+
+  .about__step--current .about__step-year {
+    color: var(--color-interactive-default);
+  }
+
+  .about__step--current .about__step-label {
+    color: var(--color-text-primary);
   }
 
   .about__note {
