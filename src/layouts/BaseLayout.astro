@@ -146,9 +146,6 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         <span data-contact-label>Contact</span>
       </a>
     </header>
-    <div id="theme-popover" class="theme-popover" popover>
-      <ThemePanel client:idle />
-    </div>
     <noscript>
       <style>
         /* Theming and the inspector are JS enhancements; without JS the
@@ -197,6 +194,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         <p class="site-footer__copyright">© 2026 Michael Giang</p>
       </div>
     </footer>
+    {
+      /* After the footer on purpose: the panel carries a heading, and in the
+        source order above <main> it made every page open on an h2 before its
+        h1. A popover renders in the top layer, so DOM position costs nothing
+        visually, and focus moves in and out of it either way. */
+    }
+    <div id="theme-popover" class="theme-popover" popover>
+      <ThemePanel client:idle />
+    </div>
   </body>
 </html>
 
