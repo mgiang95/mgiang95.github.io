@@ -866,6 +866,10 @@ src/components/Button.astro
     display: grid;
     grid-template-columns: var(--space-inline-xl) 1fr;
     column-gap: var(--space-inline-lg);
+    /* Ordinal and title differ in size and family; align their line boxes at
+       the top instead of nudging the number by hand. Holds across type
+       scales and densities without a value to maintain. */
+    align-items: start;
     padding-block: var(--space-stack-md);
     border-block-start: 1px solid var(--color-border-default);
   }
@@ -879,7 +883,7 @@ src/components/Button.astro
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
     color: var(--color-text-muted);
-    padding-block-start: var(--space-stack-xs);
+
   }
 
   .system__decision-body {
@@ -896,7 +900,9 @@ src/components/Button.astro
     color: var(--color-text-secondary);
   }
 
-  .system__section h3 {
+  /* Prose rhythm only — the decision list carries its own spacing in
+     padding-block, so a leaked margin there would break the ordinal. */
+  .system__section h3:not(.system__decision-title) {
     margin-block-start: var(--space-stack-lg);
     margin-block-end: var(--space-stack-sm);
   }
