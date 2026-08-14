@@ -365,13 +365,14 @@ function formatPeriod(start: Date, end: Date | null): string {
     max-width: 54ch;
   }
 
-  /* The ordinal hangs in its own track, so every title starts on one axis
-     however wide the numeral gets. Same index vocabulary as the decisions
-     list on /system, one step louder because nothing else here is a figure. */
+  /* The ordinal hangs in its own track, so every title starts on one axis.
+     Kept at label size like the decisions list on /system: an ordinal is an
+     annotation, not content, and the composition carries the section now. */
   .about__value-index {
     font-family: var(--typography-label-family);
-    font-size: var(--typography-heading-lg-size);
-    line-height: var(--typography-heading-lg-line-height);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    line-height: var(--typography-label-line-height);
     color: var(--color-text-muted);
   }
 
@@ -391,8 +392,10 @@ function formatPeriod(start: Date, end: Date | null): string {
     list-style: none;
     margin: var(--space-stack-md) 0 var(--space-stack-xl);
     padding: 0;
-    padding-block-start: var(--space-stack-sm);
-    border-block-start: 1px solid var(--color-border-default);
+    /* The rule closes the block instead of splitting it off the heading:
+       the steps stand on the axis, they do not hang under a divider. */
+    padding-block-end: var(--space-stack-sm);
+    border-block-end: 1px solid var(--color-border-default);
     display: grid;
     /* 9rem is the widest track that still pairs the steps two-up on a
        phone; wider and the four disciplines stack into a column. */
@@ -406,14 +409,20 @@ function formatPeriod(start: Date, end: Date | null): string {
     align-content: start;
   }
 
-  /* The years are the content here, so they get the display size and the
-     labels stay at reading size. Four mono numerals across the grid give
-     the section its rhythm without adding a graphic. */
+  /* Mono year as an eyebrow over the discipline, the same order TimelineItem
+     uses for period over title directly below. The discipline is what the
+     reader takes away, so it carries the size. */
   .about__step-year {
     font-family: var(--typography-label-family);
-    font-size: var(--typography-heading-lg-size);
-    line-height: var(--typography-heading-lg-line-height);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    line-height: var(--typography-label-line-height);
     color: var(--color-text-muted);
+  }
+
+  .about__step-label {
+    font-size: var(--typography-heading-sm-size);
+    line-height: var(--typography-heading-sm-line-height);
   }
 
   /* The discipline still in progress. Colour is the statement, not
@@ -424,14 +433,14 @@ function formatPeriod(start: Date, end: Date | null): string {
     position: relative;
   }
 
-  .about__step--current::before {
+  .about__step--current::after {
     content: "";
     position: absolute;
     inset-inline: 0;
-    /* Back onto the list's rule: past this cell's top padding and the
-       1px hairline itself. */
-    inset-block-start: calc(-1 * var(--space-stack-sm) - 1px);
-    border-block-start: 2px solid var(--color-interactive-default);
+    /* Onto the list's rule: past this cell's bottom padding and the 1px
+       hairline itself. */
+    inset-block-end: calc(-1 * var(--space-stack-sm) - 1px);
+    border-block-end: 2px solid var(--color-interactive-default);
   }
 
   .about__step--current .about__step-year {
