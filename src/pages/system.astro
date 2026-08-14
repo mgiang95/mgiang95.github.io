@@ -925,11 +925,29 @@ src/components/Button.astro
     color: var(--color-text-secondary);
   }
 
-  /* Prose rhythm only — the decision list carries its own spacing in
-     padding-block, so a leaked margin there would break the ordinal. */
-  .system__section h3:not(.system__decision-title) {
+  /* Heading rhythm. The child combinator keeps these off headings that
+     belong to nested components (decision titles, component docs) — they
+     carry their own spacing. */
+  .system__section > h3 {
     margin-block-start: var(--space-stack-lg);
-    margin-block-end: var(--space-stack-sm);
+  }
+
+  /* A heading owns the gap to what follows it, and the follower gives up
+     its own top margin. Without the second rule the gap was decided by
+     whatever happened to come next — a note contributes 0, the decisions
+     list 16, an h3 or a prose block 32 — so the same heading level spaced
+     three different ways down this page. stack-md matches .prose, so
+     section and prose headings now breathe alike. */
+  .system__section > :is(h2, h3) {
+    margin-block-end: var(--space-stack-md);
+  }
+
+  /* The second selector catches margins that collapse through a wrapper:
+     a prose block after a heading is pushed down by its own first heading
+     unless that one gives way too. */
+  .system__section > :is(h2, h3) + *,
+  .system__section > :is(h2, h3) + * > :first-child {
+    margin-block-start: 0;
   }
 
   .system__note {
