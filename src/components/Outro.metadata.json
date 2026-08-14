@@ -38,7 +38,7 @@
   },
   "tokenPrefixes": ["outro", "cloud"],
   "a11y": [
-    "Section labelled by its own headline; the id is generated per instance",
+    "Section labelled by its own headline; the id is generated per instance. headingLevel (\"h2\" default, \"h3\"/\"h4\") fits the headline into the surrounding outline — h4 inside the docs demo, which is an h3 itself",
     "The mail address is a real mailto link — the copy-to-clipboard upgrade in BaseLayout only applies on precise pointers and keeps the link as fallback",
     "The mark is decorative and aria-hidden (Cloud), and hidden below 60rem where the field gets narrow",
     "Text on the accent surface uses the proven text.on-accent pairing"

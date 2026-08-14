@@ -26,7 +26,7 @@
   "tokenPrefixes": ["accordion"],
   "a11y": [
     "Native <details>/<summary>: toggle is keyboard-operable (Enter/Space) and exposed as a button with expanded state",
-    "Optional heading prop keeps collapsed sections in the document outline",
+    "Optional headingLevel prop (\"h2\"-\"h4\") keeps collapsed sections in the document outline; omitted, the summary is not a heading at all",
     "State marker is a CSS pseudo-element: decorative, never read as content",
     "Expand/collapse animates via motion.expand tokens (::details-content); unsupporting browsers toggle instantly, prefers-reduced-motion disables it"
   ]

@@ -35,7 +35,7 @@
   "tokenPrefixes": ["theme-panel"],
   "a11y": [
     "Native range input and radio groups inside labelled fieldsets",
-    "The panel is a section labelled by its own heading; headingLevel (2-4) fits that heading into the surrounding outline instead of always emitting an h2 — 2 in the nav popover, 3 under a section heading, 4 inside the docs demo, which is an h3 itself",
+    "The panel is a section labelled by its own heading; headingLevel (\"h2\"-\"h4\") fits that heading into the surrounding outline instead of always emitting an h2 — h2 in the nav popover, h3 under a section heading, h4 inside the docs demo, which is an h3 itself",
     "Without JS the panel does not render; the site keeps its defaults",
     "Scheme/density switches open a brief page-wide transition window (motion.mode via data-mode-transition); hue dragging stays instant, prefers-reduced-motion disables the window",
     "Reset is a real button that restores the shipped defaults (hue 220, system scheme, normal density) and leaves no pref-* key behind; it is disabled — not hidden — while the theme is already at its defaults, so the control also reports the current state"

@@ -30,6 +30,7 @@
   },
   "tokenPrefixes": ["timeline"],
   "a11y": [
+    "Entry title is a heading; headingLevel (\"h3\" default, \"h4\") fits it under the surrounding section instead of a fixed level — h4 inside the docs demo, which is an h3 itself",
     "Marker is aria-hidden; all information is carried by text",
     "Period, title, meta and facts are separate text nodes, readable in order"
   ]

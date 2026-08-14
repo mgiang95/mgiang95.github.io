@@ -29,11 +29,11 @@ interface Props {
   variant?: "panel" | "strip";
   /**
    * Outline level of the panel heading. The panel is a labelled section, so
-   * it always has one; where it sits decides the level. 2 as a page-level
-   * instrument (nav popover), 3 under a section heading, 4 inside the docs
+   * it always has one; where it sits decides the level. h2 as a page-level
+   * instrument (nav popover), h3 under a section heading, h4 inside the docs
    * demo, which is itself an h3. Ignored by the strip variant.
    */
-  headingLevel?: 2 | 3 | 4;
+  headingLevel?: "h2" | "h3" | "h4";
 }
 
 const DEFAULT_HUE = 220;
@@ -71,7 +71,7 @@ function readInitial<T>(read: () => T, fallback: T): T {
 
 export default function ThemePanel({
   variant = "panel",
-  headingLevel = 2,
+  headingLevel = "h2",
 }: Props) {
   // Several instances can coexist (hero, nav popover, /system docs) — ids
   // and radio-group names must be unique per instance or the native radio
@@ -294,7 +294,7 @@ export default function ThemePanel({
 
   // The heading keeps its look in every position; only its outline level
   // follows the surrounding document.
-  const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+  const Heading = headingLevel;
 
   return (
     <section

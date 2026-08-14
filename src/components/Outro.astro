@@ -23,12 +23,18 @@ interface Props {
    * lands off-screen anywhere else. Not an option for product pages.
    */
   bleed?: boolean;
+  /**
+   * Outline level of the headline. h2 as the closing section of a page, h4
+   * inside the docs demo, which sits under an h3 itself.
+   */
+  headingLevel?: "h2" | "h3" | "h4";
 }
 
 const {
   heading = "Interested in connecting?",
   lead = "I'd love to hear from you! Whether you have questions, or just feel like saying hi, don't hesitate to reach out.",
   bleed = true,
+  headingLevel: Heading = "h2",
 } = Astro.props;
 
 // Unique per instance: a demo on the docs page must not collide with the
@@ -42,7 +48,7 @@ const headingId = `outro-heading-${crypto.randomUUID().slice(0, 8)}`;
 >
   <div class="outro__field">
     <Cloud class="outro__cloud" />
-    <h2 class="outro__heading" id={headingId}>{heading}</h2>
+    <Heading class="outro__heading" id={headingId}>{heading}</Heading>
     <p class="outro__lead">{lead}</p>
     <div class="outro__actions">
       <a

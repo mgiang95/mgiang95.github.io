@@ -306,7 +306,7 @@ const componentTabs = [
        so it does not read as the next block of text, and its heading drops a
        level below "Outcome". -->
   <div class="system__try">
-    <ThemePanel client:visible headingLevel={3} />
+    <ThemePanel client:visible headingLevel="h3" />
   </div>
 
   <section class="system__section" aria-labelledby="tokens-heading">
@@ -323,7 +323,7 @@ const componentTabs = [
     </div>
 
     <div class="system__token-reference">
-      <Accordion heading="h3" summary="Semantic colors" open>
+      <Accordion headingLevel="h3" summary="Semantic colors" open>
         <p class="system__note">
           Semantic colors are the only tokens that change with theme. The
           semantic tier references the primitives, and the component tier
@@ -333,7 +333,7 @@ const componentTabs = [
         <TokenTable label="Semantic color tokens" tokens={semanticColors} />
       </Accordion>
 
-      <Accordion heading="h3" summary="Semantic spacing">
+      <Accordion headingLevel="h3" summary="Semantic spacing">
         <p class="system__note">
           Normal density shown, while tight and comfy settings resolve the same tokens to
           other steps of the 4px scale. Font sizes are not affected by density changes.
@@ -341,7 +341,7 @@ const componentTabs = [
         <TokenTable label="Semantic spacing tokens" tokens={semanticSpacing} />
       </Accordion>
 
-      <Accordion heading="h3" summary="Shape, typography and motion">
+      <Accordion headingLevel="h3" summary="Shape, typography and motion">
         <p class="system__note">
           Motion has exactly three uses here: state feedback, expand and
           collapse items, and discrete mode switches. A fourth, the scroll-linked
@@ -424,6 +424,7 @@ const componentTabs = [
           >
             <ul class="system__timeline-demo">
               <TimelineItem
+                headingLevel="h4"
                 title="Design System Engineer"
                 meta="HIS Engineering AG (Zurich, CH)"
                 period="since 2023"
@@ -431,6 +432,7 @@ const componentTabs = [
                 <p>The square marker is a flat accent zone. Move the hue.</p>
               </TimelineItem>
               <TimelineItem
+                headingLevel="h4"
                 title="MSc Human-Computer Interaction"
                 meta="PLUS &amp; FH Salzburg (Salzburg, AT)"
                 period="2020 – 2023"
@@ -525,6 +527,7 @@ const componentTabs = [
                 right. */}
             <Outro
               bleed={false}
+              headingLevel="h4"
               heading="The bookend of every page"
               lead="Headline and lead are props, the contact row is not — that is what makes the ending recognisable instead of merely similar."
             />
@@ -537,7 +540,7 @@ const componentTabs = [
             tokens={flattenTokens(themePanelTokens)}
           >
             {/* The doc entry itself is an h3, so the demo's heading is an h4. */}
-            <ThemePanel client:visible headingLevel={4} />
+            <ThemePanel client:visible headingLevel="h4" />
           </ComponentDoc>
         </div>
 
@@ -766,7 +769,7 @@ src/components/Button.astro
     </p>
     <p>
       So far, I cannot confirm if this scales. My guess is that the tier model and the
-      DTCG format might convert well, and that the auditor would be valuable as well. That missing piece keeps the subject interesting for me, and I would like to find out how far we can get with this approach.
+      DTCG format might convert well, and that the auditor would also be valuable. That uncertainty keeps the subject interesting for me, and I would like to find out how far we can get with this approach.
     </p>
   </div>
 

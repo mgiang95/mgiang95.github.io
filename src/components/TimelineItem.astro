@@ -22,16 +22,29 @@ interface Props {
   facts?: string[];
   /** Entry type; drives the marker coding and the page-level filter. */
   type?: "work" | "education";
+  /**
+   * Outline level of the entry title. h3 under the timeline's section
+   * heading, h4 inside the docs demo, which sits under an h3 itself.
+   */
+  headingLevel?: "h3" | "h4";
 }
 
-const { title, meta, period, note, facts = [], type = "work" } = Astro.props;
+const {
+  title,
+  meta,
+  period,
+  note,
+  facts = [],
+  type = "work",
+  headingLevel: Heading = "h3",
+} = Astro.props;
 ---
 
 <li class={`timeline-item timeline-item--${type}`}>
   <span class="timeline-item__marker" aria-hidden="true"></span>
   <div class="timeline-item__content">
     <p class="timeline-item__period">{period}{note && ` · ${note}`}</p>
-    <h3 class="timeline-item__title">{title}</h3>
+    <Heading class="timeline-item__title">{title}</Heading>
     <p class="timeline-item__meta">{meta}</p>
     {facts.map((fact) => <p class="timeline-item__fact">{fact}</p>)}
     <div class="timeline-item__body">

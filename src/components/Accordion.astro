@@ -8,7 +8,7 @@ interface Props {
   /** Visible summary text. */
   summary: string;
   /** Optional heading level so the summary joins the document outline. */
-  heading?: "h2" | "h3" | "h4";
+  headingLevel?: "h2" | "h3" | "h4";
   /** Expanded on load. */
   open?: boolean;
   /**
@@ -19,8 +19,13 @@ interface Props {
   variant?: "default" | "bare";
 }
 
-const { summary, heading, open = false, variant = "default" } = Astro.props;
-const Heading = heading;
+const {
+  summary,
+  headingLevel,
+  open = false,
+  variant = "default",
+} = Astro.props;
+const Heading = headingLevel;
 ---
 
 <details class={`accordion accordion--${variant}`} open={open}>
