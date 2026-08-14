@@ -105,44 +105,30 @@ const componentTabs = [
 >
   <h1>How this site is built</h1>
   <p class="system__lead">
-    Every page you have seen runs on the system documented here. This page
-    explains the decisions behind it. Its reference docs are generated from
-    the same source files the site consumes, so they cannot drift.
+    This site is a portfolio and a practical example of my design system work. Its documentation is generated from the same source files used by the site itself to avoid drift over time.
   </p>
   <p class="system__lead system__lead--secondary">
-    It is also a side project I had planned for a long time: one place where
-    my design system practice and my work with AI come together. Large parts
-    of it were engineered in pair with Claude, Anthropic's Fable model,
-    inside the <a href="#ai-heading">guardrails described below</a>.
+    It is also a side project I had planned for quite some time: building a design system and providing the foundation for AI tools to build upon. Parts of it were developed with Claude, Anthropic's Fable model,
+    within the <a href="#ai-heading">guardrails described below</a>.
   </p>
 
   <div class="prose system__case">
-    <h2>Problem</h2>
-    <p>
-      Portfolios usually <em>describe</em> design system work with
-      screenshots, and screenshots prove nothing. The craft is in constraints
-      that hold under change: contrast that survives any brand color, spacing
-      that adapts without breaking rhythm, components that cannot hardcode a
-      value even by accident.
-    </p>
-
+  
     <h2>Approach</h2>
     <p>
-      Make the system itself the exhibit. Tokens live as DTCG JSON in three
-      strict tiers and compile to CSS custom properties. Visitors change hue,
-      scheme and density at runtime and watch every element follow. An
-      auditor and a test suite turn the rules into checks that can fail the
-      build.
+      Tokens are documented as JSON in the <a href="https://www.designtokens.org/">DTCG format</a>. Rather than sitting in proprietary platforms, this format allows storing design decisions as data for easy portability, versioning and maintenance. In this way, the source can be transformed into the specific target platform such as CSS, style dictionaries, and more.
+      
+
+      These tokens follow a 3-layer structure and compile to CSS custom properties
+      that can be used in any framework. This site is built with Astro, with static content kept lightweight and interactive elements added only where needed. Component metadata and an index of all components, along with build-time checks, support consistent use of the system, including in AI-assisted workflows.
     </p>
   </div>
 
   <section class="system__section" aria-labelledby="map-heading">
-    <h2 id="map-heading">How it fits together</h2>
+    <h2 id="map-heading">Token architecture</h2>
+    
     <p class="system__note">
-      Every design decision lives in one folder: <code>/tokens</code>, plain
-      JSON in the DTCG format. A build compiles it into the CSS this site
-      runs on, and into Figma variables. The checks sit in the middle of the
-      pipeline: if a token breaks a rule, there is no build.
+      Every design decision lives as JSON in the folder <code>/tokens</code>. A build compiles it into CSS to power this site and into Figma variables to create assets that conply with the specification. Checks in the pipeline ensure consistency and quality before deployment.
     </p>
 
     <figure class="system__diagram">
@@ -187,7 +173,7 @@ const componentTabs = [
           <rect x="24" y="180" width="164" height="44" class="system__diagram-node"></rect>
           <text x="106" y="199" font-size="13" text-anchor="middle" class="system__diagram-label">component</text>
           <text x="106" y="215" font-size="11" text-anchor="middle" class="system__diagram-label--muted">button.*, card.*, …</text>
-          <text x="106" y="248" font-size="11" text-anchor="middle" class="system__diagram-label--faint">each tier builds only</text>
+          <text x="106" y="248" font-size="11" text-anchor="middle" class="system__diagram-label--faint">each tier references only</text>
           <text x="106" y="262" font-size="11" text-anchor="middle" class="system__diagram-label--faint">on the tier above</text>
 
           <!-- Build gate -->
@@ -197,7 +183,7 @@ const componentTabs = [
           <text x="380" y="136" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">Style Dictionary build</text>
           <text x="380" y="152" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">contrast proof · 360 hues</text>
           <text x="380" y="168" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">auditor · 11 rules · tests</text>
-          <text x="380" y="216" font-size="11" text-anchor="middle" class="system__diagram-label--faint">a violation stops here</text>
+          <text x="380" y="216" font-size="11" text-anchor="middle" class="system__diagram-label--faint">a violation stops the build</text>
 
           <!-- Outputs -->
           <polyline points="480,120 520,120 520,88 552,88" class="system__diagram-edge" marker-end="url(#pipeline-arrow)"></polyline>
@@ -207,26 +193,23 @@ const componentTabs = [
 
           <polyline points="480,168 520,168 520,220 552,220" class="system__diagram-edge system__diagram-edge--dashed" marker-end="url(#pipeline-arrow)"></polyline>
           <rect x="560" y="196" width="184" height="48" class="system__diagram-node"></rect>
-          <text x="652" y="216" font-size="13" text-anchor="middle" class="system__diagram-label">Figma variables</text>
-          <text x="652" y="232" font-size="11" text-anchor="middle" class="system__diagram-label--muted">three collections, aliased</text>
+          <text x="652" y="216" font-size="13" text-anchor="middle" class="system__diagram-label">Figma Variables</text>
+          <text x="652" y="232" font-size="11" text-anchor="middle" class="system__diagram-label--muted">3 collections, aliased</text>
           <text x="652" y="266" font-size="11" text-anchor="middle" class="system__diagram-label--faint">manual plugin run</text>
         </svg>
       </div>
       <figcaption class="system__note">
-        One source, two outputs. The solid path runs on every build; the
-        dashed path is a snapshot I trigger by hand.
+        /tokens folder contains the 3 tier structure which is translated into two outputs in CSS and Figma Variables.
       </figcaption>
     </figure>
 
-    <h3 id="figma">The Figma leg</h3>
+    <h3 id="figma">The Translation to Figma</h3>
     <p class="system__note">
-      The Figma side is deliberately rudimentary. <code>npm run
-      tokens:figma</code> generates a small Figma plugin that creates one
-      variable collection per tier, with the alias chain intact. The last
-      step stays manual: I run that plugin in the Figma desktop app. Tokens
-      Studio could sync this continuously, but its multi-file import sits
-      behind a paywall, so a one-way export is the honest scope for now.
-      Code stays the source of truth; Figma receives a snapshot.
+      <code>npm run tokens:figma</code> generates a small Figma plugin helps me to build assets like the use case images in Figma consistent with the CSS variables. This creates one
+      variable collection per tier which also contains the alias reference. The last
+      step however is done manually by triggering the plugin in Figma. The Tokens
+      Studio plugin could sync this continuously, but its multi-file import sits
+      behind a paywall.
     </p>
   </section>
 
@@ -241,9 +224,9 @@ const componentTabs = [
           </h3>
           <p>
             All color derives from a single <code>--hue</code>. Contrast is
-            driven by lightness, so every text and surface pair is proven
+            defined by the lightness value, so every text and surface pair is proven
             against WCAG AA for all 360 hues at build time. A failing pair
-            fails the build. The badge on the poster runs the same math live.
+            stops the build pipeline.
           </p>
         </div>
       </li>
@@ -251,12 +234,12 @@ const componentTabs = [
         <span class="system__decision-index" aria-hidden="true">02</span>
         <div class="system__decision-body">
           <h3 class="system__decision-title">
-            The semantic tier is the only switch
+            Only the semantic tier changes with theme and density
           </h3>
           <p>
-            Light, dark and the three density modes are nothing but different
-            resolutions of the same semantic tokens. Components never know
-            which mode they are in.
+            Light, dark and the three density modes are just different
+            resolutions of the same semantic tokens. Components don't have to know
+            in which mode they are to promote encapsulation and loose coupling.
           </p>
         </div>
       </li>
@@ -265,11 +248,10 @@ const componentTabs = [
         <div class="system__decision-body">
           <h3 class="system__decision-title">Islands, not an app</h3>
           <p>
-            Astro keeps content static. JavaScript exists only where behavior
-            lives: the theme panel (React) and the token inspector (Lit).
-            Without JS the site works fully on its defaults. Three renderers
-            share one token contract, because custom properties cross the
-            shadow DOM boundary on their own.
+            Astro keeps content static wjhle JavaScript exists only where behavior
+            is needed such as the theme panel (React) and the token inspector (Lit).
+            Without JS the site works fully on its defaults to be robust. Three renderers
+            share the same token set as single source of truth.
           </p>
         </div>
       </li>
@@ -277,49 +259,33 @@ const componentTabs = [
         <span class="system__decision-index" aria-hidden="true">04</span>
         <div class="system__decision-body">
           <h3 class="system__decision-title">
-            Density moves whitespace, the viewport moves type
+            Density adjusts whitespace and type scales with viewport
           </h3>
           <p>
             <code>data-density</code> resolves spacing tokens to other steps
-            of the 4px scale, so readability is untouched. Type answers to
-            the viewport instead: display and reading sizes are fluid
-            via <code>clamp()</code> primitives, labels and code stay fixed.
+            of the 4px scale, to loosen up whitespace. Typography relate
+            automatically to the viewport. Reading sizes are fluid
+            via <code>clamp()</code> primitives.
           </p>
         </div>
       </li>
       <li class="system__decision">
         <span class="system__decision-index" aria-hidden="true">05</span>
         <div class="system__decision-body">
-          <h3 class="system__decision-title">Motion has meanings, not moods</h3>
+          <h3 class="system__decision-title">Components are documented as data</h3>
           <p>
-            Exactly three: state feedback, expand and collapse, and discrete
-            mode switches inside a brief page-wide window. The hue slider
-            never animates, because direct manipulation must not lag behind
-            the pointer.
+            Every component ships a co-located JSON file with its description,
+            use cases, anti-patterns and consumed tokens. The auditor pipe checks
+            that every component has one, and that none is orphaned.
           </p>
         </div>
       </li>
       <li class="system__decision">
         <span class="system__decision-index" aria-hidden="true">06</span>
         <div class="system__decision-body">
-          <h3 class="system__decision-title">One grotesque, one mono, one origin</h3>
+          <h3 class="system__decision-title">Invariants are contracts</h3>
           <p>
-            Archivo carries display and body; its width axis works on the
-            poster headline. Fragment Mono, cut from the same Swiss grotesque
-            form, speaks wherever the system does: tokens, annotations,
-            ordinals. Both self-hosted; this site makes no third-party
-            requests.
-          </p>
-        </div>
-      </li>
-      <li class="system__decision">
-        <span class="system__decision-index" aria-hidden="true">07</span>
-        <div class="system__decision-body">
-          <h3 class="system__decision-title">Invariants are enforced, not promised</h3>
-          <p>
-            An auditor fails the build on any rule violation, and the checking
-            tools are themselves under test. What that means in
-            practice: <a href="#ai-heading">Machine-readable by design</a>.
+            An auditor checks the system at build time and fails the build when a contract is violated. The checking tools are also covered by tests. Together these measures help keep the system consistent and maintainable, including its <a href="#ai-heading">machine-readable design contracts</a>.
           </p>
         </div>
       </li>
@@ -353,27 +319,29 @@ const componentTabs = [
     <div class="system__token-reference">
       <Accordion heading="h3" summary="Semantic colors" open>
         <p class="system__note">
-          Light mapping shown. The dark theme resolves the same tokens to
-          other primitives.
+          Semantic colors are the only tokens that change with theme. The
+          semantic tier references the primitives, and the component tier
+          references the semantic tier. This is a strict hierarchy that is
+          enforced by the auditor.
         </p>
         <TokenTable label="Semantic color tokens" tokens={semanticColors} />
       </Accordion>
 
       <Accordion heading="h3" summary="Semantic spacing">
         <p class="system__note">
-          Normal density shown. Tight and comfy resolve the same tokens to
-          other steps of the 4px scale. Font sizes never change with density.
+          Normal density shown, while tight and comfy settings resolve the same tokens to
+          other steps of the 4px scale. Font sizes are not affected by density changes.
         </p>
         <TokenTable label="Semantic spacing tokens" tokens={semanticSpacing} />
       </Accordion>
 
-      <Accordion heading="h3" summary="Shape, typography & motion">
+      <Accordion heading="h3" summary="Shape, typography and motion">
         <p class="system__note">
-          Motion has exactly three meanings here: state feedback, expand and
-          collapse, and discrete mode switches. A fourth, the scroll-linked
+          Motion has exactly three uses here: state feedback, expand and
+          collapse items, and discrete mode switches. A fourth, the scroll-linked
           figure entrance, is progress-driven and needs no duration token.
           Everything sits behind the
-          global <code>prefers-reduced-motion</code> kill switch.
+          global <code>prefers-reduced-motion</code> switch controlled by user agent settings.
         </p>
         <TokenTable
           label="Shape, typography and motion tokens"
@@ -386,11 +354,10 @@ const componentTabs = [
   <section class="system__section" aria-labelledby="components-heading">
     <h2 id="components-heading">Components</h2>
     <p class="system__note">
-      Every component ships a co-located <code>*.metadata.json</code> with
-      its description, use cases, anti-patterns and consumed tokens. The
-      entries here are rendered from those files; the same JSON is what AI
-      tooling reads before creating or changing a component. Pick a component
-      to see its live demo and its rules.
+      All of the components contain a co-located <code>*.metadata.json</code> with
+      its description, used sub-componetns, use cases, anti-patterns and consumed tokens. The
+      entries in the following table are rendered from those files and the same JSON is scanned by the AI
+      tool as instructions on how to create or change a component.
     </p>
 
     <div class="system__components" data-component-tabs>
@@ -584,33 +551,20 @@ const componentTabs = [
     <div class="prose system__case">
       <h3>Problem</h3>
       <p>
-        AI-assisted development has a failure mode that code review is bad at
-        catching. An assistant references a token that does not exist: the
-        CSS compiles, the custom property resolves to nothing, and a style
-        silently disappears. The same assistant will hardcode a hex value
-        under deadline pressure, or rebuild a component that already exists
-        two files away. Prose rules like &ldquo;components never consume
-        primitives&rdquo; prevent none of this. They rely on every
-        contributor, human or machine, reading and remembering them.
-      </p>
-      <p>
-        A nine-component portfolio can absorb that risk. A token system that
-        is meant to be reused across future projects cannot: every drift
-        compounds with each new consumer.
+        AI-generated code and results on the surface looks pretty convincing. Taking it further to implementation, however, reveals that it is often brittle and inconsistent. Even if there is a token system available, the AI might not follow it correctly. For example, references can be missing, invalid, or replaced with newly inferred values when no validation is in place.This means that the AI will quietly drift away from the design sytem, and the drift compounds over time.
       </p>
 
       <h3>Approach</h3>
       <p>
-        Treat the design system as data that can be queried and checked, not
-        just text to interpret. This follows Cristian Morales
-        Achiardi&rsquo;s{" "}
+        When I first read the article by Nathan Curtis, I liked the idea to treat the{" "}<a href="https://medium.com/@nathanacurtis/component-examples-as-data-11f56b1b9130" rel="external">components as data</a>. It allows that components can be queried and checked like code. Cristian Morales 
+        Achiardi takes this idea further in his{" "}
         <a
           href="https://www.designsystemscollective.com/building-an-ai-ready-design-system-35e709f54edf"
           rel="external"
         >
           AI-ready design system
         </a>{" "}
-        approach, scaled down to a system this size. Three parts:
+        approach. It is roughly described in three parts:
       </p>
       <p>
         <strong>Executable governance.</strong> An auditor script encodes
@@ -625,18 +579,12 @@ const componentTabs = [
       </p>
       <p>
         <strong>Component metadata.</strong> Every component ships a
-        co-located JSON file holding the decisions that usually live in
-        heads: use cases, anti-patterns with reasons and alternatives,
+        co-located JSON file holding the decisions: use cases, anti-patterns with reasons and alternatives,
         selection criteria, consumed token prefixes, accessibility notes. AI
         tooling reads these files before creating or changing anything.
-        Extending an existing component beats building a new one.
       </p>
       <p>
-        <strong>Deliberate restraint.</strong> The larger machinery of
-        AI-ready systems, like dependency indexes and adoption reports, is
-        documented as growth triggers instead of built ahead of need. At nine
-        components a dependency graph is trivia; maintaining it would be pure
-        staleness risk.
+        <strong>Deliberate restraint.</strong> For the big picture of the design system with dependency indexes and adoption reports. Not every part of the AI-oriented design system workflow is necessary for this portfolio. At its current size, these mechanisms would add maintenance without providing much value.
       </p>
     </div>
 
@@ -651,8 +599,7 @@ const componentTabs = [
           <desc id="guardrail-desc">
             A contributor, human or Claude, reads the component metadata
             before changing anything. Every change runs through audit, tests
-            and contrast proof. Passing changes ship; violations come back
-            with file and rule.
+            and contrast proof. Violations are caught and reported.
           </desc>
           <defs>
             <marker
@@ -693,39 +640,33 @@ const componentTabs = [
         </svg>
       </div>
       <figcaption class="system__note">
-        The loop every change goes through, whether a human or Claude wrote
-        it.
+        The auditor runs through the build pipeline for every change.
       </figcaption>
     </figure>
 
     <div class="prose system__case">
-      <h3>Decisions</h3>
+      <h3>Key Takeaways from the Articles</h3>
       <p>
         <strong>One source for humans and machines.</strong> The component
-        docs above are rendered from the same metadata files the tooling
-        reads. There is no second, hand-written documentation that could
-        drift. The docs <em>are</em> the data.
+        docs above are rendered from the same metadata files as single source of truth for humans and AI. A second documentation would only add risks of drift.
       </p>
       <p>
-        <strong>Metadata lives next to the component.</strong> A co-located
-        file moves, renames and dies with its component. The auditor treats
-        an orphaned metadata file as an error, not a leftover.
+        <strong>Metadata next to the component.</strong> A co-located
+        file provides more context to the component with use cases and anti-patterns. The auditor can use this a reference to check that the component is used correctly and consistently.
       </p>
       <p>
         <strong>The pipeline is portable.</strong> Build, contrast proof and
         auditor read their paths from one config file. When a second project
-        adopts the token layer, the governance moves with it unchanged. The
-        rules belong to the system, not to this site.
+        adopts the token layer, the governance moves with it unchanged.
       </p>
 
       <h3>Outcome</h3>
       <p>
-        The auditor&rsquo;s first run, against a codebase written under the
-        prose version of these exact rules, found 14 violations: six
-        primitive-token usages across five components, plus the then-missing
-        metadata files.
+        When I first ran the auditor against the codebase written under the
+        prose version, it found 11 violations: six
+        primitive-token usages across five components.
       </p>
-      <pre class="system__audit-log" aria-label="Excerpt of the first audit run"><code>Design system audit: 14 violation(s)
+      <pre class="system__audit-log" aria-label="Excerpt of the first audit run"><code>Design system audit: 11 violation(s)
 
 src/components/Badge.astro
   ✘ [C4] var(--font-line-height-base) is a primitive —
@@ -735,10 +676,8 @@ src/components/Button.astro
          components consume component/semantic tokens only
 …</code></pre>
       <p>
-        The rules had existed as prose the whole time; the violations shipped
-        anyway. Two new semantic tokens fixed all six. Since then the
-        invariants hold by construction: every build proves contrast for all
-        360 hues and all eleven rules before a single page renders.
+        The rules existed but the violations were shipped
+        anyway. Adding two semantic tokens resolved the six token violations. The checks now run with every build, covering contrast across all 360 hues and the eleven defined rules before the site is rendered.
       </p>
     </div>
   </section>
@@ -746,8 +685,7 @@ src/components/Button.astro
   <section class="system__section" aria-labelledby="influences-heading">
     <h2 id="influences-heading">Influences</h2>
     <p class="system__note">
-      This system stands on published thinking. These sources shaped it the
-      most.
+      I built this system with the following influences. The list shows the most important ideas that shaped the design system of my portflio.
     </p>
     <ul class="system__influences">
       <li class="system__influence">
@@ -755,8 +693,8 @@ src/components/Button.astro
           Brad Frost, Atomic Design
         </a>
         <p>
-          The idea of building in tiers that compose. The three token tiers
-          follow the same logic: small, meaningless parts gain meaning as
+          The idea of building in tiers that compose followed me through my whole professional career. The later-added three token tiers
+          follow the same logic. To create small parts gain meaning as
           they combine.
         </p>
       </li>
@@ -765,8 +703,8 @@ src/components/Button.astro
           Design Tokens Community Group
         </a>
         <p>
-          The DTCG format every token file uses. A standard format means the
-          tokens outlive any single tool.
+          The DTCG released a standard format which let 
+          tokens be independent of proprietary tools.
         </p>
       </li>
       <li class="system__influence">
@@ -774,8 +712,8 @@ src/components/Button.astro
           Style Dictionary
         </a>
         <p>
-          The build step that compiles the token JSON into CSS custom
-          properties, wired to one config file so the pipeline stays
+          The build step that compiles the token JSON format into CSS custom
+          properties. It is defined by one config file which makes the pipeline
           portable.
         </p>
       </li>
@@ -787,7 +725,7 @@ src/components/Button.astro
           Cristian Morales Achiardi, Building an AI-ready design system
         </a>
         <p>
-          The blueprint for the machine-readable layer: governance as code
+          A huge addition on how to approach the idea of design systems: a machine-readable layer for governance as code
           and component metadata as the single source for humans and tools.
         </p>
       </li>
