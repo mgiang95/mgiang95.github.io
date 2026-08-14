@@ -1,15 +1,12 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
-import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TimelineItem from "../components/TimelineItem.astro";
-import Gallery from "../components/Gallery.astro";
 import Accordion from "../components/Accordion.astro";
 import Outro from "../components/Outro.astro";
 import Reel from "../components/Reel.astro";
 import { inlineMarkdown } from "../lib/inline-md";
-import activities from "../data/activities.json";
 import reel from "../data/reel.json";
 
 const intro = await getEntry("about", "intro");
@@ -28,24 +25,6 @@ const HIGHLIGHT_PREVIEW = 2;
 const certifications = (await getCollection("certifications")).sort((a, b) =>
   b.data.date.localeCompare(a.data.date),
 );
-
-// Reading log: newest shelf first, alphabetical within a year.
-const books = (await getCollection("books")).sort(
-  (a, b) =>
-    b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
-);
-const shelfYears = [...new Set(books.map((book) => book.data.year))];
-
-// Personal photos: resolve the activity file names against the assets.
-const photoModules = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/about/img-*.jpg",
-  { eager: true },
-);
-const offScreen = activities.activities.map((entry) => ({
-  image: photoModules[`../assets/about/${entry.image}`].default,
-  alt: entry.alt,
-  caption: entry.caption,
-}));
 
 // Reel clips: videos resolve to plain URLs, posters to image metadata.
 const clipModules = import.meta.glob<string>("../assets/about/video-*.mp4", {
@@ -239,54 +218,6 @@ function formatPeriod(start: Date, end: Date | null): string {
         </tbody>
       </table>
     </div>
-  </section>
-
-  <section class="about__offscreen" aria-labelledby="offscreen-heading">
-    <h2 id="offscreen-heading">Off screen</h2>
-    <p class="about__note">{activities.introduction}</p>
-    <div class="about__offscreen-band">
-      <Gallery label="Personal photos" images={offScreen} filmstrip />
-    </div>
-  </section>
-
-  <section class="about__reading" aria-labelledby="reading-heading">
-    <h2 id="reading-heading">My Bookshelf</h2>
-    <p class="about__note">
-      A glance into the books I read, some about craft, some for the mind, and a
-      few I only picked up by recommendation. Most left something behind that I
-      still carry around.
-    </p>
-    {
-      shelfYears.map((year) => (
-        <div class="about__shelf">
-          <h3 class="about__shelf-year">{year}</h3>
-          <ul class="about__shelf-list">
-            {books
-              .filter((book) => book.data.year === year)
-              .map(({ data }) => (
-                <li class="about__book">
-                  {data.cover ? (
-                    <Image
-                      class="about__book-cover"
-                      src={data.cover}
-                      alt={`Cover: ${data.title}`}
-                      widths={[160, 320]}
-                      sizes="7rem"
-                    />
-                  ) : (
-                    <span
-                      class="about__book-cover about__book-cover--generated"
-                      aria-hidden="true"
-                    >
-                      {data.title}
-                    </span>
-                  )}
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))
-    }
   </section>
 
   <Outro />
@@ -500,77 +431,5 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   .about__certs-issuer {
     color: var(--color-text-secondary);
-  }
-
-  /* Reading log: the year is the shelf — a large mono numeral over a
-     hairline, entries as cover + text rows. */
-  .about__reading,
-  .about__offscreen {
-    margin-block-start: var(--space-stack-xl);
-  }
-
-  /* Off-screen photo band: escapes the column and runs to the viewport
-     edge — the poster's rule-break, reused as the page's visual pause.
-     The first slide stays on the text axis. */
-  .about__offscreen-band {
-    margin-block-start: var(--space-stack-md);
-    margin-inline: calc(50% - 50vw);
-    padding-inline-start: calc(max(0px, 50vw - 36rem) + var(--space-inset-lg));
-  }
-
-  .about__shelf {
-    margin-block-start: var(--space-stack-lg);
-  }
-
-  .about__shelf-year {
-    font-family: var(--typography-label-family);
-    /* A divider, not a headline: the year labels the shelf, the covers
-       below carry the section. */
-    font-size: var(--typography-heading-sm-size);
-    font-weight: var(--typography-label-weight);
-    line-height: var(--typography-heading-sm-line-height);
-    color: var(--color-text-muted);
-    padding-block-end: var(--space-stack-xs);
-    border-block-end: 1px solid var(--color-border-default);
-  }
-
-  /* Dense cover grid: title + author suffice, a takeaway is optional —
-     the shelf scales to many books per year without demanding prose. */
-  .about__shelf-list {
-    list-style: none;
-    margin: var(--space-stack-md) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-    gap: var(--space-stack-md) var(--space-inline-md);
-  }
-
-  .about__book {
-    display: grid;
-    gap: var(--space-stack-xs);
-    align-content: start;
-  }
-
-  .about__book-cover {
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    border: 1px solid var(--color-border-default);
-  }
-
-  /* Generated cover for books without an image: the poster as fallback. */
-  .about__book-cover--generated {
-    display: grid;
-    align-content: end;
-    aspect-ratio: 2 / 3;
-    padding: var(--space-inset-xs);
-    background: var(--color-surface-accent);
-    color: var(--color-text-on-accent);
-    font-family: var(--font-family-display);
-    /* Label size: at this cover width body copy would not fit the title. */
-    font-size: var(--typography-label-size);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--font-line-height-tight);
   }
 </style>
