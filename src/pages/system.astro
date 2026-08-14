@@ -307,9 +307,8 @@ const componentTabs = [
 
     <h3>Color primitives</h3>
     <p class="system__note">
-      OKLCH ramps with fixed lightness and chroma steps; the hue comes from a
-      single <code>--hue</code> custom property. Every text and surface pair
-      is contrast-proven for all 360 hues on every build.
+      OKLCH ramps with fixed lightness and chroma steps. The hue comes from the <code>--hue</code> custom property. Every text and surface pair
+      is checked in the pipeline to be contrast compliant according to the WCAG 2.2 guidelines.
     </p>
     <div class="system__ramps">
       <ColorRamp name="color.accent" tokens={accentRamp} />
