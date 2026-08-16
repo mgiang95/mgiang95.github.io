@@ -10,18 +10,17 @@ const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
 
 <BaseLayout
   title="Notes"
-  description="Random thoughts and small findings from Michael Giang's journey — design systems, tokens, patterns. Loose cadence, no promises."
+  description="Notes from building design systems: token decisions, Figma structure, CSS behaviour worth remembering."
 >
   <h1>Notes</h1>
   <p class="annotations" aria-hidden="true">
     <code>{posts.length} {posts.length === 1 ? "entry" : "entries"}</code>
     <code>random thoughts</code>
-    <code>no cadence</code>
   </p>
   <p class="notes__lead">
-    Random thoughts from my journey — token decisions, patterns, small findings.
-    Not a blog: entries appear when something is worth writing down, and we will
-    see where this goes.
+    Notes from building design systems: token decisions, Figma structure, CSS
+    behaviour worth remembering. I write one when I have worked something out
+    well enough to keep it, so the gaps between entries are long.
   </p>
 
   <!-- A journal, not a magazine: date column left, compact entry right —
@@ -37,7 +36,6 @@ const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
             <h2 class="notes__title">{post.data.title}</h2>
             <p class="notes__description">{post.data.description}</p>
             <p class="notes__meta" aria-hidden="true">
-              entry {String(posts.length - i).padStart(3, "0")} ·{" "}
               {readingTime(post.body ?? "")} min read
             </p>
           </a>

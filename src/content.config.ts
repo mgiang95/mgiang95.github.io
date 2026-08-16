@@ -93,7 +93,7 @@ const certifications = defineCollection({
   }),
 });
 
-/** Notes — random thoughts from the journey; loose cadence, no promises. */
+/** Notes — worked-out findings from building design systems. */
 const notes = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
   schema: z.object({
