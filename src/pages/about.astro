@@ -423,8 +423,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     --axis: 1fr;
     list-style: none;
     margin: var(--space-stack-sm) 0 var(--space-stack-lg);
-    padding: 0 0 var(--space-stack-sm);
-    border-block-end: 1px solid var(--color-border-default);
+    padding: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-stack-md);
@@ -432,20 +431,28 @@ function formatPeriod(start: Date, end: Date | null): string {
 
   .about__discipline {
     display: grid;
-    gap: var(--space-stack-xs);
     align-content: start;
   }
 
+  /* The rule sits under the year, not under the block: over it there is
+     always exactly one line, so the distance from tick to axis is identical
+     in every column. Under the names it followed text of one or two lines
+     and the gap changed per column. The years become the tick marks and the
+     disciplines hang off the axis. */
   .about__discipline-year {
+    display: block;
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
     color: var(--color-text-muted);
+    padding-block-end: var(--space-stack-xs);
+    border-block-end: 1px solid var(--color-border-default);
   }
 
   .about__discipline-name {
     font-size: var(--typography-lead-size);
     line-height: var(--typography-heading-sm-line-height);
+    padding-block-start: var(--space-stack-sm);
   }
 
   .about__filter {
@@ -685,8 +692,31 @@ function formatPeriod(start: Date, end: Date | null): string {
       gap: 0;
     }
 
-    .about__discipline {
+    /* Padding moves to the name so the year rules span their full columns
+       and meet at gap 0, forming one continuous axis. */
+    .about__discipline-name {
       padding-inline-end: var(--space-inline-xl);
+    }
+
+    /* The axis ends in an arrowhead: the last discipline is still running,
+       and the line says so. Sized in em so it scales with the type and
+       needs no px. */
+    .about__discipline:last-child .about__discipline-year {
+      position: relative;
+    }
+
+    .about__discipline:last-child .about__discipline-year::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: 0;
+      inline-size: 0.65em;
+      block-size: 0.65em;
+      translate: 0 50%;
+      /* Stronger than the line it terminates: a hairline reads over its
+         whole length, a mark this small does not. */
+      background: var(--color-border-strong);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
     }
   }
 </style>
