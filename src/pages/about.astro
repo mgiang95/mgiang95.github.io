@@ -317,10 +317,12 @@ function formatPeriod(start: Date, end: Date | null): string {
     }
   }
 
+  /* Section break, not block rhythm: at stack-xl a new heading read as the
+     next paragraph of the section above it. */
   .about__values,
   .about__journey,
   .about__certs {
-    margin-block-start: var(--space-stack-xl);
+    margin-block-start: var(--space-stack-xxl);
   }
 
   /* A structural annotation, not a lead sentence: it gives the narrow
@@ -329,7 +331,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     color: var(--color-text-muted);
-    margin-block-start: var(--space-stack-sm);
+    margin-block-start: var(--space-stack-md);
   }
 
   .about__values-list {
@@ -400,7 +402,7 @@ function formatPeriod(start: Date, end: Date | null): string {
      it the section was one large title over a pile of small type. */
   .about__disciplines {
     list-style: none;
-    margin: var(--space-stack-xs) 0 var(--space-stack-lg);
+    margin: var(--space-stack-sm) 0 var(--space-stack-lg);
     padding: 0;
     font-size: var(--typography-lead-size);
   }
