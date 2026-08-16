@@ -237,7 +237,7 @@ export class TokenInspector extends LitElement {
     .panel__tier {
       color: var(--token-inspector-panel-muted);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: var(--typography-label-letter-spacing);
     }
 
     .panel ul {

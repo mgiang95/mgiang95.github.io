@@ -2,8 +2,14 @@
   "typography": {
     "label": {
       "$description": "Small technical labels: badges, token names, meta text. Mono per design direction.",
-      "size": { "$value": "{font.size.200}", "$type": "dimension" },
-      "family": { "$value": "{font.family.mono}", "$type": "fontFamily" },
+      "size": {
+        "$value": "{font.size.200}",
+        "$type": "dimension"
+      },
+      "family": {
+        "$value": "{font.family.mono}",
+        "$type": "fontFamily"
+      },
       "weight": {
         "$value": "{font.weight.medium}",
         "$type": "fontWeight",
@@ -13,18 +19,38 @@
         "$value": "{font.line-height.base}",
         "$type": "number",
         "$description": "Line height for single-line labels and badges."
+      },
+      "letter-spacing": {
+        "$value": "{font.letter-spacing.wide}",
+        "$type": "dimension",
+        "$description": "Tracking for uppercase labels. Was repeated as a literal in eight places across pages and components before it existed."
       }
     },
     "control": {
       "$description": "Text of interactive controls: switch labels, control buttons and the links sitting beside them. Mono like labels, but at body size. Controls are read and hit, not skimmed. Sharing one size and line height across a control row is what puts it on a single baseline.",
-      "size": { "$value": "{font.size.300}", "$type": "dimension" },
-      "family": { "$value": "{font.family.mono}", "$type": "fontFamily" },
-      "weight": { "$value": "{font.weight.medium}", "$type": "fontWeight" },
-      "line-height": { "$value": "{font.line-height.base}", "$type": "number" }
+      "size": {
+        "$value": "{font.size.300}",
+        "$type": "dimension"
+      },
+      "family": {
+        "$value": "{font.family.mono}",
+        "$type": "fontFamily"
+      },
+      "weight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "line-height": {
+        "$value": "{font.line-height.base}",
+        "$type": "number"
+      }
     },
     "heading-sm": {
       "$description": "Compact headings inside components (card titles, timeline entries).",
-      "size": { "$value": "{font.size.500}", "$type": "dimension" },
+      "size": {
+        "$value": "{font.size.500}",
+        "$type": "dimension"
+      },
       "line-height": {
         "$value": "{font.line-height.tight}",
         "$type": "number",
@@ -33,7 +59,10 @@
     },
     "heading-lg": {
       "$description": "Large editorial headings inside components (project index rows). Fluid via the display steps of the scale.",
-      "size": { "$value": "{font.size.700}", "$type": "dimension" },
+      "size": {
+        "$value": "{font.size.700}",
+        "$type": "dimension"
+      },
       "line-height": {
         "$value": "{font.line-height.snug}",
         "$type": "number",
@@ -42,7 +71,10 @@
     },
     "heading-xl": {
       "$description": "Section headlines that carry a full-width field on their own (the closing contact field). One step above heading-lg — poster scale, but still a heading and not the page title.",
-      "size": { "$value": "{font.size.800}", "$type": "dimension" },
+      "size": {
+        "$value": "{font.size.800}",
+        "$type": "dimension"
+      },
       "line-height": {
         "$value": "{font.line-height.tight}",
         "$type": "number",
@@ -51,7 +83,10 @@
     },
     "lead": {
       "$description": "Intro/lead paragraphs, slightly above body size.",
-      "size": { "$value": "{font.size.400}", "$type": "dimension" }
+      "size": {
+        "$value": "{font.size.400}",
+        "$type": "dimension"
+      }
     }
   }
 }

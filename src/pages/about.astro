@@ -130,7 +130,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     }
     <div class="about__values-head">
       <h2 id="values-heading">How I work</h2>
-      <p class="about__values-count" aria-hidden="true">Three positions</p>
+      <p class="about__values-note">Constant across projects</p>
     </div>
     <ol class="about__values-list">
       {
@@ -348,8 +348,9 @@ function formatPeriod(start: Date, end: Date | null): string {
   }
 
   /* A structural annotation, not a lead sentence: it gives the narrow
-     column enough weight to balance the dense one beside it. */
-  .about__values-count {
+     column enough weight to balance the dense one beside it, and it says
+     what the positions have in common rather than how many there are. */
+  .about__values-note {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     color: var(--color-text-muted);
@@ -411,7 +412,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--typography-label-letter-spacing);
     color: var(--color-text-muted);
     /* Air above, tight below: the eyebrow opens a block and belongs to what
        follows it. */
@@ -485,7 +486,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin-inline-end: var(--space-inline-sm);
     color: var(--color-text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--typography-label-letter-spacing);
   }
 
   .about__filter-option {
@@ -592,7 +593,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--typography-label-letter-spacing);
     color: var(--color-text-secondary);
   }
 
