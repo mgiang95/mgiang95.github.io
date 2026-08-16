@@ -128,30 +128,30 @@ a:hover {
    box, which shares this list vocabulary. */
 .prose ul,
 .case__achievements ul {
-  padding-inline-start: 0;
-  list-style: none;
+  /* The marker hangs in this padding; text starts at its inner edge. */
+  padding-inline-start: var(--prose-marker-gap);
   display: grid;
   gap: var(--space-stack-xs);
 }
 
+/* The marker is a real ::marker, not a pseudo-element in a grid cell. As a
+   two-column grid every child of an item became its own cell, so a list
+   item written as "**Lead.** rest of the sentence" split into two rows.
+   Markdown cannot wrap its own inline content, so the layout has to accept
+   items with mixed children. As a list marker the browser also aligns it on
+   the first baseline and hangs wrapped lines at the text edge for free. */
 .prose ul > li,
 .case__achievements ul > li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--prose-marker-gap);
-  /* Chevron and text differ in size; align them on the first baseline. */
-  align-items: baseline;
+  list-style-type: "»";
 }
 
-.prose ul > li::before,
-.case__achievements ul > li::before {
-  content: "»";
+.prose ul > li::marker,
+.case__achievements ul > li::marker {
   color: var(--prose-marker-color);
   /* The » is an x-height glyph — slightly larger and bold so the mark
      holds its own against the text without changing the vocabulary. */
   font-size: 1.15em;
   font-weight: var(--font-weight-bold);
-  line-height: 1;
 }
 
 .prose img {

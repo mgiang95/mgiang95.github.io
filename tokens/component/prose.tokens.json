@@ -8,9 +8,9 @@
         "$description": "Chevron in front of list items — the accent as a typographic mark, not a decoration."
       },
       "gap": {
-        "$value": "{space.inline.sm}",
+        "$value": "{space.inline.xl}",
         "$type": "dimension",
-        "$description": "Distance between chevron and list text; the text hangs in its own column."
+        "$description": "Hanging indent of list items: the marker sits in this space and every line of the item, wrapped ones included, starts at its inner edge."
       }
     }
   }
