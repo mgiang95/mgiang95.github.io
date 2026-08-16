@@ -65,6 +65,30 @@ li {
   overflow-wrap: break-word;
 }
 
+/* Shiki writes these into the inline styles of highlighted blocks. Mapping
+   them here keeps syntax colour inside the token system: values take the
+   accent and therefore follow the hue slider, everything else stays on the
+   neutral text ramp. The palette is deliberately short; code is reading
+   material here, not a colour demo. */
+:root {
+  --astro-code-background: var(--color-surface-sunken);
+  --astro-code-foreground: var(--color-text-primary);
+  --astro-code-token-comment: var(--color-text-muted);
+  --astro-code-token-punctuation: var(--color-text-muted);
+  --astro-code-token-parameter: var(--color-text-secondary);
+  --astro-code-token-keyword: var(--color-text-primary);
+  --astro-code-token-function: var(--color-text-primary);
+  --astro-code-token-constant: var(--color-interactive-default);
+  --astro-code-token-string: var(--color-interactive-default);
+  --astro-code-token-string-expression: var(--color-interactive-default);
+  --astro-code-token-link: var(--color-interactive-default);
+}
+
+.astro-code {
+  padding: var(--space-inset-md);
+  border: 1px solid var(--color-border-default);
+}
+
 code,
 pre,
 kbd {

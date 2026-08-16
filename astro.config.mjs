@@ -26,5 +26,13 @@ export default defineConfig({
   markdown: {
     // ![image] + *caption* paragraphs become <figure>/<figcaption>.
     rehypePlugins: [rehypeFigure],
+    shikiConfig: {
+      // The default theme writes hex literals into inline styles: a GitHub
+      // grey background that ignores the hue slider, and a violet for
+      // numbers. Both break the token rule and the "no purple" direction.
+      // css-variables emits --astro-code-* instead, mapped to tokens in
+      // global.css, so highlighted code follows the theme like everything.
+      theme: "css-variables",
+    },
   },
 });
