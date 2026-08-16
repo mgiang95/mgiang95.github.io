@@ -157,7 +157,7 @@ function formatPeriod(start: Date, end: Date | null): string {
          of a tab bar; it read as something to click. As running text with a
          label in the margin it can only be read, which is what it is. */
     }
-    <p class="about__disciplines-label">Focus over time</p>
+    <p class="about__eyebrow">Focus over time</p>
     <ol class="about__disciplines" style={`--axis: ${axisTemplate}`}>
       {
         steps.map((step) => (
@@ -168,6 +168,7 @@ function formatPeriod(start: Date, end: Date | null): string {
         ))
       }
     </ol>
+    <p class="about__eyebrow">In detail</p>
     <fieldset class="about__filter">
       <legend class="about__filter-legend">Show</legend>
       <label class="about__filter-option">
@@ -395,22 +396,21 @@ function formatPeriod(start: Date, end: Date | null): string {
     color: var(--color-text-secondary);
   }
 
-  /* Disciplines as a caption line: a mono label in the margin and the four
-     pairs as running text. No cells, no shared rule, nothing marked as
-     active, because none of it is operable. The years stay mono so the
-     line scans as data; the disciplines are plain reading text. */
-  /* Eyebrow, not a margin note: the label sits directly over the line it
-     names, both on the left axis. In the margin column it read as orphaned:
-     a small grey word marooned half a column from its own content. Uppercase
-     mono is the register the filter legend below already uses. */
-  .about__disciplines-label {
+  /* Shared by both blocks of this section, so the summary above and the
+     detailed list below are announced the same way and cannot drift apart.
+     Sits directly over what it names, on the left axis; in a margin column
+     it read as an orphaned grey word. Uppercase mono is the register the
+     filter legend already uses. */
+  .about__eyebrow {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-text-muted);
-    margin-block-start: var(--space-stack-lg);
+    /* Air above, tight below: the eyebrow opens a block and belongs to what
+       follows it. */
+    margin-block: var(--space-stack-lg) var(--space-stack-sm);
   }
 
   /* Focus axis. Stacked by default; the proportional columns are an
@@ -422,7 +422,7 @@ function formatPeriod(start: Date, end: Date | null): string {
        rule stands on its own if the markup ever stops supplying it. */
     --axis: 1fr;
     list-style: none;
-    margin: var(--space-stack-sm) 0 var(--space-stack-lg);
+    margin: 0 0 var(--space-stack-lg);
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
