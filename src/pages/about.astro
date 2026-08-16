@@ -152,9 +152,6 @@ function formatPeriod(start: Date, end: Date | null): string {
         ))
       }
     </ul>
-    <p class="about__note">
-      Filled squares mark professional roles, outlined squares academic studies.
-    </p>
     <fieldset class="about__filter">
       <legend class="about__filter-legend">Show</legend>
       <label class="about__filter-option">
@@ -384,15 +381,6 @@ function formatPeriod(start: Date, end: Date | null): string {
      pairs as running text. No cells, no shared rule, nothing marked as
      active, because none of it is operable. The years stay mono so the
      line scans as data; the disciplines are plain reading text. */
-  /* Legend for the timeline markers. Restored: a careless range replace
-     dropped this rule, so the note rendered full width in primary colour
-     with no spacing. Sits close to the filter it explains. */
-  .about__note {
-    margin-block: 0 var(--space-stack-sm);
-    max-width: 65ch;
-    color: var(--color-text-secondary);
-  }
-
   /* Eyebrow, not a margin note: the label sits directly over the line it
      names, both on the left axis. In the margin column it read as orphaned:
      a small grey word marooned half a column from its own content. Uppercase
@@ -407,12 +395,14 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin-block-start: var(--space-stack-lg);
   }
 
-  /* Tight to its label, generous below: the pair is one unit and the
-     legend underneath belongs to the timeline, not to this line. */
+  /* Standfirst, not body copy: it summarises the section in one line, so
+     it sits a step above the labels and a step below the heading. Without
+     it the section was one large title over a pile of small type. */
   .about__disciplines {
     list-style: none;
     margin: var(--space-stack-xs) 0 var(--space-stack-lg);
     padding: 0;
+    font-size: var(--typography-lead-size);
   }
 
   .about__discipline {
@@ -420,8 +410,9 @@ function formatPeriod(start: Date, end: Date | null): string {
   }
 
   .about__discipline + .about__discipline::before {
-    content: " · ";
+    content: "·";
     color: var(--color-text-muted);
+    margin-inline: var(--space-inline-md);
   }
 
   .about__discipline-year {
@@ -653,13 +644,6 @@ function formatPeriod(start: Date, end: Date | null): string {
     .about__journey > *,
     .about__certs > * {
       grid-column: 1 / -1;
-    }
-
-    /* Reading measure on the grid instead of a ch value that lands
-       between two axes. */
-    .about__journey > .about__note,
-    .about__certs > .about__note {
-      grid-column: 1 / span 7;
     }
 
     /* Full measure for the line: at nine columns "Design Systems" broke
