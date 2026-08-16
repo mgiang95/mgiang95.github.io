@@ -69,6 +69,22 @@ const steps = [
   { year: "2023", label: "Design Systems" },
 ];
 
+// The axis runs to the current year, so the discipline still in progress
+// occupies the time it has actually lasted rather than collapsing to zero.
+const axisEnd = new Date().getFullYear();
+
+/**
+ * Column widths for the focus axis: each discipline spans the interval it
+ * lasted, so the uneven rhythm on screen is the data rather than styling.
+ * Derived from `steps`, so adding a year cannot leave the layout stale.
+ */
+const axisTemplate = steps
+  .map((step, i) => {
+    const next = i < steps.length - 1 ? Number(steps[i + 1].year) : axisEnd;
+    return `${Math.max(1, next - Number(step.year))}fr`;
+  })
+  .join(" ");
+
 /** "2022-09" -> "Sep 2022" for display. */
 function formatDate(date: string): string {
   const [year, month] = date.split("-").map(Number);
@@ -142,16 +158,16 @@ function formatPeriod(start: Date, end: Date | null): string {
          label in the margin it can only be read, which is what it is. */
     }
     <p class="about__disciplines-label">Focus over time</p>
-    <ul class="about__disciplines">
+    <ol class="about__disciplines" style={`--axis: ${axisTemplate}`}>
       {
         steps.map((step) => (
           <li class="about__discipline">
             <span class="about__discipline-year">{step.year}</span>
-            {step.label}
+            <span class="about__discipline-name">{step.label}</span>
           </li>
         ))
       }
-    </ul>
+    </ol>
     <fieldset class="about__filter">
       <legend class="about__filter-legend">Show</legend>
       <label class="about__filter-option">
@@ -397,31 +413,39 @@ function formatPeriod(start: Date, end: Date | null): string {
     margin-block-start: var(--space-stack-lg);
   }
 
-  /* Standfirst, not body copy: it summarises the section in one line, so
-     it sits a step above the labels and a step below the heading. Without
-     it the section was one large title over a pile of small type. */
+  /* Focus axis. Stacked by default; the proportional columns are an
+     enhancement for wide viewports only, so nothing can collide on a
+     phone. Closed by a rule so the uneven spacing reads as an axis
+     rather than as ragged columns. */
   .about__disciplines {
+    /* Overridden per instance from the frontmatter. Declared here so the
+       rule stands on its own if the markup ever stops supplying it. */
+    --axis: 1fr;
     list-style: none;
     margin: var(--space-stack-sm) 0 var(--space-stack-lg);
-    padding: 0;
-    font-size: var(--typography-lead-size);
+    padding: 0 0 var(--space-stack-sm);
+    border-block-end: 1px solid var(--color-border-default);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-stack-md);
   }
 
   .about__discipline {
-    display: inline;
-  }
-
-  .about__discipline + .about__discipline::before {
-    content: "·";
-    color: var(--color-text-muted);
-    margin-inline: var(--space-inline-md);
+    display: grid;
+    gap: var(--space-stack-xs);
+    align-content: start;
   }
 
   .about__discipline-year {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
     color: var(--color-text-muted);
-    margin-inline-end: var(--space-inline-xs);
+  }
+
+  .about__discipline-name {
+    font-size: var(--typography-lead-size);
+    line-height: var(--typography-heading-sm-line-height);
   }
 
   .about__filter {
@@ -648,10 +672,21 @@ function formatPeriod(start: Date, end: Date | null): string {
       grid-column: 1 / -1;
     }
 
-    /* Full measure for the line: at nine columns "Design Systems" broke
-       across two lines and left "Systems" as a widow. */
+    /* Full measure, and the axis takes over: --axis carries one fr per
+       year lived in that discipline, computed in the frontmatter. Gap is 0
+       so every left edge sits at its true position on the timeline; the
+       breathing room is padding inside each cell instead. A name that
+       outgrows its interval wraps to a second line rather than colliding
+       with its neighbour, which is why this is grid and not absolute
+       positioning. */
     .about__journey > .about__disciplines {
       grid-column: 1 / -1;
+      grid-template-columns: var(--axis);
+      gap: 0;
+    }
+
+    .about__discipline {
+      padding-inline-end: var(--space-inline-xl);
     }
   }
 </style>
