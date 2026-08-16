@@ -142,7 +142,12 @@ a:hover {
    the first baseline and hangs wrapped lines at the text edge for free. */
 .prose ul > li,
 .case__achievements ul > li {
-  list-style-type: "»";
+  /* The two no-break spaces are the gap. ::marker takes no margin or
+     padding, so the only lever on the distance to the text is the width of
+     the marker content, and ordinary spaces collapse there. Two of them
+     measure the small inline step at this size, which is what the marker
+     used before. */
+  list-style-type: "»\00a0\00a0";
 }
 
 .prose ul > li::marker,
