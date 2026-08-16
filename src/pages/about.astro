@@ -160,9 +160,14 @@ function formatPeriod(start: Date, end: Date | null): string {
     <p class="about__eyebrow">Focus over time</p>
     <ol class="about__disciplines" style={`--axis: ${axisTemplate}`}>
       {
-        steps.map((step) => (
+        steps.map((step, i) => (
           <li class="about__discipline">
-            <span class="about__discipline-year">{step.year}</span>
+            <span class="about__discipline-year">
+              {step.year}
+              {i === steps.length - 1 && (
+                <span class="about__axis-end">today</span>
+              )}
+            </span>
             <span class="about__discipline-name">{step.label}</span>
           </li>
         ))
@@ -426,7 +431,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-stack-md);
+    gap: var(--space-stack-lg);
   }
 
   .about__discipline {
@@ -434,25 +439,27 @@ function formatPeriod(start: Date, end: Date | null): string {
     align-content: start;
   }
 
-  /* The rule sits under the year, not under the block: over it there is
-     always exactly one line, so the distance from tick to axis is identical
-     in every column. Under the names it followed text of one or two lines
-     and the gap changed per column. The years become the tick marks and the
-     disciplines hang off the axis. */
+  /* Stacked, the year is simply an eyebrow over its discipline. No rule:
+     a hairline here would sit between year and name, which belong together,
+     and there is no axis for it to be part of. */
   .about__discipline-year {
     display: block;
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
     color: var(--color-text-muted);
-    padding-block-end: var(--space-stack-xs);
-    border-block-end: 1px solid var(--color-border-default);
   }
 
   .about__discipline-name {
+    display: block;
     font-size: var(--typography-lead-size);
     line-height: var(--typography-heading-sm-line-height);
-    padding-block-start: var(--space-stack-sm);
+    padding-block-start: var(--space-stack-xs);
+  }
+
+  /* Belongs to the axis, and the axis only exists side by side. */
+  .about__axis-end {
+    display: none;
   }
 
   .about__filter {
@@ -692,10 +699,30 @@ function formatPeriod(start: Date, end: Date | null): string {
       gap: 0;
     }
 
-    /* Padding moves to the name so the year rules span their full columns
-       and meet at gap 0, forming one continuous axis. */
+    /* Side by side the years become tick marks and the rule under them is
+       the axis: over it there is always exactly one line, so tick-to-axis
+       is identical in every column. Under the names it followed text of one
+       or two lines and the gap changed per column. Padding moves to the name
+       so the rules span their full columns and meet at gap 0. */
+    .about__discipline-year {
+      padding-block-end: var(--space-stack-xs);
+      border-block-end: 1px solid var(--color-border-default);
+    }
+
     .about__discipline-name {
+      padding-block-start: var(--space-stack-sm);
       padding-inline-end: var(--space-inline-xl);
+    }
+
+    /* Closes the axis: without it the line ran a long empty stretch past
+       the last discipline and the arrow pointed at nothing. The stretch is
+       real (the current focus has lasted that long), the label says so. */
+    .about__axis-end {
+      display: block;
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-start: 0;
+      color: var(--color-text-muted);
     }
 
     /* The axis ends in an arrowhead: the last discipline is still running,
