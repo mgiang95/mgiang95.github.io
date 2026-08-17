@@ -1,0 +1,62 @@
+---
+title: "Designing without cheap iteration"
+description: "Notes from the George UX Conf in Vienna. In financial services you cannot let users learn by failing, and that changes what research and argument have to carry."
+date: 2024-11-05
+---
+
+I went to the George UX Conf in Vienna, where most of the programme circled
+around making investing approachable for beginners. What the talks had in
+common was a constraint I do not usually work under: you cannot let people
+learn by failing when the failure costs them money.
+
+## Shrink the consequence, keep the feedback
+
+Chris Crespo described introducing newcomers to market volatility through
+low-impact instruments, fractional shares and micro-investments, so the first
+encounter with a falling price happens at a scale that does not hurt.
+
+That is a pattern I recognise from a completely different corner. A dry-run
+flag, a preview deployment, an undo that actually works: all of them preserve
+the feedback and reduce the magnitude of the mistake. It is a better answer
+than the two obvious ones, which are hiding the risk behind reassuring copy or
+warning people so heavily that they never start.
+
+What I would want measured is whether the lesson transfers. Learning volatility
+with ten francs may not prepare anyone for the same percentage drop on ten
+thousand.
+
+## Regulation moves the cost of being wrong
+
+Sara Calls Clavera and Michelly Sorge from N26 talked about reconciling a
+long-term vision with immediate needs inside a heavily regulated environment.
+
+What struck me is what regulation does to iteration. When a change has to pass
+compliance review, shipping to learn stops being the cheap option, and the
+decisions that a fast team would settle by trying two versions have to be
+settled before the build. Research is not a nice-to-have there. It is the
+substitute for the iteration speed the domain does not allow.
+
+That reframed something for me. I have thought of research as a way to reduce
+uncertainty, which it is. In a regulated product it is also a way to move a
+decision to the only point where changing your mind is still cheap.
+
+## Metrics as a shared unit, with a caveat
+
+Marla Mitelman argued that designers should speak the business language and
+back decisions with quantifiable metrics.
+
+Read as advice about posture, that lands badly. Read as advice about units, it
+is obviously right: an argument travels further when it is denominated in
+something the other side already tracks. Support volume, completion rate,
+processing time per case. I have watched good design reasoning stall because it
+stayed in a vocabulary only the design team used.
+
+The caveat is the familiar one. The metric that is easiest to quantify is not
+always the one that matters, and once a number is in the room it tends to become
+the goal rather than the evidence.
+
+## What I took away
+
+Where iteration is expensive, the work moves earlier: into research, and into
+the argument. That is the opposite of the instinct I built up in projects where
+shipping a change costs an afternoon.
