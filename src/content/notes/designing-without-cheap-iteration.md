@@ -13,17 +13,16 @@ learn by failing when the failure costs them money.
 
 Chris Crespo described introducing newcomers to market volatility through
 low-impact instruments, fractional shares and micro-investments, so the first
-encounter with a falling price happens at a scale that does not hurt.
+encounter with a falling market happens at a scale that does not hurt.
 
-That is a pattern I recognise from a completely different corner. A dry-run
-flag, a preview deployment, an undo that actually works: all of them preserve
-the feedback and reduce the magnitude of the mistake. It is a better answer
-than the two obvious ones, which are hiding the risk behind reassuring copy or
-warning people so heavily that they never start.
+It reminded me of BJ Fogg's behaviour model from my studies: a behaviour needs
+motivation, ability and a prompt to meet at the same moment. A small amount
+works on ability, since money is one of the factors Fogg counts as effort. What
+I like about the move is that it pays twice. It makes starting easy enough to
+happen, and it makes the first mistake cheap enough to learn from.
 
-What I would want measured is whether the lesson transfers. Learning volatility
-with ten francs may not prepare anyone for the same percentage drop on ten
-thousand.
+I am curious whether the lesson transfers. Learning volatility with ten francs
+may not prepare anyone for the same percentage drop on ten thousand.
 
 ## Regulation moves the cost of being wrong
 
