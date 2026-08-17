@@ -44,15 +44,16 @@ decision to the only point where changing your mind is still cheap.
 Marla Mitelman argued that designers should speak the business language and
 back decisions with quantifiable metrics.
 
-Read as advice about posture, that lands badly. Read as advice about units, it
-is obviously right: an argument travels further when it is denominated in
-something the other side already tracks. Support volume, completion rate,
-processing time per case. I have watched good design reasoning stall because it
-stayed in a vocabulary only the design team used.
+An argument carries further when it is denominated in something the other side
+already tracks: support volume, completion rate, processing time per case. Those
+are numbers the business acts on anyway.
 
-The caveat is the familiar one. The metric that is easiest to quantify is not
-always the one that matters, and once a number is in the room it tends to become
-the goal rather than the evidence.
+The caveat is to pick a metric because it matters, not because it is easy to
+count. And once a number is being tracked, it tends to become the goal instead
+of the evidence, which is Goodhart's law in one sentence. The example I keep
+coming back to is the rat bounty in colonial Hanoi: the administration paid per
+tail to fight the plague, so catchers cut the tails off and released the rats,
+and some people started breeding them.
 
 ## What I took away
 
