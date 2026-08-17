@@ -1,69 +1,95 @@
 ---
-title: "Two token tiers were enough"
-description: "Three tiers are the accepted answer, and this site uses them. In a client project I stopped at two, and the workshop went better for it."
-date: 2026-08-16
+title: "Two tiers, because the framework already had the third"
+description: "I went into a workshop expecting to teach three token tiers and recommended two. Bootstrap already owned the component layer, and what the company actually lacked was a name for the two tiers it already had."
+date: 2025-06-29
 ---
 
-The three-tier model is the accepted answer for token architecture: primitives
-hold raw values, semantic tokens give them meaning, component tokens bind that
-meaning to one component. Louis Ourache has written the clearest argument for
-it, and this site is built exactly that way.
+Two articles got me here, and the order mattered.
 
-In a client project I stopped at two.
+Alice Packard's
+[Organize your variables in 3 levels of collections](https://www.alicepackarddesign.com/blog/organize-your-variables-in-3-levels-of-collections)
+is what made the model click. Primitives, semantics, components, explained with
+metaphors clear enough that I could pass them on the same day. I had read about
+token tiers before and understood the diagram without understanding the point.
 
-## What happened
+Then
+[Are we too pedantic with semantic?](https://medium.com/@disco_lu/are-we-too-pedantic-with-semantic-2de7d90b6be9)
+by Luis Ouirach did the opposite job. It made clear that the model is a tool
+and not a rulebook, and that following all three tiers when a project does not
+need them is its own kind of sloppiness. That turned out to matter more than
+the first article.
 
-The team was three designers and four developers, with one product and no
-plans for a second. We started with the full three tiers because that is what
-the literature says. Two weeks in, the component tier had roughly one entry
-per component and every entry did the same thing: point at the semantic token
-directly above it, unchanged.
+## The project
 
-`button.background` referenced `surface.accent`. `card.background`
-referenced `surface.raised`. Nothing was gained in between. The tier existed
-because a diagram said it should.
+A client with one product, three designers and two development teams of five
+each. The front end runs on Bootstrap.
 
-We dropped it. Components consumed semantic tokens directly, and the token
-count fell by about a third.
+I ran a workshop to introduce token architecture. Going in, I expected to teach
+three tiers and set up three collections in Figma. I recommended two.
 
-## Why it worked there
+## The third tier was already there
 
-The component tier earns its place when a component needs to diverge from its
-semantic meaning without dragging everything else along, or when several
-products share the semantic layer and each needs its own component values.
-Neither was true. One product, one team, and no component had ever needed a
-value the semantic layer could not give it.
+Bootstrap ships its own component layer. Its buttons, forms and cards already
+carry variables that bind meaning to a component, and the developers were
+working with them every day. A component tier in Figma would have produced a
+second, parallel component layer, one that had to be kept in sync with
+something that already existed and was not ours to change.
 
-I would not do the same here. This site keeps all three tiers, because the
-whole point is that the primitives and semantics stay project-agnostic and
-could be lifted into a package later. That is a different goal, and it needs
-the separation.
+So the recommendation was primitives and semantics in Figma, and the framework
+keeps the component tier. Two collections instead of three, and the third one
+does not go missing. It just lives where it was already maintained.
 
-## The part I did not expect
+## What was actually missing
 
-The real gain was the workshop.
+The more useful finding was not what we left out. It was that the first two
+tiers already existed at the company, without names.
 
-I had an hour to explain the system to people who had never worked with
-tokens. With three tiers I spent most of it on the architecture: what each
-tier is for, why you may not skip one, how aliasing works. People followed
-along and then asked, reasonably, why they could not just write the colour.
+They had a brand palette, and they had rules about which colour meant what:
+this blue for primary actions, this grey for disabled, this red for
+destructive. Nobody called that a semantic layer. It lived in a slide deck and
+in the heads of two designers, and every product re-derived it slightly
+differently.
 
-With two tiers the explanation was two sentences. Primitives are the values
-we own. Semantic tokens say what a value is for, and that is the one you use.
-The rest of the hour went to the part that actually matters, which is when to
-add a token and when to reuse one.
+Giving that structure a name was most of the value of the workshop. Not "here
+is a new architecture" but "the thing you already do has a shape, and here is
+what it is called". People argue much less about a name for their own practice
+than about an imported model.
 
-That shifted how I introduce systems now. The architecture is not the lesson.
-People need to make a decision the same afternoon, and every tier between them
-and that decision costs explaining time that has to come from somewhere.
+Branding made it concrete. Several products, one brand: primitives hold the
+brand values, semantics say what a value is for, and a new product gets a new
+mapping rather than a new palette. That is the case where the separation earns
+its keep, and it is the reason both tiers had to stay.
+
+## The naming had to match the code
+
+We only had the Figma side. Changing the codebase was out of scope for that
+phase, and I had no influence on it.
+
+That made naming the one thing we could not be casual about. A developer opens
+dev mode in Figma and sees the variable name attached to a layer. If that name
+does not exist in the code, the token layer has created work instead of
+removing it, and the inspector turns into a source of confusion rather than a
+handover.
+
+So the names came from what the code already used, rather than being invented
+in Figma and pushed outward. Where Bootstrap had a name, we took it. Where it
+did not, we picked something that could be adopted later without a rename. The
+relationships between tokens were mirrored too, so an alias chain in Figma
+matched the one a developer would expect to find.
+
+None of that is interesting work, and it is the part I would repeat first.
 
 ## What I am unsure about
 
-The obvious risk is that the third tier gets needed later and retrofitting it
-is worse than having it from the start. I have not had to find out. The
-project is still running on two tiers, but it has also not grown a second
-product, which is exactly the condition that would break the decision.
+The obvious risk is the missing tier being needed later. If the team builds
+something Bootstrap's component values cannot serve, someone has to add the
+layer, and retrofitting is harder than starting with it.
 
-So this is not advice to drop a tier. It is one case where the accepted answer
-was more system than the situation had, and where saying so out loud made the
-teaching easier.
+I also do not know whether the decision survived the phase after mine. It was
+right for a Figma-only scope with a framework underneath, and both of those
+conditions can change.
+
+What I took from it is smaller than a rule about tiers. Count the layers that
+already exist before adding one. In that project the framework owned a
+component layer and the company owned two tiers it could not name, so the work
+was naming and aligning rather than building.
