@@ -41,6 +41,13 @@ export default {
   appPaths: ["src/pages", "src/layouts", "src/styles/global.css"],
 
   /**
+   * Authored markdown of the content collections. Only the accessibility
+   * rule (A1) reads this — the design system rules do not apply to prose.
+   * Leave it unset in a project without content collections.
+   */
+  contentDir: "src/content",
+
+  /**
    * Shared color math exporting PAIRS — the contrast-proof pair list. The
    * auditor's P1 rule checks that every text/interactive semantic color
    * participates in at least one proven pair.

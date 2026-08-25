@@ -29,6 +29,13 @@
  *       at least one proven contrast pair (PAIRS in the color-math lib) —
  *       a new color cannot silently escape the AA-for-every-hue proof
  *
+ * Content rule (markdown in the content collections):
+ *   A1  every image in a body text carries alt text. Markdown makes the
+ *       empty alt (`![](...)`) the path of least resistance, which is how
+ *       undescribed images get into a text — so in prose it is a violation.
+ *       A genuinely decorative image belongs in a page or component, where
+ *       alt="" is written out as a decision.
+ *
  * Paths come from a config object (ds.config.mjs when run as CLI) so the
  * same auditor runs in any project that adopts the token package — and in
  * the test suite against violation fixtures. Run: npm run audit
@@ -247,6 +254,36 @@ export async function runAudit(config) {
     const css = cssOf(file, await readFile(file, "utf8"));
     if (!css) continue;
     auditCss(file, css, { isComponentLayer: false });
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* Content images                                                     */
+  /* ---------------------------------------------------------------- */
+
+  // A1 — alt text on every image in an authored markdown body.
+  function auditContentImages(file, text) {
+    // Fenced code blocks document the authoring pattern; the images in them
+    // are examples of markup, not images anyone will look at.
+    const prose = text.replace(/^```[\s\S]*?^```/gm, "");
+
+    for (const m of prose.matchAll(/!\[([^\]]*)\]\(([^)]*)\)/g)) {
+      if (!m[1].trim()) {
+        fail(file, "A1", `image ${m[2]} has no alt text`);
+      }
+    }
+    for (const m of prose.matchAll(/<img\b[^>]*>/g)) {
+      const alt = m[0].match(/\balt\s*=\s*["']([^"']*)["']/);
+      if (!alt?.[1].trim()) {
+        fail(file, "A1", `<img> without alt text: ${m[0].slice(0, 60)}`);
+      }
+    }
+  }
+
+  if (config.contentDir) {
+    for (const file of (await collect(config.contentDir)).sort()) {
+      if (!file.endsWith(".md")) continue;
+      auditContentImages(file, await readFile(file, "utf8"));
+    }
   }
 
   /* ---------------------------------------------------------------- */

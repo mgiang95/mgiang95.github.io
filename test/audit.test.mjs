@@ -15,6 +15,7 @@ const fixtureConfig = (name) => ({
   tokensDir: path.join(here, "fixtures", name, "tokens"),
   generatedCss: path.join(here, "fixtures", name, "styles/tokens.css"),
   componentsDir: path.join(here, "fixtures", name, "components"),
+  contentDir: path.join(here, "fixtures", name, "content"),
   appPaths: [],
   colorMathLib: path.join(here, "..", "src/lib/color-math.js"),
 });
@@ -43,6 +44,7 @@ test("audit: broken fixture fires every rule at least once", async () => {
     "C5",
     "M1",
     "P1",
+    "A1",
   ]) {
     assert.ok(fired.has(rule), `expected rule ${rule} to fire`);
   }
@@ -71,4 +73,21 @@ test("audit: the real project passes (invariants currently hold)", async () => {
   } finally {
     process.chdir(cwd);
   }
+});
+
+test("audit: A1 ignores images inside fenced code blocks", async () => {
+  const { violations } = await runAudit(fixtureConfig("good"));
+  assert.deepEqual(
+    violations.filter((v) => v.rule === "A1"),
+    [],
+    "an ![](...) example inside a code fence is markup, not an image",
+  );
+});
+
+test("audit: A1 catches both markdown and raw <img> without alt", async () => {
+  const { violations } = await runAudit(fixtureConfig("bad"));
+  const a1 = violations.filter((v) => v.rule === "A1");
+  assert.equal(a1.length, 2, JSON.stringify(a1, null, 2));
+  assert.ok(a1.some((v) => v.message.includes("undescribed.png")));
+  assert.ok(a1.some((v) => v.message.includes("<img>")));
 });
