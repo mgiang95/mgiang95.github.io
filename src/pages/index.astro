@@ -10,6 +10,29 @@ import { tokenTiers } from "../lib/token-tiers";
 
 const tiers = tokenTiers();
 
+// Relative cost of fixing an issue by the phase it surfaces in. Bars are
+// scaled to the largest value, so the escalation is read from length alone —
+// one accent fill, no colour coding. Reported as 30x to 100x in production;
+// the chart shows the lower bound rather than the headline number.
+const COST_BY_PHASE = [
+  { phase: "Requirements", factor: 1 },
+  { phase: "Design", factor: 3 },
+  { phase: "Development", factor: 7 },
+  { phase: "Testing", factor: 15 },
+  { phase: "Production", factor: 30 },
+];
+const costMax = Math.max(...COST_BY_PHASE.map((entry) => entry.factor));
+
+// Where WCAG success criteria get decided when they are mapped against real
+// product work. `tone` selects the segment fill; the shares drive the column
+// widths, so the bar is the data and not a drawing of it.
+const WCAG_ORIGIN = [
+  { area: "Design", share: 64, tone: "design" },
+  { area: "Engineering", share: 22, tone: "engineering" },
+  { area: "Both", share: 14, tone: "both" },
+];
+const originTemplate = WCAG_ORIGIN.map((entry) => `${entry.share}fr`).join(" ");
+
 const featured = (
   await getCollection("projects", ({ data }) => data.featured)
 ).sort((a, b) => a.data.order - b.data.order);
@@ -21,11 +44,13 @@ const more = (
 
 <BaseLayout
   title="Design System Engineer"
-  description="Portfolio of Michael Giang, Design System Engineer and UX Designer in Zurich. This site runs on a live design token pipeline — adjust hue, color scheme and density yourself."
+  description="Portfolio of Michael Giang, Design System Engineer and UX Designer in Zurich. This site runs on a live design token pipeline. Try to adjust hue, color scheme and density yourself."
 >
   <section class="poster" aria-labelledby="poster-headline">
-    <p class="poster__kicker">Multidisciplinary designer based in Zurich, CH</p>
-    <h1 class="poster__headline" id="poster-headline">Michael Giang</h1>
+    <p class="poster__kicker">Michael Giang - Zurich</p>
+    <h1 class="poster__headline" id="poster-headline">
+      Multidisciplinary designer with 7+ years of experience
+    </h1>
 
     <div class="poster__annotations">
       <p class="poster__description">
@@ -76,6 +101,106 @@ const more = (
       </div>
       <a class="poster__how" href="/system">how this is built →</a>
     </div>
+  </section>
+
+  {
+    /* The argument the case studies below are answers to: system-level
+       requirements are decided upstream, and a design system multiplies
+       whichever answer it encodes. Both figures are plain markup scaled by
+       the data — they take the accent, so they follow the hue like the
+       poster does. */
+  }
+  <section class="foundations" aria-labelledby="foundations-heading">
+    <div class="foundations__head">
+      <p class="foundations__kicker">Why design systems?</p>
+      <h2 id="foundations-heading">
+        A product's foundations are the key to its quality and scalability
+      </h2>
+      <p class="foundations__lead">
+        Accessibility, performance and security are system-level requirements,
+        Problems arise as early as the layout, contrast, content, and
+        interaction patterns stages, and the later they come to light, the
+        higher the cost of fixing them.
+      </p>
+    </div>
+
+    <div class="foundations__figures">
+      <figure class="foundations__figure">
+        <figcaption class="foundations__figure-caption">
+          Relative cost of a fix with each phase
+        </figcaption>
+        <ol class="foundations__bars">
+          {
+            COST_BY_PHASE.map((entry) => (
+              <li class="foundations__bar">
+                <span class="foundations__bar-label">{entry.phase}</span>
+                <span
+                  class="foundations__bar-track"
+                  aria-hidden="true"
+                  style={`--share: ${(entry.factor / costMax) * 100}%`}
+                >
+                  <span class="foundations__bar-fill" />
+                </span>
+                <span class="foundations__bar-value">
+                  {entry.factor}&times;
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="foundations__source">
+          Source: <a
+            href="https://www.functionize.com/blog/the-cost-of-finding-bugs-later-in-the-sdlc"
+            rel="noreferrer">Functionize</a
+          >
+        </p>
+      </figure>
+
+      <figure class="foundations__figure">
+        <figcaption class="foundations__figure-caption">
+          Where WCAG success criteria are decided
+        </figcaption>
+        <div
+          class="foundations__split"
+          aria-hidden="true"
+          style={`--origin: ${originTemplate}`}
+        >
+          {
+            WCAG_ORIGIN.map((entry) => (
+              <span
+                class={`foundations__split-segment foundations__split-segment--${entry.tone}`}
+              />
+            ))
+          }
+        </div>
+        <ul class="foundations__legend">
+          {
+            WCAG_ORIGIN.map((entry) => (
+              <li class="foundations__legend-item">
+                <span
+                  class={`foundations__legend-swatch foundations__legend-swatch--${entry.tone}`}
+                  aria-hidden="true"
+                />
+                <span class="foundations__legend-share">{entry.share}%</span>
+                <span class="foundations__legend-area">{entry.area}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="foundations__source">
+          Source: <a
+            href="https://www.deque.com/blog/auditing-design-systems-for-accessibility/"
+            rel="noreferrer">Deque</a
+          >
+        </p>
+      </figure>
+    </div>
+
+    <p class="foundations__close">
+      These issues are system gaps: unclear guidance, fragmented ownership,
+      workflows that delay the decision. It leads to recurring regressions and
+      finally unnecssary iterations between delivery.
+    </p>
   </section>
 
   <!-- id: jump target for "All projects" at the foot of every case study. -->
@@ -220,11 +345,11 @@ const more = (
   }
 
   .poster__headline {
-    font-size: var(--font-size-900);
+    font-size: var(--font-size-800);
     /* Archivo's width axis, put to work: expanded display cut for the
        poster — the typeface is parametric like everything else here. */
     font-stretch: 115%;
-    max-width: 14ch;
+    max-width: 24ch;
   }
 
   .poster__description {
@@ -409,6 +534,204 @@ const more = (
     max-width: 65ch;
     margin-block-start: var(--space-stack-sm);
     font-size: var(--typography-lead-size);
+    color: var(--color-text-secondary);
+  }
+
+  .foundations {
+    display: grid;
+    gap: var(--space-stack-lg);
+    padding-block: var(--space-stack-xl);
+    border-block-start: 2px solid var(--color-border-default);
+  }
+
+  .foundations__head {
+    display: grid;
+    gap: var(--space-stack-sm);
+  }
+
+  .foundations__kicker {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    text-transform: uppercase;
+    letter-spacing: var(--typography-label-letter-spacing);
+    color: var(--color-text-muted);
+  }
+
+  .foundations__head h2 {
+    max-width: 32ch;
+  }
+
+  .foundations__lead {
+    max-width: 65ch;
+    font-size: var(--typography-lead-size);
+    color: var(--color-text-secondary);
+  }
+
+  .foundations__figures {
+    display: grid;
+    gap: var(--space-stack-lg);
+  }
+
+  /* Both figures open with a rule of their own. At an inline-scale gap the two
+     rules read as one broken line, so the columns need a gutter that is a
+     visible division rather than a word space. */
+  @media (min-width: 52rem) {
+    .foundations__figures {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-gutter);
+      align-items: start;
+    }
+  }
+
+  .foundations__figure {
+    display: grid;
+    gap: var(--space-stack-sm);
+    margin: 0;
+    padding-block-start: var(--space-inset-sm);
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
+  .foundations__figure-caption {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--color-text-secondary);
+  }
+
+  /* The three columns live on the list, not on the row: a per-row grid sizes
+     its label column from that row's own label, which starts every bar at a
+     different x. One shared track set is what makes the chart a chart. */
+  .foundations__bars {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-stack-xs) var(--space-inline-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Label, bar, value on one baseline: the row reads as a table line, and the
+     bar is the only part that carries the number graphically. The first
+     declaration is the fallback where subgrid is unavailable — the rows then
+     size their own columns again, which is unaligned but never broken. */
+  .foundations__bar {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: var(--space-inline-md);
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+  }
+
+  .foundations__bar-label {
+    color: var(--color-text-secondary);
+  }
+
+  /* Default declared here, not only inline: the fill reads --share from the
+     row, so a row without it degrades to an empty track instead of an
+     unresolved length. */
+  .foundations__bar-track {
+    --share: 0%;
+    display: block;
+  }
+
+  /* One flat accent fill for every bar — length is the data, colour is not.
+     The hairline floor keeps the 1x row visible instead of collapsing it to
+     nothing at the narrow end of the scale. */
+  .foundations__bar-fill {
+    display: block;
+    inline-size: var(--share);
+    min-inline-size: 2px;
+    block-size: var(--space-stack-sm);
+    background: var(--color-surface-accent);
+  }
+
+  /* Right-aligned so the factors stack as a column of numbers — the mono
+     digits already line up, the alignment makes the growth readable. */
+  .foundations__bar-value {
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* Column widths come from the shares themselves, so the split cannot drift
+     away from the numbers printed in the legend. */
+  /* The hairline gaps sit on the container's own background, so the segment
+     boundaries stay readable even where a fill is close in value to the page
+     surface. `fr` distributes what is left after the gaps, so the shares stay
+     exact. */
+  .foundations__split {
+    --origin: 1fr;
+    display: grid;
+    grid-template-columns: var(--origin);
+    gap: 1px;
+    block-size: var(--space-stack-lg);
+    background: var(--color-border-strong);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .foundations__split-segment {
+    display: block;
+  }
+
+  .foundations__split-segment--design,
+  .foundations__legend-swatch--design {
+    background: var(--color-surface-accent);
+  }
+
+  .foundations__split-segment--engineering,
+  .foundations__legend-swatch--engineering {
+    background: var(--color-border-strong);
+  }
+
+  .foundations__split-segment--both,
+  .foundations__legend-swatch--both {
+    background: var(--color-border-default);
+  }
+
+  .foundations__legend {
+    display: grid;
+    gap: var(--space-stack-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+  }
+
+  .foundations__legend-item {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-inline-md);
+  }
+
+  .foundations__legend-swatch {
+    display: block;
+    inline-size: var(--space-inline-md);
+    block-size: var(--space-inline-md);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .foundations__legend-share {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .foundations__legend-area {
+    color: var(--color-text-secondary);
+  }
+
+  .foundations__source {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    line-height: var(--font-line-height-base);
+    color: var(--color-text-muted);
+  }
+
+  .foundations__close {
+    max-width: 65ch;
     color: var(--color-text-secondary);
   }
 

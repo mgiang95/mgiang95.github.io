@@ -105,6 +105,9 @@ Mini-"Docs"-Seite im Storybook-Stil: jede Komponente mit Varianten + den konsumi
 /               Work: Plakat-Hero (Identity-Kicker, These, Hue-Scrub,
                 Instrumenten-Zeile Scheme/Dichte/Token-Linse,
                 Live-Kontrast-Annotation)
+                + Haltungs-Sektion (warum System-Requirements upstream
+                entschieden werden; zwei datengetriebene Mini-Diagramme aus
+                reinem Markup, folgen dem Hue)
                 + Projektindex (editoriale Zeilen, System-Zeile,
                 More-Tabelle mit Links) + Contact-Outro als Akzent-Bookend
 /projects       Redirect auf / (Index lebt auf der Startseite)
