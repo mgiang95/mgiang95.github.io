@@ -2,6 +2,8 @@
 title: "Building a site around a single hue"
 description: "OKLCH holds lightness steady while the hue turns, which is what makes a runtime hue slider workable. It does not make the contrast safe, so the build proves that separately."
 date: 2026-08-16
+draft: true
+aiAssisted: true
 ---
 
 Every colour on this site comes from one number. There is a `--hue` custom

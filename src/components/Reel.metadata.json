@@ -6,7 +6,7 @@
   "variants": [
     {
       "name": "default",
-      "use": "Portrait clips at 4:5 next to a text column (About: personal footage instead of a portrait photo)."
+      "use": "Portrait clips at 4:5 in the right columns of a text row (About: personal footage instead of a portrait photo; Notes: what the gaps between entries are spent on)."
     }
   ],
   "usage": {

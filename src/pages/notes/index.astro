@@ -1,33 +1,75 @@
 ---
 import { getCollection } from "astro:content";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { readingTime, formatDate } from "../../lib/notes";
+import Reel from "../../components/Reel.astro";
+import Badge from "../../components/Badge.astro";
+import { readingTime, formatDate, isPublished } from "../../lib/notes";
+import reel from "../../data/notes-reel.json";
 
-const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+const posts = (
+  await getCollection("notes", ({ data }) =>
+    isPublished(data, import.meta.env.DEV),
+  )
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Reel clips: videos resolve to plain URLs, posters to image metadata.
+const clipModules = import.meta.glob<string>("../../assets/notes/video-*.mp4", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const posterModules = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/notes/video-*-poster.jpg",
+  { eager: true },
 );
+const clips = reel.clips.map((clip) => ({
+  src: clipModules[`../../assets/notes/${clip.video}`],
+  poster: posterModules[`../../assets/notes/${clip.poster}`].default,
+  alt: clip.alt,
+}));
 ---
 
 <BaseLayout
   title="Notes"
-  description="Notes from building design systems: token decisions, Figma structure, CSS behaviour worth remembering."
+  description="Notes from my journey in design and engineering: token decisions, Figma structure, CSS behaviour, and whatever else might be relevant."
 >
-  <h1>Notes</h1>
-  <p class="annotations" aria-hidden="true">
-    <code>{posts.length} {posts.length === 1 ? "entry" : "entries"}</code>
-    <code>random thoughts</code>
-  </p>
-  <p class="notes__lead">
-    Notes from building design systems: token decisions, Figma structure, CSS
-    behaviour worth remembering. I write one when I have worked something out
-    well enough to keep it, so the gaps between entries are long.
-  </p>
+  <section class="notes__intro">
+    <div class="notes__head">
+      <h1>Notes</h1>
+      <p class="annotations" aria-hidden="true">
+        <code>{posts.length} {posts.length === 1 ? "entry" : "entries"}</code>
+        <code>of random thoughts</code>
+      </p>
+      <p class="notes__lead">
+        Notes from my journey in design and engineering: token decisions, Figma
+        structure, CSS behaviour, and whatever else might be relevant.
+      </p>
+      <p class="notes__copy">
+        Im writing these, because I'm trying to transfer my implicit knowledge
+        into a more tangible form. These notes are just observations from my
+        work, inspirations from leading voices and discussions with other fellow
+        peers in this field.
+      </p>
+      <p class="notes__copy">
+        I don't write frequently, so the gaps between entries might be long.
+        Besides my work on design systems, I tend to be sporadically on side
+        quests.
+      </p>
+    </div>
+    {
+      /* What the gaps are spent on. Atmosphere, not content: the reel
+        carries nothing the list below does not already say. */
+    }
+    <div class="notes__reel">
+      <Reel label={reel.label} clips={clips} />
+    </div>
+  </section>
 
-  <!-- A journal, not a magazine: date column left, compact entry right —
-       random thoughts should not be oversold by index typography. -->
+  <!-- date column left, compact entry beside it, reading time on the right -->
   <div class="notes__log">
     {
-      posts.map((post, i) => (
+      posts.map((post) => (
         <article class="notes__entry">
           <p class="notes__date" aria-hidden="true">
             {formatDate(post.data.date)}
@@ -35,10 +77,16 @@ const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
           <a class="notes__link" href={`/notes/${post.id}`}>
             <h2 class="notes__title">{post.data.title}</h2>
             <p class="notes__description">{post.data.description}</p>
-            <p class="notes__meta" aria-hidden="true">
-              {readingTime(post.body ?? "")} min read
-            </p>
           </a>
+          {/* Dev-only: the build never lists a draft in the first place. */}
+          {post.data.draft && (
+            <p class="notes__draft">
+              <Badge>Draft — not published</Badge>
+            </p>
+          )}
+          <p class="notes__meta" aria-hidden="true">
+            {readingTime(post.body ?? "")} min read
+          </p>
         </article>
       ))
     }
@@ -47,15 +95,44 @@ const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
 
 <style>
   .notes__lead {
-    max-width: 55ch;
+    max-width: 64ch;
     margin-block-start: var(--space-stack-md);
     font-size: var(--typography-lead-size);
     color: var(--color-text-secondary);
   }
 
+  /* Body copy under the lead — one step down in size, same measure, and the
+     same stack the lead itself sits on, so the head keeps one rhythm.
+     Deliberately not .notes__description: that one belongs to a log row and
+     is capped narrower for it; sharing it would tie the head's measure to a
+     decision made about the list. */
+  .notes__copy {
+    max-width: 64ch;
+    margin-block-start: var(--space-stack-md);
+    color: var(--color-text-secondary);
+  }
+
+  /* Portrait format: on the grid the reel's columns set its width, below the
+     grid breakpoint it needs a cap of its own — a 4:5 block at the full width
+     of a tablet turns into a monolith a screen and a half tall.
+
+     The cap is set so it only engages once there is width to spare: on a
+     phone the clip runs the full column and its right edge lines up with the
+     text. Beyond that it hangs on the right edge, which is where the grid
+     puts it anyway. */
+  .notes__reel {
+    max-inline-size: 24rem;
+    margin-inline-start: auto;
+    margin-block-start: var(--space-stack-lg);
+  }
+
   .notes__log {
     margin-block-start: var(--space-stack-xl);
     max-width: 72ch;
+  }
+
+  .notes__draft {
+    margin-block-start: var(--space-stack-sm);
   }
 
   .notes__entry {
@@ -80,7 +157,6 @@ const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     color: var(--color-text-muted);
-    padding-block-start: var(--space-stack-xs);
     white-space: nowrap;
   }
 
@@ -110,5 +186,60 @@ const posts = (await getCollection("notes", ({ data }) => !data.draft)).sort(
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  /* Same 12-column grid the About page runs on, for the same reason: the
+     right edge of the page should land on an axis rather than wherever a
+     measure happens to end.
+
+     The entries do not gain measure here — the description stays capped and
+     the title only wins what a headline can use. What they gain is width:
+     the rules run the full grid, so the log resolves against the same right
+     edge as the reel above it, and the reading time moves out from under the
+     description into the column it belongs in. Columns 10 and 11 stay empty
+     between text and time; a gap that is held reads as a decision. */
+  @media (min-width: 60rem) {
+    .notes__intro {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-inline-lg);
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .notes__head {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+    }
+
+    .notes__reel {
+      grid-column: 9 / -1;
+      grid-row: 1;
+      max-inline-size: none;
+      margin-inline-start: 0;
+      margin-block-start: 0;
+    }
+
+    .notes__log {
+      max-width: none;
+    }
+
+    .notes__entry {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .notes__date {
+      grid-column: 1 / span 2;
+    }
+
+    .notes__link {
+      grid-column: 3 / span 7;
+    }
+
+    .notes__meta {
+      grid-column: 12 / -1;
+      text-align: end;
+    }
   }
 </style>

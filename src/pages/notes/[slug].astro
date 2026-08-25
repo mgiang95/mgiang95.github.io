@@ -1,10 +1,15 @@
 ---
 import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { readingTime, formatDate } from "../../lib/notes";
+import AiDisclaimer from "../../components/AiDisclaimer.astro";
+import Badge from "../../components/Badge.astro";
+import { readingTime, formatDate, isPublished } from "../../lib/notes";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("notes", ({ data }) => !data.draft);
+  const posts = await getCollection("notes", ({ data }) =>
+    isPublished(data, import.meta.env.DEV),
+  );
   const chronological = [...posts].sort(
     (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
   );
@@ -19,6 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, number } = Astro.props;
+const { hero } = entry.data;
 const { Content } = await render(entry);
 ---
 
@@ -27,14 +33,44 @@ const { Content } = await render(entry);
     <header class="post__header">
       <h1>{entry.data.title}</h1>
       <p class="annotations" aria-hidden="true">
-        <code>entry {String(number).padStart(3, "0")}</code>
         <code>{formatDate(entry.data.date)}</code>
         <code>{readingTime(entry.body ?? "")} min read</code>
       </p>
+      {
+        /* Only ever reachable during `astro dev` — the build drops drafts
+          before this page exists. Says so plainly rather than leaving an
+          unfinished text looking published. */
+        entry.data.draft && (
+          <p class="post__draft">
+            <Badge>Draft — not published</Badge>
+          </p>
+        )
+      }
     </header>
+
+    {
+      /* Below the headline, not above it: the page still opens on what the
+        note says, and the h1 stays the first thing a screen reader reaches.
+        Same order as a case study. */
+      hero && (
+        <figure class="post__hero">
+          <Image
+            src={hero.image}
+            alt={hero.alt}
+            widths={[720, 1200, 1800]}
+            sizes="(min-width: 64rem) 60rem, 100vw"
+          />
+          {hero.caption && (
+            <figcaption class="post__hero-caption">{hero.caption}</figcaption>
+          )}
+        </figure>
+      )
+    }
+
     <div class="prose post__body">
       <Content />
     </div>
+    {entry.data.aiAssisted && <AiDisclaimer kind="note" />}
     <nav class="post__footer-nav" aria-label="Notes navigation">
       <a href="/notes">← All entries</a>
     </nav>
@@ -42,14 +78,86 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
+  .post__draft {
+    margin-block-start: var(--space-stack-sm);
+  }
+
+  /* One reading axis, centred. The article is narrower than the page shell
+     so the measure sits in the middle instead of clinging to the left edge,
+     and the three-track grid keeps that axis for every block: text lands in
+     the centre track, images span all three.
+
+     Same construction as a case study, one size down — a note carries
+     supporting images, not full-width screenshots, so the outer tracks stop
+     at 60rem rather than at the shell's 72rem. The measure is declared once
+     and reused by the nested body grid: the prose column only lines up with
+     the heading above it as long as both grids resolve to identical tracks. */
+  .post {
+    --post-measure: minmax(0, 1fr) min(65ch, 100%) minmax(0, 1fr);
+
+    display: grid;
+    grid-template-columns: var(--post-measure);
+    align-content: start;
+    max-inline-size: 60rem;
+    margin-inline: auto;
+  }
+
+  /* :global(*), not a scoped *: a component root (AiDisclaimer) renders with
+     its own scope id, not this page's, so a scoped child selector would skip
+     it and auto-place it into the left gutter. */
+  .post > :global(*) {
+    grid-column: 2;
+  }
+
+  /* Matched through `.post >` rather than on the class alone: the scoped
+     class alone weighs (0,2,0), the same as the rule above once Astro has
+     added its attribute — a tie the source order would decide. Naming the
+     parent puts these at (0,4,0), so the breakout wins on structure instead
+     of on !important. */
+  .post > .post__hero,
+  .post > .post__body {
+    grid-column: 1 / -1;
+  }
+
   .post__header {
     display: grid;
     gap: var(--space-stack-sm);
     margin-block-end: var(--space-stack-lg);
   }
 
+  /* The hero repeats the figure contract instead of inventing a second one:
+     same tokens, same caption treatment as every image in the body. */
+  .post__hero {
+    display: grid;
+    gap: var(--figure-gap);
+    margin: 0;
+    margin-block-end: var(--space-stack-xl);
+  }
+
+  .post__hero img {
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--figure-border);
+  }
+
+  .post__hero-caption {
+    color: var(--figure-caption-text);
+    font-size: var(--figure-caption-size);
+  }
+
+  /* The body re-splits into the same tracks, so a markdown figure can break
+     out of the measure while the text it belongs to stays on the axis. */
   .post__body {
-    max-width: 65ch;
+    display: grid;
+    grid-template-columns: var(--post-measure);
+  }
+
+  .post__body > :global(*) {
+    grid-column: 2;
+  }
+
+  .post__body > :global(figure) {
+    grid-column: 1 / -1;
   }
 
   .post__footer-nav {

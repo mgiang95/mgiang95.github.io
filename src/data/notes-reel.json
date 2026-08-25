@@ -1,0 +1,25 @@
+{
+  "label": "Clips from the gaps between entries",
+  "clips": [
+    {
+      "video": "video-meadow.mp4",
+      "poster": "video-meadow-poster.jpg",
+      "alt": "Lying in an alpine meadow with a backpack as a pillow, a snow-streaked ridge opposite"
+    },
+    {
+      "video": "video-sail.mp4",
+      "poster": "video-sail-poster.jpg",
+      "alt": "Feet up on the foredeck of a sailing boat, open sea ahead"
+    },
+    {
+      "video": "video-drive.mp4",
+      "poster": "video-drive-poster.jpg",
+      "alt": "Driving a van along a road through dry, open hills"
+    },
+    {
+      "video": "video-alley.mp4",
+      "poster": "video-alley-poster.jpg",
+      "alt": "A narrow Italian alley strung with bunting, opening onto a lake promenade"
+    }
+  ]
+}

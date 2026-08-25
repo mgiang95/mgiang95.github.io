@@ -1,72 +1,55 @@
 ---
-title: "What base components cost in a long form"
-description: "Coming from Adobe XD I made every form field a base component. With 40 fields and 8 variants each, the layer count grows faster than the form does."
-date: 2026-08-16
+title: "The cost of base components in long forms"
+description: "Coming from Adobe XD I had the practice to create every similar form fields with a base component. However, if each screen carries around 20 fields with 8 variants each, the layer count explodes."
+date: 2025-03-08
+hero:
+  image: ../../assets/notes/base_components.jpg
+  alt: >-
+    Diagram titled "Hidden layers also influence performance": a form with
+    twenty fields, one of them highlighted, pointing at a stack of eight
+    variant layers of which only the bottom one is filled in and marked visible
+aiAssisted: true
 ---
 
-B2B software runs on forms. The screens I work on carry around 40 fields at
-once: text inputs, selects, date pickers, checkboxes, each with a label, a
+B2B software basically is very process-driven and runs on forms, many forms. The screens I worked on usually carry around 20 fields at
+once. Each with text inputs, selects, date pickers, checkboxes and each with a label, a
 helper line and an error state.
 
-When I moved from Adobe XD to Figma I brought a habit with me. In XD I built
-one base element and reused it everywhere, because that was how you kept
-states consistent. Figma has a stronger version of the same idea: a base
-component holds every element, and variants are built by toggling layers and
-swapping properties. Change the base once and every instance follows.
+When I migrated a library from Adobe XD to Figma, I brought a habit with me. In XD, I
+created a base element and reused it wherever components shared similar characteristics. That’s how I was taught to
+keep states consistent. Figma also has an advanced version of this concept, which means that a base component
+contains all elements, and variants are created by showing and hiding layers as well as
+swapping properties to ensure consistency.
 
-It works. The problem is what each instance carries.
+The problem, however, is what each instance contains.
 
 ## Hidden layers are still layers
 
-A base component holds the union of everything its variants need. If a field
+A base component holds the layers of everything inside the variants. If a field
 has eight variants, the base holds the layers for all eight, and every
-instance carries all of them whether they are visible or not. Hidden layers
-still sit in the file, they are still traversed when the canvas renders, and
-they still show up when a plugin walks the tree.
+instance carries all of them, no matter if they are visible or not. Hidden layers
+still sit in the file, they are still processed when the canvas renders in Figma.
 
-On a screen with 40 fields that is 40 instances, each carrying eight
-variants' worth of structure. The form shows 40 fields and weighs closer to 320.
+On a screen with 20 fields, each field carries eight
+variants worth of structure. The form shows 20 fields and weighs closer to 320.
 
-It gets worse with nesting. If the field base is built from a label base and
-an input base, and those carry their own variants, the multiplication happens
-again at each level. Two or three levels deep is normal in a design system,
-and that is where the file stops being pleasant to open.
+Even worse is the topic nesting. If the text field component consists of a label base and
+an input base component, these in turn, contain their own variants which means this multiplicates
+at every level. Commonly there are two or three levels in a design system and this translates into a
+an even slower file. During project work at WinCredit 3, we also received feedback about performance from the product team, which used Figma exclusively in the browser.
 
 ## What I changed
 
-I stopped treating the base component as the default. Now I ask whether the
-variants are variants of one thing, or separate things that happen to look
-similar. A text input and a date picker share a label and a border. That does
-not make them one component.
+I no longer used base component as default and categorized the components not by their visual characteristics but by their logical properties. For example, a text input field and a date picker share common labels, paddings, margins and borders, but that
+does not make them a single component by any means. This is also a known design principle of loose coupling and cohesion lent from computer science.
 
-Three rules came out of it:
+Three rules were the result:
 
 - **Fewer variants per component.** If two variants never appear in the same
   context, they can be two components.
-- **Boolean properties where the change is one layer.** A required marker or
-  a disabled state does not need its own variant.
+- **Boolean properties where one layer is changed.** For example a
+  disabled state is wayyy cheaper as boolan than a variant.
 - **Swappable instances instead of pre-built states.** One error line that
-  gets swapped in, rather than eight hidden ones waiting.
+  gets swapped in are preferred rather than eight hidden ones, because this doesn't affect layer count.
 
-The file got noticeably lighter, and the components got easier to explain to
-people who had to use them. That second part surprised me more than the
-first. A component with eight variants needs a decision table. A component
-with two properties does not.
-
-## Where this does not hold
-
-The trade is real. Separate components mean a change has to be made in more
-than one place, which is exactly what the base component pattern was built to
-prevent. I moved maintenance effort out of the file and into the process, and
-I am not sure that is right for every team. With two designers and a shared
-review it works. With ten designers and no review, more components probably
-just means more drift.
-
-I also have no number for where the line sits. I noticed this because the
-file got slow, not because I measured anything, and "it got slow" is not a
-threshold anyone can plan against. If you have actually profiled where layer
-count starts to hurt, I would like to read it.
-
-What I take from it is smaller than a rule. A base component moves work from
-the person maintaining the library to every file that uses it, and that cost
-is invisible until a screen has 40 of them.
+This lead to files that got noticeably lighter, and the components in the design system got easier to explain to people who had to use them. Base components do have their standing and it was quite common between 2021 and 2023. Above all, they significantly reduced the effort required for small changes across components. Perhaps there are still use cases for base components, but I’m not sure if they can still be used everywhere, as they were back then.

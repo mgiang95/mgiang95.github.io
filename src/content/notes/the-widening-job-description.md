@@ -1,71 +1,71 @@
 ---
 title: "The widening job description"
-description: "Research, business goals, code, and now AI. Each addition to the designer role was reasonable on its own. Here is how I try to take them on without pretending to be four people."
-date: 2026-08-16
+description: "Code, research, business fluency, and now AI mastery. Through the past years, new demands have expanded the designer role. Is it even possible to cover that or is it just LinkedIn white noise?"
+date: 2026-04-24
+draft: true
+aiAssisted: true
 ---
 
-The list of things a designer is expected to do keeps growing. First research
-moved in next to visual craft. Then, as budgets tightened, business goals.
-Coding has never really left, except the bar moved from HTML and CSS to
-frameworks with build steps and package managers. Now AI sits on top of all of
-it.
+Over the past few years, I have subscribed to many design newsletters, went to conferences, and talked to design peers at meetups. Topics circled around how the role of design has matured through time: interface design, code, user research, design systems and of course AI. This is simply a personal reflection: How I have experienced the trajectory of a designer with every skill that "should" be on the list, especially when design teams also got smaller recently.
 
-Every one of these arrived for a good reason, and none of them replaced
-anything. That is the actual problem. The job description is additive.
+It's worth to mention in the beginning before deciding what you should learn next. Each skill below do have their standing, but together they might describe someone who doesn't exist.
 
-## Why complaining about it does not help
+## Learn how to design interfaces
 
-Each addition is defensible. A designer who has watched their own research
-sessions argues differently than one working from a summary. A designer who
-knows what a feature costs the business gets taken seriously in the room where
-scope is decided. A designer who can read the code knows which of their ideas
-is a two-line change and which one is a refactor.
+The tools have changed from Adobe Creative Suite to Sketch and now for roughly ten years Figma (what's next?). Once you understand the mental model of canvas-based interfaces, it is a quite intuitive to switch between them.
 
-These are not encroachments. They are the skills that decide whether a project
-actually ships the thing that was designed. I would rather have them than not.
+But, the real skills have always been the same: to understand affordances, hierarchy and overall composition through context, Gestalt principles and lots of iterations.
 
-The trouble is that nobody can be excellent at all of them at once, and
-pretending otherwise produces work that is shallow in every direction.
+## Learn how to code
 
-## What I actually do about it
+Designer don't have to become full-stack engineers. But understanding how software works and is built changes the conversation from requests to trade-offs.
 
-**Depth in one, literacy in the rest.** I am a design systems person who can
-build. I am not a researcher, and I am not going to become one. What I need is
-enough literacy to brief a researcher properly, read their findings without
-misreading them, and notice when a study answers a different question than the
-one we had. Literacy is much cheaper to acquire than depth, and it is usually
-what the situation needs.
+Ten years ago that meant HTML, CSS and a bit of JavaScript or jQuery. Now the landscape includes component-based frameworks, packages managers, build tools, continious intergration and deployment pipelines. Getting started and understanding the foundation feels overwhelming.
 
-**Learn the thing the project needs, when it needs it.** I picked up the token
-pipeline because a project needed one, not because it was on a list. The
-framework churn is easier to survive if you stop trying to keep up in general
-and start learning specifically.
+Peter Jang wrote an article about [Modern JavaScript Explained For Dinosaurs](https://peterxjang.com/blog/modern-javascript-explained-for-dinosaurs.html) which pinpointed this high entry bar well.
 
-**Use the parts that translate.** Most of the new demands share a skill:
-turning a fuzzy problem into something checkable. A research question, an
-acceptance criterion, a token contract and a prompt are more alike than they
-look. Getting better at that one thing pays off in all four.
+It is not necessary to master every part of the stack, but it helps to understand the impact of design decisions if an idea is a CSS change or a rewritten data model. That awareness returns great results and it's very different from "designer should code" annotation on the job description.
 
-**Be explicit about what you are not.** Saying "I can read research, I cannot
-design a study" is more useful to a team than quietly attempting both. It also
-tends to get you the researcher.
+## Learn how to do user research
 
-## Where AI sits in this
+As UX design positions became more common, especially before the pandemic, quantitative or qualitative user research methods became a bigger part of the design process. During my master's, research was often the foundation to gather evidence, identify themes and let insights guide the work.
 
-AI is the newest addition and the one I am least settled about. It genuinely
-lowers the cost of the literacy layer: I get further into unfamiliar territory
-faster than I used to. It also makes it easy to produce something that looks
-competent in a field where you cannot judge the output, which is exactly the
-failure mode the widening job description already encourages.
+The uncomfortable part of doing research properly is that it sometimes tell your team that you're wrong. Either the requested feature isn't wanted, or that the user's stated problem isn't a real issue. The results can redirect the course of the feature road map.
 
-My rule so far is that I only ship AI-assisted work in areas where I could
-catch the mistake. For this site that meant writing the checks first and
-letting the assistant work inside them. Outside that boundary I am a reviewer
-who cannot review, and that is not a role worth having.
+## Learn how to be business fluent
 
-## The honest summary
+Lots of research was also possible in times where companies had more resources it. Then, budgets tightened during the recession. The argument got popular that design insights increasingly had to connect to business outcomes in order to be taken seriously.
 
-I do not think the role is going to narrow again. What has helped me is to
-stop reading the list as a set of jobs I am failing at, and read it as a set
-of literacies with one specialism underneath. That is a decision about where
-to spend a limited amount of learning time, not a claim to be four people.
+It was not enough to say: "This would be better for the user." Designers also had to explain the impact on scope, cost, risk or revenue. This is also the point, where design might turn strategic to address multiple needs rather then being brought in for execution.
+
+But that same talk is what shrunk design teams as well, especially research position got cut off during the past years. Now one designer has to cover three job listings at once.
+
+## Learn how to make design systems
+
+I think there is still a huge misunderstanding of what a design system is. Most job descriptions often just describe "Design systems" as a single bullet point. In reality, they are much more than a polished component library in Figma.
+
+They incluide UI patterns, brand assets, coded components, documentation and the people who maintain and use them. This also combines the skills above. From visual judgement, user needs to fluency in code is all needed to set up the architecture.
+
+Brad Frost covers it well in his [Atomic Design Certification Course](https://atomicdesigncourse.com/). The main point is that a system only creates value when it is adopted by the team in everyday work. That is why design systems are also a change-management topic. They need shared ownership, clear guidance and people who carry the system into the organisation
+
+## Learn how to use AI
+
+Now AI sits on top of all of this. Agents, harnesses, markdown files with promises of faster workflows, 10x productivity and lower cost.
+
+Sure, there's real potential here. AI can speed up repetitive work and make unfamiliar technical areas approachable. But the work doesn't disappear, it rather shifts. Instead of spending time creating, we spend more time prompting and reviewing AI output.
+
+The productivity claims are also questionable: so far, in greenfield projects like this portfolio, the results look very convincing. This might be different for legacy enterprise software with technical depts, thrid-party dependencies and lots of edge cases that nobody wrote down.
+
+There is also the creative trade-off. I talked to some designers and found out that working with an LLM removed the part thats enjoyable: exploration. Instead of trying ideas directy and getting into a flow state, we have to wait for an answer and review it. An LLM never tells you that a requirement is missing. Instead it often fills the gap with plausible hallucinations. That’s what makes awareness a true skill, but keeping it up for eight hours each day might be challenging.
+
+## The point is not to do everything
+
+After all, each addition is understandable. A designer who has watched their own research sessions has built empathy towards the target group. A designer who knows what a feature costs can contribute when the scope is bein decided. A designer who can read the code knows which of their ideas is just a small change and which one is a larger task on the road map.
+
+These are useful skills that decide the trajectory of a successful project. But, it should be clear that nobody excels at all of them at once.
+
+## My honest summary
+
+I don't think the role of a designer will become narrower again. What has helped me is to stop seeing this list as a pile of tasks at which I fail. Instead, I try to build depth in one area and enough literacy in the other disciplines to collaborate well. That means learning what a project needs, knowing when to involve specialists and being honest about where my expertose ends.
+
+At its core, this is what my former boss used to say, "GMV - gesunder Menschenverstand" (German for "common sense").
