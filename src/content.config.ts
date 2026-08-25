@@ -55,6 +55,12 @@ const projects = defineCollection({
        */
       foreword: z.string().optional(),
       draft: z.boolean().default(false),
+      /**
+       * Marks the entry as language-edited with AI assistance and renders the
+       * AiDisclaimer note under the body. A flag, not a text: the wording
+       * lives in the component, so the same claim appears on every entry.
+       */
+      aiAssisted: z.boolean().default(false),
     }),
 });
 
@@ -96,12 +102,37 @@ const certifications = defineCollection({
 /** Notes — worked-out findings from building design systems. */
 const notes = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      date: z.coerce.date(),
+      draft: z.boolean().default(false),
+      /**
+       * Optional lead image above the body. Optional on purpose: a note is a
+       * text first, and most of them have nothing to show. Omit the whole
+       * object and the entry opens on its headline.
+       *
+       * `alt` has no default. An image the reader cannot see is either worth
+       * describing or decorative, and only the author knows which — an empty
+       * string is the explicit way to say "decorative", not a shortcut for
+       * "not written yet". Body images carry the same rule, enforced by the
+       * A1 audit (see scripts/audit-tokens.mjs).
+       */
+      hero: z
+        .object({
+          image: image(),
+          alt: z.string(),
+          caption: z.string().optional(),
+        })
+        .optional(),
+      /**
+       * Marks the entry as language-edited with AI assistance and renders the
+       * AiDisclaimer note under the body. A flag, not a text: the wording
+       * lives in the component, so the same claim appears on every entry.
+       */
+      aiAssisted: z.boolean().default(false),
+    }),
 });
 
 /**

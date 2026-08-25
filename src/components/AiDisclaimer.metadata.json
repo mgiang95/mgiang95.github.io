@@ -1,0 +1,56 @@
+{
+  "name": "AiDisclaimer",
+  "description": "Disclosure note under an entry whose prose was language-edited with AI assistance: a hairline rule, a mono label and one muted paragraph. Rendered from the `aiAssisted` flag in the frontmatter of a note or a case study. The wordings are constants inside the component — one per entry kind, selected by the `kind` prop, never authored per entry. One claim per kind, identical on every entry of that kind, is what makes the disclosure checkable instead of decorative.",
+  "renderer": "astro",
+  "jsRequired": false,
+  "variants": [
+    {
+      "name": "note",
+      "use": "Under a note. Claims the thinking and structure as the author's and names AI as language and visualisation help. Set via kind=\"note\" on /notes/[slug]."
+    },
+    {
+      "name": "project",
+      "use": "Under a case study. The work described predates the write-up, so the claim is about the text only, not about the project. Set via kind=\"project\" on /projects/[slug]."
+    }
+  ],
+  "usage": {
+    "useCases": [
+      "A note or case study whose text was tightened or smoothed with AI assistance while the content, structure and claims stayed the author's",
+      "Any long-form entry where the reader should be able to see how the text came about without leaving the page"
+    ],
+    "antiPatterns": [
+      {
+        "scenario": "Per-entry wording (a text prop, a slot, a frontmatter string)",
+        "reason": "A disclosure that is phrased differently on every page cannot be compared or verified. It reads as tone rather than as a statement, and the differences invite reading meaning into them.",
+        "alternative": "Edit DISCLOSURES in AiDisclaimer.astro. Each entry kind has one fixed sentence and editing it changes every entry of that kind at once, which is the point. A genuinely new situation is a new `kind` in the enum, not free text."
+      },
+      {
+        "scenario": "Deriving the kind from frontmatter instead of passing it in the page",
+        "reason": "The entry pages already know statically which collection they render. A frontmatter field would let an author set a kind that contradicts the page it appears on — a wrong disclosure is worse than none.",
+        "alternative": "Keep `aiAssisted` a boolean and pass kind=\"note\" / kind=\"project\" at the call site."
+      },
+      {
+        "scenario": "Setting the flag on entries that were generated rather than edited",
+        "reason": "The wording claims authorship of content and structure. On generated text it is false, and one false instance discredits every other entry carrying the same sentence.",
+        "alternative": "Leave the flag off and write a disclosure that describes what actually happened, in the entry itself."
+      },
+      {
+        "scenario": "Site-wide placement (layout, footer, every page)",
+        "reason": "The claim is about one text. Attached to the chrome it says nothing about the entry the reader is on.",
+        "alternative": "Set aiAssisted: true per entry"
+      },
+      {
+        "scenario": "Above or inside the body as a banner",
+        "reason": "It would frame the text before it has been read and put a caveat where the argument belongs.",
+        "alternative": "Keep it at the end, as a colophon."
+      }
+    ]
+  },
+  "tokenPrefixes": ["ai-disclaimer"],
+  "a11y": [
+    "<aside> with aria-label \"AI disclosure\", the note is findable and skippable as its own region",
+    "The label is a paragraph, not a heading: a note about the text does not belong in the document outline",
+    "Text uses the proven text.muted pairing, which holds AA against every surface at every hue; the note is quieter by color, never by contrast",
+    "No JS: the disclosure is server-rendered with the entry it belongs to and cannot fail to appear"
+  ]
+}

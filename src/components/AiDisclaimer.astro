@@ -1,0 +1,79 @@
+---
+/**
+ * AiDisclaimer — the disclosure note under an entry whose prose was
+ * language-edited with AI assistance.
+ *
+ * Rendered from one flag in the frontmatter (`aiAssisted: true`) on notes and
+ * case studies. The wording is a constant per entry type, not free text, and
+ * that is the point: a disclosure that is phrased differently on every page is
+ * a mood, not a claim. One sentence per kind, identical across every entry of
+ * that kind, is what makes it checkable — the same reasoning that keeps the
+ * contact row in Outro fixed.
+ *
+ * To change a disclosure, edit DISCLOSURES below. It changes every entry of
+ * that kind at once, which is the intended blast radius.
+ */
+
+/** The contexts a disclosure can be made in. One fixed wording each. */
+type Kind = "note" | "project";
+
+interface Props {
+  /**
+   * Which entry type the note sits under. Decides the wording. No default:
+   * the pages know their own type statically, and a fallback would quietly
+   * ship the wrong claim.
+   */
+  kind: Kind;
+}
+
+/**
+ * The wordings. Placeholder copy. A Record, not two loose constants, so a
+ * new kind cannot be added without its text.
+ */
+const DISCLOSURES: Record<Kind, string> = {
+  note: "I want to be transparent about the use of AI in creating this content. I write these notes to primarily transfer experience into words which lies implicitly in my head. This also helps me to further understand design and engineering topics. The thinking and the structure in this entry came from me, while AI was used to help me turn rough notes into clearer language or sharpen visualizations. With that, I also reviewed the materials before publishing and take responsibility for the final version.",
+  project:
+    "I want to be transparent about the use of AI in writing up this case study. The work, the decisions and the outcomes described here are my own and predate this write-up. AI was used to help me turn project notes and documentation into clearer language. I reviewed the text before publishing and take responsibility for the final version.",
+};
+
+const { kind } = Astro.props;
+---
+
+<aside class="ai-disclaimer" aria-label="AI disclosure">
+  {
+    /* A <p>, not a heading: this is a note about the text, not a section of
+       it — it has no business in the document outline. */
+  }
+  <p class="ai-disclaimer__label">AI disclosure</p>
+  <p class="ai-disclaimer__text">
+    {DISCLOSURES[kind]}
+  </p>
+</aside>
+
+<style>
+  .ai-disclaimer {
+    /* The measure of the body it follows: the note is read, so it sits on the
+       same reading axis rather than running the full container width. */
+    max-inline-size: 65ch;
+    margin-block-start: var(--ai-disclaimer-offset);
+    padding-block-start: var(--ai-disclaimer-padding-block);
+    border-block-start: 1px solid var(--ai-disclaimer-rule-color);
+    display: grid;
+    gap: var(--ai-disclaimer-gap);
+  }
+
+  .ai-disclaimer__label {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    text-transform: uppercase;
+    letter-spacing: var(--typography-label-letter-spacing);
+    color: var(--ai-disclaimer-label-color);
+  }
+
+  .ai-disclaimer__text {
+    font-size: var(--ai-disclaimer-text-size);
+    line-height: var(--ai-disclaimer-text-line-height);
+    color: var(--ai-disclaimer-text-color);
+  }
+</style>

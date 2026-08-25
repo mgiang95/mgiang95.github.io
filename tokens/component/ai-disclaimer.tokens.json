@@ -1,0 +1,50 @@
+{
+  "ai-disclaimer": {
+    "$description": "Disclosure note under an entry whose prose was language-edited with AI assistance. Quiet by construction: it states a fact about the text, it is not part of the argument the text makes.",
+    "offset": {
+      "$value": "{space.stack.xl}",
+      "$type": "dimension",
+      "$description": "Distance to the body above. A section step, not a paragraph step — the note has to read as a colophon, not as a last paragraph."
+    },
+    "padding-block": {
+      "$value": "{space.inset.md}",
+      "$type": "dimension",
+      "$description": "Air between the hairline rule and the note below it."
+    },
+    "gap": {
+      "$value": "{space.stack.xs}",
+      "$type": "dimension",
+      "$description": "Between the label and the disclosure text."
+    },
+    "rule": {
+      "color": {
+        "$value": "{color.border.default}",
+        "$type": "color",
+        "$description": "Hairline separating the note from the body — same rule vocabulary as the case facts band."
+      }
+    },
+    "label": {
+      "color": {
+        "$value": "{color.text.secondary}",
+        "$type": "color",
+        "$description": "The label names the note; one step louder than the note itself so it is findable when skimming."
+      }
+    },
+    "text": {
+      "color": {
+        "$value": "{color.text.muted}",
+        "$type": "color",
+        "$description": "Muted, the quietest proven text pairing — below the body it follows, still AA on every surface and hue."
+      },
+      "size": {
+        "$value": "{typography.label.size}",
+        "$type": "dimension"
+      },
+      "line-height": {
+        "$value": "{typography.label.line-height}",
+        "$type": "number",
+        "$description": "The note wraps to two or three lines at this size, so it needs reading leading rather than single-line label leading."
+      }
+    }
+  }
+}
