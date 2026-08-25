@@ -1,0 +1,49 @@
+# Deploys the site to GitHub Pages on every push to main.
+#
+# The build step runs `npm run build`, which is the full gate, not just
+# `astro build`: format check, token build, contrast proof, auditor and the
+# unit tests all run before Astro is invoked. A violated invariant fails the
+# deploy rather than shipping — the same reason the checks sit in that script
+# locally (CLAUDE.md, "Governance — maschinell erzwungen").
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets a deploy be re-run from the Actions tab without an empty commit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time, and never cancel a running one: a cancelled deploy
+# can leave Pages serving a half-published state.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install, build and upload
+        uses: withastro/action@v3
+        with:
+          # Matches the local toolchain; the default would be a lower major.
+          node-version: 22
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
