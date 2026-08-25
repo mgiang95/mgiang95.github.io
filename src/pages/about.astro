@@ -48,15 +48,15 @@ const clips = reel.clips.map((clip) => ({
 const values = [
   {
     title: "The technical side is part of the design work",
-    body: "I came into design from web development and kept the technical side. In design system work that means I can build the components and the pipeline, not only specify them.",
+    body: "I came into design from web development and stayed close to the technical side. In design system work that means I can bring the foundational understanding of components and the pipeline.",
   },
   {
-    title: "Rules are checked automatically",
-    body: "Written guidelines depend on everyone reading and remembering them. I encode the ones that matter: token hierarchy, contrast, component contracts. A violation stops the build instead of reaching review, and that holds whether a person or an assistant made the change.",
+    title: "Algorithmic design",
+    body: "Design decisions should be based on data and logic, not intuition. Token hierarchy, contrast and component specificationa are all contracts that can be validated automatically.",
   },
   {
     title: "A system is defined by the people using it",
-    body: "Components are the smaller part of the work. Onboarding, stakeholder conversations and steady communication decide whether a system is adopted.",
+    body: "Onboarding, stakeholder conversations and steady communication are essential whether a system is adopted across the team.",
   },
 ];
 
@@ -319,10 +319,22 @@ function formatPeriod(start: Date, end: Date | null): string {
     padding-block-end: var(--space-stack-xl);
   }
 
-  .about__bio {
-    display: grid;
-    gap: var(--space-stack-md);
-    max-width: 65ch;
+  /* Same head recipe as /notes: the text is spaced by its own margin rather
+     than a grid gap on the block, and the measure is capped on the text
+     instead of the whole column — so the heading and the first line sit in
+     the same place on both pages and switching between them does not jump. */
+  .about__bio .prose {
+    max-width: 64ch;
+    margin-block-start: var(--space-stack-md);
+  }
+
+  /* Same lead as on /notes: the opening paragraph runs one step larger than
+     the copy after it. The bio comes from markdown, so the paragraph carries
+     no class of its own and the rule has to reach out of the scope. Size
+     only — the colour stays, or the lead would read lighter than the text
+     it is supposed to introduce. */
+  .about__bio .prose > :global(p:first-child) {
+    font-size: var(--typography-lead-size);
   }
 
   /* Portrait format: the reel keeps the width of its desktop column even
