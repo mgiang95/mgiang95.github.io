@@ -60,11 +60,11 @@ The part I like most came out of turning guided tours around. Instead of booking
 
 ## Building it in 24 hours
 
-The prototype runs on an Arduino UNO in C++, with an LED ring and a vibration motor taped to a wrist. It is held together with masking tape and it does three things: register a wave, react to a point of interest, and light up. Those were enough features for a wristband and let the user feel the interaction instead of hearing it being described.
+The prototype runs on an Arduino UNO in C++, with an LED ring and a vibration motor taped to a wrist. It is held together with masking tape and it does three things: register a wave, react to a point of interest, and light up. We deliberately limited the amount of wristband features to avoid distractions and let the user focus on the interaction and the environment.
 
 ## Outcome
 
-The concept won the **Social Impact Award and 3rd place** at the 2nd GastroHackathon on 7 November 2021, and the project was later featured by [FH Salzburg](https://www.fh-salzburg.ac.at/en/study/ct/human-computer-interaction-joint-master/projects/wayve-a-wearable-device-for-tourists). The code is on [GitHub](https://github.com/GastroHack/Wayve), and there is a [concept video](https://www.youtube.com/watch?v=wMQcfrJDEfM).
+Our concept and prototype received the **Social Impact Award and 3rd place**, and the project was later featured by [FH Salzburg](https://www.fh-salzburg.ac.at/en/study/ct/human-computer-interaction-joint-master/projects/wayve-a-wearable-device-for-tourists). The code is available on [GitHub](https://github.com/GastroHack/Wayve) with a [concept video](https://www.youtube.com/watch?v=wMQcfrJDEfM).
 
 ![The team on stage holding an oversized cheque reading "IMPACT Winner, Gang of Five"](../../assets/projects/wayve/wayve-award.jpg)
 _The Gang of Five with the Social Impact Award and 3rd place, 7 November 2021_

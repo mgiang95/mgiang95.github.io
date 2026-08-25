@@ -14,13 +14,14 @@ keywords:
   - UX Patterns
   - Redesign
   - User Journey Mapping
-heroImage: ../../assets/projects/BNI_redesign-hero.jpg
+heroImage: ../../assets/projects/BNI_redesign/BNI_redesign-hero.jpg
 featured: true
 order: 2
 achievements:
   - Conceptualized solutions balancing functionality and usability
   - Improved workflows with clear interactions and error prevention
   - Streamlined collaboration with fewer design iterations
+aiAssisted: true
 ---
 
 ## Overview
@@ -31,10 +32,10 @@ migration with _WinCredit 3_, usability became a key part of the new
 software generation.
 
 As part of a cross-functional team that included business analysts, product
-owners, developers, and designers, I added value by redesigning core features
-and establishing UX patterns for the new software generation. My
-responsibilities spanned from the initial setup of the design system to
-working as a UX designer in an agile environment. Together with the team,
+owners, developers, and designers, I redesigned core features
+and established UX patterns for WinCredit 3. My
+responsibilities involved the initial setup of the design system to
+UX research and UI-design. Together with the team,
 we defined requirements and mapped user flows. I created high-fidelity screens
 that visualized new concepts, helping us gather feedback and align on the
 development process.
@@ -49,7 +50,7 @@ processes on the same topic. This flexibility, while valuable, led to
 inconsistencies and confusion among users and stakeholders maintaining the
 software.
 
-![Redesign input fields](../../assets/projects/BNI_redesign-input_fields.jpg)
+![Credit line screen in WinCredit 2 with a dozen unstructured input fields, two date fields filled in different formats, a free-text notepad, and no summary before saving](../../assets/projects/BNI_redesign/BNI_redesign-unrestricted_input.jpg)
 _Input masks were unrestrictive, which led to inconsistencies and confusion among users_
 
 ## My responsibilities
@@ -67,14 +68,14 @@ specific inputs. Our goal was therefore to create guiding workflows without
 compromising flexibility.
 
 We redesigned input methods based on data gathered from WinCredit 2 to guide
-users through a modal-based editing mode. This allowed us to cater to
-different business processes while maintaining consistency across the
-platform. By implementing this way of guidance, we also ensured that users
-were aware of the impact of their actions. This redesign not only simplified
+users through a modal-based editing mode. This enabled secure data manipulation
+in business processes while maintaining consistency across the
+platform. This way of guidance also ensured that users
+were aware of the impact of their actions. Not only did the redesign simplify
 the core functionality, but also maintained the customizability required for
 different clients, such as the complexity of a notepad field.
 
-![Modal-based editing mask](../../assets/projects/BNI_redesign-modal.jpg)
+![A modal titled Edit credit line over the dimmed WinCredit 3 screen: limit and date fields on the left, toggles on the right showing the effects of the change — recalculate interest, notify the branch, reset the rating — and a confirm button that writes to the database](../../assets/projects/BNI_redesign/BNI_redesign-editing_mode.jpg)
 _Modal-based editing masks ensured that users were aware of the impact of their actions_
 
 ## Dashboard development
@@ -96,7 +97,7 @@ that aligned with user needs according to the information density and time to
 fulfil the task, and making the dashboard a vital pivot point in the user
 journey.
 
-![Redesigned dashboard](../../assets/projects/BNI_redesign-dashboard.jpg)
+![Dashboard wireframe keeping the reports chart, notifications and messages, while the personal greeting line and the weather widget are crossed out](../../assets/projects/BNI_redesign/BNI_redesign-dashboard_scope.jpg)
 _From a UX lens, we challenged the value of some features in the dashboard_
 
 ## User journey map and complexity reduction
@@ -110,19 +111,19 @@ and applications.
 This journey includes several business applications, required data from
 different databases, and involved various user roles (such as final
 verification). I collaborated with business analysts to create a visual map
-that compressed the entire workflow into a coherent structure. It questioned
-several processes, dialogues and inputs that were initially thoughtful but
-turned out to be unnecessarily complex. Additionally, it acted as a foundation
-for refining workflows and ensuring alignment across the project, improving
+that displayed the entire workflow. With this artifact, we questioned
+several processes, dialogues and inputs that
+turned out to be unnecessarily complex. In addtion, it acted as a foundation
+for refining workflows and ensuring alignment across stakeholders which improved
 the overall efficiency of the process.
 
-![Project summary](../../assets/projects/BNI_redesign-project_summary.jpg)
+![Journey map across two applications: sales find the dossier and request a change in WinCredit, back office checks the terms in core banking where fixed-term data cannot be mutated and releases the change for verification, with data pulled from a core banking, limit and rating database](../../assets/projects/BNI_redesign/BNI_redesign-journey_map.jpg)
 _The user journey map compressed the entire use case to question elements in the requirement list_
 
 ## Collaboration with development team
 
-I worked closely with the development team to ensure that design concepts were
-technically feasible. The front-end architecture was based on Angular. An
+I worked closely with the dev team to ensure that design concepts were
+technically feasible. An
 example of this collaboration occurred during the dashboard development, where
 issues arose with syncing data automatically from multiple databases. From a
 UX perspective, we offered solutions focusing on transparency. We introduced
@@ -134,24 +135,23 @@ These challenges were addressed through open communication with the
 development team, ensuring both the technical and usability aspects were
 optimized.
 
-![Collaboration](../../assets/projects/BNI_redesign-collaboration.jpg)
+![Three databases feed one dashboard widget, one of them delayed by six minutes; the widget answers with a last-updated timestamp, a manual refresh button and a status dot per row that marks the delayed source](../../assets/projects/BNI_redesign/BNI_redesign-sync_feedback.jpg)
 _Data-sync issues were addressed by methods like timestamps and a manual refresh_
 
 ## Challenges faced
 
-The main challenge we faced was gaining traction in a newly established,
-multidisciplinary team. As a UX team, we suggested improvements to ensure
-alignment with development goals such as reviewing HTML/CSS code architecture
-to ensure the maintenance and accessibility of the components.
+Gaining velocity was the main challenge in a newly established,
+multidisciplinary team. As a UX team, we provided deliverables such as reviewing HTML/CSS code architecture
+to ensure the correct implementation and accessibility of the components.
 
-Another challenge was that some initial features were conceptualized without
-fully considering the technical limitations, which became tangible during the
-design phase. To address this, we established early feedback loops with the
-development team to discuss technical feasibility early in the process. This
-proactive approach helped prevent issues and reduced friction as the project
+Another challenge was that some features were initially conceptualized without
+technical feedback, which became tangible during the
+design phase. To address this, we established early feedback cycles with two representatives from
+the development team to discuss technical feasibility. This
+proactive approach prevented issues and reduced friction as the project
 progressed.
 
-![UI review](../../assets/projects/BNI_redesign-ui_review.jpg)
+![Four states of a submit button — default, hover, focus and disabled — next to its SCSS, with the missing focus ring marked on the focus state](../../assets/projects/BNI_redesign/BNI_redesign-component_review.jpg)
 _As UX team, we supported the development team with component construction_
 
 ## Outcome
@@ -163,15 +163,13 @@ workflow with clear interaction patterns and less visual clutter.
 
 ## Lessons learned
 
-My takeaway from this project reinforced the importance of pragmatism in UX
-design, balancing ideal design solutions with real-world constraints like
-technology, user needs, and business goals. The success of our work wasn't
-just about making the software visually appealing. It was about making it
-usable, scalable, and adaptable for future development.
+Pragmatism in UX has always been about balancaing out ideal design solutions with real-world constraints such as
+technological infrastructure, user needs, and business goals. This was also the case for WinCredit 3. The success of our work wasn't only about making the software visually appealing. But also making it
+user-friendly, scalable, and adaptable to future developments. We achieved this primarily through collaboration and the early involvement of relevant stakeholders.
 
 ## Shoutout
 
-I want to thank Rafael and Sonja for the opportunity to work on
+Thanks to Rafael and Sonja, I got the opportunity to work on
 this project. Their high-level UX design approach was impressive and something
 I aim to apply in future projects. Lastly, I appreciate the development team,
 especially Damian, for their technical explanations on the context.

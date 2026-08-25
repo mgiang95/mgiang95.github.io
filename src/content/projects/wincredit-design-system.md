@@ -14,13 +14,14 @@ keywords:
   - Design System
   - Component Migration
   - Figma
-heroImage: ../../assets/projects/BNI_DS-hero.jpg
+heroImage: ../../assets/projects/BNI_DS/BNI_DS-hero.jpg
 featured: true
 order: 1
 achievements:
   - A fully production-ready design system used across multiple products
   - Improved consistency, scalability and flexibility of the design system
   - Design processes such as deprecation mode, starter kits, basic variables introduction
+aiAssisted: true
 ---
 
 ## Project context
@@ -32,7 +33,7 @@ other company software products. This system became a central source of truth, a
 
 There was a central design language, but individual child themes were derived depending on the project. Since every product had Bootstrap 5 as foundational framework, this would also streamline processes within the design team.
 
-![CSS hierarchy](../../assets/projects/BNI_DS-css-hierarchy.jpg)
+![Layer diagram: Bootstrap 5 as the base, one central design language with a single set of components above it, and a theme layer per product that overrides colour, type, spacing, assets and radius for four products](../../assets/projects/BNI_DS/BNI_DS-css_hierarchy.jpg)
 _There was a central design language, but individual child themes were derived depending on the project_
 
 ## Problem statement
@@ -43,7 +44,7 @@ The other two designers had primarily been focused on cross-functional work and 
 
 Although an initial cost-benefit analysis suggested that migrating to Figma might not be essential, growing design requirements, new functionality, and the launch of WinCredit 3 made the transition viable.
 
-![Layout inconsistencies](../../assets/projects/BNI_DS-layout_inconsistencies.jpg)
+![Four feature cards on a column grid, two of them sitting off the grid by 10 and 26 pixels](../../assets/projects/BNI_DS/BNI_DS-layout_inconsistencies.jpg)
 _Growing design requirements contributed to some inconsistencies_
 
 ## My responsibilities
@@ -57,14 +58,14 @@ _Growing design requirements contributed to some inconsistencies_
 ## Conduct a visual audit
 
 To maintain design integrity, I conducted a visual audit of the existing
-assets and components to gain an understanding of the environment. I began by
-taking inventory of the actual implementation and compared it with the design
-components, reviewing styles to identify inconsistencies and outdated classes.
-Next, I focused on the visual qualities of the elements, such as color,
-typography, and spacing. This involved looking for inconsistencies and making
+assets and components to gain an understanding of the environment. The beginning involved
+taking inventory of the actual implementation and compairng it with the
+components in the design file. The styles were reviewed to identify inconsistencies and outdated classes.
+Also, visual qualities of the elements, such as color,
+typography, and spacing were investigated for inconsistencies and making
 necessary adjustments to bring them up to standard.
 
-![Visual audit](../../assets/projects/BNI_DS-visual_audit.jpg)
+![Audit grid of six components — button, field, checkbox, table, modal and tabs — with the deviating versions marked in red above the corrected ones labelled radius, spacing, state, divider, colour and type size](../../assets/projects/BNI_DS/BNI_DS-audit.jpg)
 _The visual audit consisted of taking inventory of the actual implementation and comparing it with the design components_
 
 ## Component library migration
@@ -80,7 +81,7 @@ This process involved rebuilding each component from scratch and I established p
 and usage guides to improve clarity. During the transition, I encountered initial performance issues with stakeholders, particularly related to layer count and file size, which I addressed by optimizing the components, for example by reducing hidden layers
 and separating loaded design files in feature epics.
 
-![Quality assurance](../../assets/projects/BNI_DS-qa_assurance.jpg)
+![Two layer panels side by side: a deep stack of generically named and partly hidden groups in Adobe XD, next to a flat Figma button with named layers, three variants and a usage guide](../../assets/projects/BNI_DS/BNI_DS-component_migration.jpg)
 _Components were built from scratch adhering to specified QA standards_
 
 ## Standardized design library for cross-project consistency
@@ -89,9 +90,9 @@ Standards for design components and interaction patterns were defined in a libra
 [Brad Frost's atomic design paradigm](https://atomicdesign.bradfrost.com/chapter-2/) while reflecting the documentation structure of Bootstrap 5, which is the visual code base of the product family. Instead of atoms, molecules and
 organisms, we categorized our files into components, layout, forms and content. This step helped to ensure that all designers and developers were able to navigate across four different products.
 
-Buttons, form fields, tables, modals and navigation carried across all of the four products and became the core library, while components that only one domain required stayed in that product's own files. Therefore, a change made for one could no longer ripple into three others. Visual differences ran through the theme layer instead of through duplicated components and each product overrides color, typography, spacing, assets and border radiuses on the same Bootstrap foundation.
+Buttons, form fields, tables, modals and navigation carried across all of the four products and became the core library, while components that only one domain required stayed in that product's own files. Therefore, a change made for one could no longer influence into three others. Visual differences ran through the theme layer instead of through duplicated components and each product overrides color, typography, spacing, assets and border radiuses on the same Bootstrap foundation.
 
-![Design system components](../../assets/projects/BNI_DS-design_system_components.jpg)
+![A core library split into components, layout, forms and content feeds four products; each product links the shared components and keeps its own domain file, so a change there can no longer ripple into the other three](../../assets/projects/BNI_DS/BNI_DS-file_hierarchy.jpg)
 _The hierarchy of the design files reflected the Bootstrap 5 documentation_
 
 ## Continuous optimization of components and screen design process
@@ -100,19 +101,19 @@ As part of my responsibility, I continuously improved the components based on fe
 
 With new component iterations, I introduced a process to indicate and archive deprecated components (inspired by the
 [Verizon product team](https://www.youtube.com/watch?t=703&v=LjFIUk1MNp8&feature=youtu.be)).
-In another case, I improved the efficiency of the screen design workflow by introducing starter kits for more complex components, such as accordions, modals or tables. These starter kits became important tools for other
+Also, the screen design workflow was improved by introducing starter kits for more complex components. Accordions, modals or tables consisted of more several basic building blocks. These starter kits included all the necessary blocks with a guide and became important tools for other
 designers, allowing them to quickly implement standard components without having to start from scratch.
 
-![Deprecation mode](../../assets/projects/BNI_DS-deprecated_mode.jpg)
+![A Figma assets panel in which the component Input / date is flagged as deprecated and points to Input / date-picker as its replacement, then moves into an archive kept for reference instead of being deleted](../../assets/projects/BNI_DS/BNI_DS-deprecation.jpg)
 _A deprecation process indicated and archived outdated components_
 
 ## Stakeholder education
 
-Finally, I held brown-bag sessions to onboard the design team and development team. These sessions ensured that everyone involved could get familiar with Figma and navigate through the new design system in their
+Finally, I held brown-bag sessions to onboard the design and development team. These sessions ensured that everyone involved could get familiar with Figma and navigate through the new design system in their
 respective roles. It also involved weekly open hours to improve component composition and monthly sessions to discuss further opportunities such as
 implementing variables or plugins.
 
-![Brown-bag session](../../assets/projects/BNI_DS-stakeholder_education.jpg)
+![Session schedule over 20 weeks: three onboarding sessions in the first weeks, weekly open hours throughout, and a deep dive on topics such as variables and plugins every fourth week](../../assets/projects/BNI_DS/BNI_DS-brown_bag_sessions.jpg)
 _Brown-bag sessions helped to introduce how to navigate through the file structure_
 
 ## Challenges faced
@@ -120,11 +121,11 @@ _Brown-bag sessions helped to introduce how to navigate through the file structu
 My main challenge was to create an appropriate shared resource and understanding for all stakeholders, while ensuring that this design system was ready for production. Whilst I had experience of setting up Figma components
 from previous projects, in most cases the system was set up for mostly designers. Therefore, this project required attention to detail as well as collaboration between the different disciplines and the pace to finish deliverables.
 
-Another challenge was the performance of the components within Figma. Wwe had issues with loading times as all the designs were located in a few files. Splitting the files into several was one option, but to find a sustainable solution I also had to rework the component files to reduce complexity and layer count.
+Another challenge was the performance of the components within Figma. Wwe had issues with loading times as all the designs were located in a few files. One option was to seperate the files into more cohevise pages, but as a sustainable solution, I also reworked the component files to reduce layer count.
 
 ## Outcome
 
-The transition to Figma not only improved the scalability of the design system but also streamlined collaboration between designers and developers.
+The transition to Figma did not only improved the scalability of the design system but also streamlined collaboration among the product team.
 
 ## Lessons learned
 

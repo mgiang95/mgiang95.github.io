@@ -40,7 +40,7 @@ First, I proposed a new brand identity and redesigned the logo along two axes: a
 ![Graph showing contexagon's brand exploration with variations of the mark and wordmark](../../assets/projects/contexagon/contexagon-brand_axes.jpg)
 _contexagon's mark and wordmark exploration along two axes_
 
-The landing page followed the [StoryBrand framework by Donald Miller](hhttps://storybrand.com/): the customer is the hero, while the company embodies the guide. The page opens with what a curator wants to do, and Pulsar is the thing that help them to solve their tasks.
+The landing page followed the [StoryBrand framework by Donald Miller](https://storybrand.com/): the customer is the hero, while the company embodies the guide. The page opens with what a curator wants to do, and Pulsar is the thing that help them to solve their tasks.
 
 The next tasks involved creating a marketing concept for the platform. Pulsar provided rouglhy sixty capabilities which became **Collections**, **Guides**, **Spaces** and **Insights**, four modules that mapped mainly to the mental models of museum stakeholders, instead of the technological capabiltites.
 

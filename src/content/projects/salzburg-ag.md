@@ -30,21 +30,21 @@ achievements:
 
 Solar panels produce most around midday, while households consume before and after working hours, when someone is at home. However, energy surplus is either stored in an expensive battery, the EV or sold back to the grid at an unfavorable rate.
 
-![Solar generation peaks at midday while household demand peaks morning and evening](../../assets/projects/ava/AVA-solar_mismatch.jpg)
+![Two curves over 24 hours: solar production peaks around midday, household demand peaks in the morning and evening; the midday surplus is stored in a battery, charged into the car or sold back at a low rate](../../assets/projects/ava/AVA-solar_mismatch.jpg)
 _Energy demand and solar peaks rarely line up. What the household does not use is stored or sold back to the grid cheaply_
 
 This behavior is also known as load shifting: moving consumption to the hours when your own panels are producing. Which is already reality in households, but often done manually. It means checking the weather, the tariff, the generation forecast and tasks around the household. They balance their routines around the energy production. Research also shows that this kind of behavior change fades once the novelty wears off.
 
 After this insight, I structured the research in three stages of user-centered design, each one testing the assumptions of the prevoius stage.
 
-![Three stages: expert workshop, prototype and pilot study, main study with solar households](../../assets/projects/ava/AVA-research_stages.jpg)
+![Three research stages side by side — a workshop with four experts, a prototype tested with seven solar and EV users, and a main study with eight solar households — each with its methods and its outcome](../../assets/projects/ava/AVA-research_stages.jpg)
 _A user-centered process from ideation to synthesis in three stages_
 
 ## Stage 1: the workshop
 
 I ran a workshop with four experts from software development, business development and data science. Through Brainstorming techniques, [the Golden Circle](https://simonsinek.com/books/start-with-why/), and user scenarios, we sharpened the vision of the product. User journeys helped a lot to translate user needs into feautres, as we followed a persona through a normal day and marked where the system would have to speak up.
 
-![Morning routine scenario mapped across motivation, action, app and meta layers](../../assets/projects/ava/AVA-user_scenario.jpg)
+![A board mapping a morning routine into thirteen steps across four rows: the persona's motivation, the action taken, the app screen involved and what the assistant says](../../assets/projects/ava/AVA-user_scenario.jpg)
 _Morning routine scenario mapped across motivation, action, app and meta layers_
 
 The result was AVA, an assistant to support on the following use cases: transparency about what energy costs right now, knowledge transfer in the form of recommendations, and automation for appliances during peak solar hours.
@@ -53,12 +53,12 @@ The result was AVA, an assistant to support on the following use cases: transpar
 
 I built AVA in Figma from low fidelity upward and used the [Persuasive Systems Design framework](https://aisel.aisnet.org/cais/vol24/iss1/28/) by Oinas-Kukkonen and Harjumaa to choose its mechanics deliberately. Such as reduction and liking throughout, simulation for the cost forecast, self-monitoring for the saving widgets, suggestion and reminders for the recommendations and social role for the push notifications.
 
-![AVA prototype screens: recommendations, ecosystem, charging schedule and a push notification](../../assets/projects/ava/AVA-prototype_mechanics.jpg)
-_Part of the screens used for the pilot study: recommendations, ecosystem and charging schedule_
+![Three AVA screens, each labelled with the persuasive mechanic behind it: recommendation cards with saving widgets, a cost forecast drawn as a twelve-hour clock dial, and the ecosystem view with every connected device arranged around the user](../../assets/projects/ava/AVA-prototype_mechanics.jpg)
+_Part of the screens used for the pilot study: recommendations, cost forecast and ecosystem_
 
 Seven users with either solar panels or an electric vehicle tested it. They commented on and critiqued the concept such as the voice and text input, because nobody wanted to start a conversation with their energy assistant. Rather, they expected it to notice things on its own. The energy profile moved into the ecosystem, where the tariff and the panels already lived. The clock metaphor for the cost forecast was addressed, since people wanted to plan further than nine hours ahead. Device photos became icons, and the palette shrank.
 
-![Before and after comparison of the ecosystem, home screen and energy profile](../../assets/projects/ava/AVA-iteration_pairs.jpg)
+![Two before-and-after pairs from the pilot: the cost forecast turns from a nine-hour clock dial into a scrollable tariff chart, and the recommendation screen drops its voice input for a home screen with saving widgets](../../assets/projects/ava/AVA-iteration_pairs.jpg)
 _What the pilot changed. The clock was the clearest failure and the easiest fix_
 
 ## The turning point
@@ -67,10 +67,9 @@ During research, I read [Strengers' critique of the "Resource Man"](https://dl.a
 
 ## Stage 3: eight households
 
-The main study went to eight solar households in Austria and Germany, recruited for a spread of gender, age and household size. Instead of demonstrating features, I showed a five-minute narrative called _One Day with AVA_, tailored to each participant with their own name and car: they forget to plug in the vehicle and AVA notices, the next morning it suggests taking the bike so the car can charge on solar. Then a family member spontaneously has to take the car and the plan has to be rearranged.
-I transcribed the interviews and analyzed them with an affinity diagram, alternating between immersion and deliberate distance to avoid sorting fatigue.
+The main study involved eight solar households in Austria and Germany, recruited for a range of gender, age and household size. For the interview, I showcased a narrative called One Day with AVA which got tailored to each participant. Transcription followed and the output was analyzed with the affinity digram method.
 
-![Affinity diagram with over 1,200 notes clustered into codes, categories and themes](../../assets/projects/ava/AVA-affinity_diagram.jpg)
+![Affinity board with hundreds of sticky notes grouped under headings such as UX/UI design, usage, transparency and changes, with one cluster magnified to show the participant quotes it holds](../../assets/projects/ava/AVA-affinity_diagram.jpg)
 _Over 1,200 notes sorted into 41 categories, then narrowed to five themes_
 
 ## What the households said

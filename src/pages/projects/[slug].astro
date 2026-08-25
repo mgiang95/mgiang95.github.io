@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Badge from "../../components/Badge.astro";
 import Gallery from "../../components/Gallery.astro";
+import AiDisclaimer from "../../components/AiDisclaimer.astro";
 
 export async function getStaticPaths() {
   // Every project gets a page — since the draft pass, the smaller entries
@@ -30,6 +31,7 @@ const {
   achievements,
   foreword,
   related,
+  aiAssisted,
 } = entry.data;
 const { Content } = await render(entry);
 const relatedEntry = related ? await getEntry(related) : undefined;
@@ -132,6 +134,8 @@ const relatedEntry = related ? await getEntry(related) : undefined;
       )
     }
 
+    {aiAssisted && <AiDisclaimer kind="project" />}
+
     <nav class="case__footer-nav" aria-label="Case study navigation">
       <a href="/#work">← All projects</a>
       {
@@ -162,13 +166,16 @@ const relatedEntry = related ? await getEntry(related) : undefined;
     align-content: start;
   }
 
-  .case > * {
+  /* :global(*), not a scoped *: a component root (AiDisclaimer) renders with
+     its own scope id, not this page's, so a scoped child selector would skip
+     it and auto-place it into the left gutter. */
+  .case > :global(*) {
     grid-column: 2;
   }
 
-  /* Matched through `.case >` rather than on the class alone: Astro scopes a
-     bare `*` into an attribute selector, which makes the rule above weigh
-     (0,3,0) — heavier than a plain `.case__hero` (0,2,0) would. Naming the
+  /* Matched through `.case >` rather than on the class alone: the scoped
+     class alone weighs (0,2,0), the same as the rule above once Astro has
+     added its attribute — a tie the source order would decide. Naming the
      parent puts these at (0,4,0), so the breakout wins on structure instead
      of on !important. */
   .case > .case__hero,

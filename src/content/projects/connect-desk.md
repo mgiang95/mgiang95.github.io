@@ -6,8 +6,7 @@ description: >-
   made the software modular, so customers enable only the functions they need.
 summary: >-
   connect:desk analyses forklift data used by small warehouses
-  to international companies. This one-size-fits-all approach had bloated the software. Our design team made it
-  modular, modernized the UI and evolved the component library underneath.
+  to international companies. This one-size-fits-all approach had bloated the software. Our design team separated the applications into moduls, redesigned the UI and maintained the component library underneath.
 period: 2018 – 2020
 role: Interaction Designer
 client: Linde Material Handling GmbH
@@ -33,7 +32,7 @@ managing and analyzing data from connected vehicles. This enables
 features like accident detection, usage data and further detailed reports on
 vehicle performance.
 
-![connect:desk dashboard](../../assets/projects/connect_desk/connect_desk-dashboard.jpg)
+![The connect:desk dashboard in Linde red and grey: vehicle messages, a shock counter, fleet age as a donut chart, total usage hours and a panel of quick links](../../assets/projects/connect_desk/connect_desk-dashboard.jpg)
 _connect:desk provides an overview in managing and analyzing data from connected industrial trucks with features such as the dashboard_
 
 ## Challenges and contribution
@@ -56,29 +55,19 @@ Our design team tackled this by:
 - Updating the UI
 - Evolving and optimizing the design system
 
-![A screen of connect:desk with many options for the warehouse vehicle.](../../assets/projects/connect_desk/connect_desk-feature_bloat.jpg)
+![The administration screen stacks six top-level tabs, two sub-tabs below them, three setting groups in one panel, a six-step breadcrumb and a wide table underneath](../../assets/projects/connect_desk/connect_desk-feature_bloat.jpg)
 _Feature bloat led to a cluttered UI, causing issues due to insufficient space for new features and reports_
 
 ## Modularizing the software
 
-As the software evolved, modularization became a key feature, enabling users
-to pick specific functions based on their individual needs. This approach
-improved usability by reducing UI clutter and tailoring the platform to
-client-specific requirements.
-
-Implementing modularization required careful planning to map out
-cross-dependencies, ensuring that changes in one module did not negatively
-affect others. Users could manage these modules through their account
-settings, but since this was also a process with sensitive dependencies,
-access was restricted by an additional permission system to prevent
-unauthorized adjustments.
+The software grew bigger and modularization became an essential feature for users to tailor the interface according to their needs. We addressed this challenge first by mapping out cross-dependecies of features and highlighting side-effects of deactivating features through their account settings. This was also a process with sensitive dependencies where access was restricted and this was solved by an additional permission system to prevent unauthorized adjustments.
 
 THis approach also involved close collaboration with the
 development team. It was crucial to update the component library regularly and
 maintain system stability across the platform, ensuring that new or modified
 features integrated seamlessly with existing ones.
 
-![Modularization](../../assets/projects/connect_desk/connect_desk-modules.jpg)
+![The same administration screen with its modular parts numbered — zone control, crash detection, pre-op check, usage rules and assignment — each switchable in the account settings behind a separate permission](../../assets/projects/connect_desk/connect_desk-modules.jpg)
 _Modularization enabled toggling features, ensuring usability and stability through careful dependency and permissions mapping_
 
 ## Introducing zone control
@@ -105,7 +94,7 @@ an additional control layer prevents modifications by accident. Our focus with
 this concept was on balancing flexibility with reliability, making sure the UI
 was both intuitive and secure for various user needs.
 
-![Zone control](../../assets/projects/connect_desk/connect_desk-zones.jpg)
+![The zone editor over a warehouse floor plan: zone markers listed by MAC address, geo-fences drawn as overlapping radii on the plan, and a mask for mounting height and radius that has to be saved before it applies](../../assets/projects/connect_desk/connect_desk-zones.jpg)
 _The feature required new UI elements, such as draggable radii for adjusting zone sizes and map navigation tools_
 
 ## Modernizing UI and component library
@@ -115,10 +104,7 @@ originally released in 2012 when skeuomorphism was still broadly represented.
 With stacking features and newly introduced UI elements, we faced performance
 issues, especially for clients managing larger fleets.
 
-We explored several design variants, from minimal tweaks to more radical
-facelifts. Ultimately, we chose a minimal approach, retaining the existing
-information architecture and focusing on interchangeable icons and subtle
-color adjustments, especially given the constraints of JavaFX. Key UI elements
+Our exploration involved several design variants from smaller adjustments to more radical redesigns. In the end, we chose an approach where we retained the existing information architecture and focused on changing assets, subtle color adjustmenets. Also the technical limitations of JavaFX were considered for future design feature updates. Key UI elements
 like buttons, input fields, and the app frame were updated, leading to faster loading times, particularly through modularization.
 
 Removing skeuomorphism and transitioning to a cleaner, more modern design
@@ -127,7 +113,7 @@ required us to adjust the component library which followed
 During the process, we streamlined naming conventions,
 which were aligned with the mental models of the development team, ensuring consistency in the final components.
 
-![Isometric view](../../assets/projects/connect_desk/connect_desk-isometric.jpg)
+![Four connect:desk screens after the facelift, stacked in an isometric row: a shock scatter plot, an availability bar chart, a zone donut chart and the dashboard](../../assets/projects/connect_desk/connect_desk-isometric.jpg)
 _The facelift removed skeuomorphic patterns and transitioned to a cleaner, more modern design_
 
 ## Outcome
@@ -144,9 +130,7 @@ feature could be built from existing parts instead of new ones.
 
 ## Lessons learned
 
-Being part of a skilled design team with well-established processes allowed me
-to learn collaboration in a multidisciplinary team. Over time, we developed best practices, which were made easier
-through methods like Photoshop scripts. The experience highlighted the
+Working along with a competent design team with refined processes allowed me to learn multidisciplinary collaboration. Throughout the project and spanning over across design teams, we developed our best practices and shared insights. The experience highlighted the
 importance of collaboration and keeping a flexible design system, grounded in
 Brad Frost's Atomic Design paradigm, to manage scalability and changes during the
 product life cycle.
