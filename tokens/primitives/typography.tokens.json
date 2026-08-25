@@ -40,7 +40,7 @@
         "$type": "dimension"
       },
       "200": {
-        "$value": "0.875rem",
+        "$value": "clamp(0.875rem, 0.823rem + 0.221vw, 1rem)",
         "$type": "dimension"
       },
       "300": {
@@ -71,7 +71,7 @@
         "$value": "clamp(2.75rem, 2.03rem + 3.09vw, 4.5rem)",
         "$type": "dimension"
       },
-      "$description": "Type scale with large contrasts between steps (Swiss typography). Steps 300-400 and 700-900 are fluid: clamp() interpolates between ~375px and ~1280px viewports; the rem term keeps browser zoom working (WCAG 1.4.4), and rem bounds keep the caps zoomable too. Reading sizes ramp gently (300: 16px to 18px, 400: 18px to 20px) — 16px stays the floor on narrow screens where larger type costs line length; labels and code (100-200) stay static."
+      "$description": "Type scale with large contrasts between steps (Swiss typography). Steps 200-400 and 700-900 are fluid: clamp() interpolates between ~375px and ~1280px viewports; the rem term keeps browser zoom working (WCAG 1.4.4), and rem bounds keep the caps zoomable too. Reading sizes ramp gently (300: 16px to 18px, 400: 18px to 20px) — 16px stays the floor on narrow screens where larger type costs line length. Step 200 (labels, captions, code: 14px to 16px) carries the SAME 0.221vw slope as step 300, so the label sits one constant step below the body text at every width. Static, it did not: at 1280px a 14px label against 18px body had drifted to a ratio of 0.78 and read as fine print. Step 100 stays static — nothing below label size should grow."
     },
     "weight": {
       "regular": {

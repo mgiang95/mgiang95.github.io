@@ -74,6 +74,11 @@
         "$value": "{space.7}",
         "$type": "dimension"
       }
+    },
+    "gutter": {
+      "$value": "{space.10}",
+      "$type": "dimension",
+      "$description": "Horizontal separation between the columns of a layout grid. One order above the inline scale, which spaces siblings inside a group: a gutter has to read as a division between columns, not as a word space."
     }
   }
 }
