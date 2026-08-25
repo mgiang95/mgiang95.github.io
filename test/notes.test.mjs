@@ -4,7 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readingTime, formatDate } from "../src/lib/notes.ts";
+import { readingTime, formatDate, isPublished } from "../src/lib/notes.ts";
 
 test("readingTime: rounds ~200 wpm and never returns below 1", () => {
   assert.equal(readingTime(""), 1);
@@ -19,4 +19,15 @@ test("readingTime: ignores extra whitespace between words", () => {
 
 test("formatDate: renders a stable en-US medium date", () => {
   assert.equal(formatDate(new Date("2026-07-08T00:00:00Z")), "Jul 8, 2026");
+});
+
+test("isPublished: keeps published entries, drops drafts from the build", () => {
+  assert.equal(isPublished({}), true);
+  assert.equal(isPublished({ draft: false }), true);
+  assert.equal(isPublished({ draft: true }), false);
+});
+
+test("isPublished: drafts stay visible while developing", () => {
+  assert.equal(isPublished({ draft: true }, true), true);
+  assert.equal(isPublished({ draft: false }, true), true);
 });

@@ -23,3 +23,18 @@ export function formatDate(date: Date): string {
     year: "numeric",
   });
 }
+
+/**
+ * Publication filter for notes. A `draft: true` entry stays in the repo and
+ * gets pushed with everything else, but never reaches the built site: the
+ * index skips it and no page is generated for it, so there is no URL to find.
+ *
+ * During `astro dev` drafts do render, so unfinished text can be proofread in
+ * its final layout. `isDev` is passed in rather than read from
+ * `import.meta.env` here to keep the rule testable outside a Vite context —
+ * callers hand over `import.meta.env.DEV`, which is false in every production
+ * build, the GitHub Pages deploy included.
+ */
+export function isPublished(data: { draft?: boolean }, isDev = false): boolean {
+  return !data.draft || isDev;
+}
