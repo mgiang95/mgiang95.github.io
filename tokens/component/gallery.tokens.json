@@ -1,6 +1,6 @@
 {
   "gallery": {
-    "$description": "Horizontal scroll-snap strip of captioned figures. Pure CSS scrolling — the deliberate accessible alternative to an auto-rotating carousel.",
+    "$description": "Horizontal scroll-snap strip of captioned figures. Pure CSS scrolling, the deliberate accessible alternative to an auto-rotating carousel.",
     "gap": {
       "$value": "{space.inline.md}",
       "$type": "dimension",

@@ -149,9 +149,11 @@ a:hover {
 /* Unordered lists carry a chevron instead of a bullet: the accent as a
    typographic mark. The item is a two-column grid so wrapped lines hang
    under the text, not under the chevron. Also applies to the achievements
-   box, which shares this list vocabulary. */
+   box and to the CV's highlight lists, which share this list vocabulary —
+   one place defines it, so the mark cannot drift between the pages. */
 .prose ul,
-.case__achievements ul {
+.case__achievements ul,
+.cv__highlights {
   /* The marker hangs in this padding; text starts at its inner edge. */
   padding-inline-start: var(--prose-marker-gap);
   display: grid;
@@ -165,7 +167,8 @@ a:hover {
    items with mixed children. As a list marker the browser also aligns it on
    the first baseline and hangs wrapped lines at the text edge for free. */
 .prose ul > li,
-.case__achievements ul > li {
+.case__achievements ul > li,
+.cv__highlights > li {
   /* The two no-break spaces are the gap. ::marker takes no margin or
      padding, so the only lever on the distance to the text is the width of
      the marker content, and ordinary spaces collapse there. Two of them
@@ -175,7 +178,8 @@ a:hover {
 }
 
 .prose ul > li::marker,
-.case__achievements ul > li::marker {
+.case__achievements ul > li::marker,
+.cv__highlights > li::marker {
   color: var(--prose-marker-color);
   /* The » is an x-height glyph — slightly larger and bold so the mark
      holds its own against the text without changing the vocabulary. */

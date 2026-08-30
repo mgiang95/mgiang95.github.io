@@ -310,7 +310,11 @@ const componentTabs = [
        so it does not read as the next block of text, and its heading drops a
        level below "Outcome". -->
   <div class="system__try">
-    <ThemePanel client:visible headingLevel="h3" />
+    <ThemePanel
+      client:visible
+      headingLevel="h3"
+      label="Theme panel, live instance"
+    />
   </div>
 
   <section class="system__section" aria-labelledby="tokens-heading">
@@ -533,7 +537,7 @@ const componentTabs = [
               bleed={false}
               headingLevel="h4"
               heading="The bookend of every page"
-              lead="Headline and lead are props, the contact row is not — that is what makes the ending recognisable instead of merely similar."
+              lead="Headline and lead are props, the contact row is not, and that is what makes the ending recognisable instead of merely similar."
             />
           </ComponentDoc>
         </div>
@@ -547,7 +551,7 @@ const componentTabs = [
             <AiDisclaimer kind="project" />
             <p class="system__note">
               Two wordings, both constants in the component: one for notes,
-              one for case studies. The kind is the only prop — the sentences
+              one for case studies. The kind is the only prop, so the sentences
               themselves are not authorable, so these are the exact texts
               every flagged entry carries.
             </p>
@@ -560,7 +564,11 @@ const componentTabs = [
             tokens={flattenTokens(themePanelTokens)}
           >
             {/* The doc entry itself is an h3, so the demo's heading is an h4. */}
-            <ThemePanel client:visible headingLevel="h4" />
+            <ThemePanel
+              client:visible
+              headingLevel="h4"
+              label="Theme panel, documentation example"
+            />
           </ComponentDoc>
         </div>
 
@@ -704,10 +712,10 @@ const componentTabs = [
       <pre class="system__audit-log" aria-label="Excerpt of the first audit run"><code>Design system audit: 11 violation(s)
 
 src/components/Badge.astro
-  ✘ [C4] var(--font-line-height-base) is a primitive —
+  ✘ [C4] var(--font-line-height-base) is a primitive:
          components consume component/semantic tokens only
 src/components/Button.astro
-  ✘ [C4] var(--font-weight-medium) is a primitive —
+  ✘ [C4] var(--font-weight-medium) is a primitive:
          components consume component/semantic tokens only
 …</code></pre>
       <p>
@@ -778,7 +786,7 @@ src/components/Button.astro
   <div class="prose system__case">
     <h2>Where this stands</h2>
     <p>
-      Now this is a lot of mechanisms for one portfolio. Three token tiers, a contrast
+      Now those are a lot of mechanisms for one portfolio. Three token tiers, a contrast
       proof across all 360 hues, an auditor that fails the build, metadata that
       feeds the docs and the tooling alike. Just to power a single site is pretty much an engineering overkill. But it is a good playground to explore the ideas and see how they work in practice.
     </p>

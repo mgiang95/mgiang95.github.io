@@ -27,9 +27,22 @@ const projects = defineCollection({
        * `description` when unset.
        */
       summary: z.string().optional(),
+      /**
+       * Shorter title for the <title> tag only. The visible heading keeps the
+       * full, narrative title; this exists because `{title} | Michael Giang`
+       * has to survive a search result listing, which cuts around 60
+       * characters. Omit it whenever the real title already fits.
+       */
+      seoTitle: z.string().optional(),
       period: z.string(),
       role: z.string(),
       client: z.string().optional(),
+      /**
+       * Carrier of the engagement when the client was not the employer —
+       * consultancy mandates, agency work. Rendered as a quiet second line
+       * under the client name, so `externalUrl` keeps linking the client alone.
+       */
+      clientVia: z.string().optional(),
       externalUrl: z.string().url().optional(),
       keywords: z.array(z.string()),
       heroImage: image().optional(),
@@ -83,6 +96,23 @@ const timeline = defineCollection({
     facts: z.array(z.string()).default([]),
     // Markdown strings; may contain internal links to /projects/[slug]
     highlights: z.array(z.string()),
+    /**
+     * Client engagements inside one employment. A consultancy posting is one
+     * job and several mandates, and flattening them into `highlights` loses
+     * both the client and the period — the reader cannot tell which project
+     * ran when. The entry's own `highlights` stay for the work done for the
+     * employer itself.
+     */
+    mandates: z
+      .array(
+        z.object({
+          client: z.string(),
+          dateStart: z.date(),
+          dateEnd: z.date().nullable().default(null),
+          highlights: z.array(z.string()).default([]),
+        }),
+      )
+      .default([]),
   }),
 });
 
@@ -106,6 +136,13 @@ const notes = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
+      /**
+       * Shorter title for the <title> tag only. The visible heading keeps the
+       * full, narrative title; this exists because `{title} | Michael Giang`
+       * has to survive a search result listing, which cuts around 60
+       * characters. Omit it whenever the real title already fits.
+       */
+      seoTitle: z.string().optional(),
       date: z.coerce.date(),
       draft: z.boolean().default(false),
       /**

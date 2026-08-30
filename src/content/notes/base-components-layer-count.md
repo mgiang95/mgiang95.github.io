@@ -23,6 +23,10 @@ swapping properties to ensure consistency.
 
 The problem, however, is what each instance contains.
 
+I had run into the same trade-off years earlier, on
+[a student project where I built a component library from scratch](/projects/cookflow).
+There it only cost me exploration time. In a production file it cost performance.
+
 ## Hidden layers are still layers
 
 A base component holds the layers of everything inside the variants. If a field

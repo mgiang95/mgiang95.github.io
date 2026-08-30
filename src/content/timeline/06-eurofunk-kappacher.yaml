@@ -1,0 +1,17 @@
+version: "3.0"
+order: 6
+type: work
+title: UX Designer (industry project)
+institution: eurofunk Kappacher GmbH
+location: Salzburg, AT
+country: aut
+dateStart: 2021-10-01
+dateEnd: 2022-02-28
+facts: []
+highlights:
+  - >-
+    Conducted user research with the Salzburg fire brigade and the Austrian
+    Red Cross.
+  - >-
+    Turned the findings into user requirements and
+    [a prototype for the vehicle dashboard](/projects/eurofunk-kappacher).

@@ -28,7 +28,12 @@ const tokenCount = new Set(
 ).size;
 
 interface Props {
-  /** Page title, appended with the site name. */
+  /**
+   * Page title, joined with the site name as `{title} | Michael Giang`.
+   * The suffix takes 16 characters, so pass at most ~44 to stay inside the
+   * ~60 a search result shows. Entries whose own title is longer than that
+   * carry a `seoTitle` in their frontmatter and pass it here instead.
+   */
   title: string;
   /** Meta description for search engines and previews. */
   description: string;
@@ -55,7 +60,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} Portfolio Michael Giang</title>
+    <title>{title} | Michael Giang</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <!--
@@ -93,7 +98,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
     <header class="site-bar">
-      <a href="/" class="site-bar__monogram" aria-label="Michael Giang — home">
+      <a href="/" class="site-bar__monogram" aria-label="Michael Giang, home">
         <!-- Decorative: the link around them carries the accessible name.
              Eager, because the bar sits above the fold on every page. -->
         <Image
@@ -181,8 +186,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
             + React + Lit
           </p>
           <p class="site-footer__authorship">
-            Built with Claude with guardrails I wrote.{" "}
-            <a href="/system#ai-heading">Explore how this site is built</a>
+            Site built with Claude with guardrails I wrote.{" "}
+            <a href="/system#ai-heading">Explore how this was built</a>
           </p>
         </div>
         <p class="site-footer__links">
@@ -433,6 +438,30 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     padding: var(--space-stack-xl) var(--space-inset-lg);
   }
 
+  /* Print: the shell is navigation, and paper has none. Lives here rather
+     than in the printing page, because these rules have to outrank the
+     scoped ones above — which only a rule inside this component can. */
+  @media print {
+    .site-bar,
+    .site-footer,
+    .theme-popover {
+      display: none;
+    }
+
+    .site-main {
+      max-width: none;
+      padding: 0;
+    }
+
+    body {
+      background: var(--color-neutral-0);
+      /* The screen clips the x axis so full-bleed sections cannot open a
+         scrollbar. On paper that same clip would cut a bleeding field off
+         at the page margin. */
+      overflow: visible;
+    }
+  }
+
   /* The poster's ramp returns as the site's closing edge — it follows the
      hue like everything else. */
   .site-footer__ramp {
@@ -458,7 +487,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   .site-footer__colophon {
     display: grid;
     gap: var(--space-stack-xs);
-    max-inline-size: 52ch;
+    max-inline-size: 60ch;
   }
 
   .site-footer__links {

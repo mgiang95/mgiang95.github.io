@@ -1,0 +1,84 @@
+{
+  "space": {
+    "$description": "Print density: the spacing scale of a printed sheet, one step below tight. Screen rhythm is calibrated for scrolling — on paper the same air turns into blank sheets, and the reader's chosen density has nothing to do with the document they print. Emitted inside @media print, so it applies wherever the site is printed and overrides the density attribute rather than reacting to it.",
+    "inset": {
+      "xs": {
+        "$value": "{space.1}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "{space.4}",
+        "$type": "dimension"
+      }
+    },
+    "stack": {
+      "xs": {
+        "$value": "{space.1}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{space.4}",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "{space.5}",
+        "$type": "dimension"
+      },
+      "xxl": {
+        "$value": "{space.6}",
+        "$type": "dimension"
+      }
+    },
+    "inline": {
+      "xs": {
+        "$value": "{space.1}",
+        "$type": "dimension"
+      },
+      "sm": {
+        "$value": "{space.1}",
+        "$type": "dimension"
+      },
+      "md": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      },
+      "xxl": {
+        "$value": "{space.4}",
+        "$type": "dimension"
+      }
+    },
+    "gutter": {
+      "$value": "{space.7}",
+      "$type": "dimension",
+      "$description": "Wider than the rest of the print scale is tight: the rail and the stations are two readings, and at the inline step they read as one indented block."
+    }
+  }
+}

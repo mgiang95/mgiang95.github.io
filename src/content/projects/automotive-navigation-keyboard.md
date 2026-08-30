@@ -7,6 +7,7 @@ description: >-
 period: "2017"
 role: Front End Developer (Working student)
 client: Car manufacturer
+clientVia: stellar design und engineering GmbH
 keywords:
   - Web Development
   - Prototyping

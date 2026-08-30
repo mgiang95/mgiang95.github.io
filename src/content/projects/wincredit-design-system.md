@@ -1,5 +1,6 @@
 ---
 title: Migrating the Component Library from Adobe XD to Figma
+seoTitle: "Component library: Adobe XD to Figma"
 subtitle: A scalable design system for WinCredit 3 and three sibling products
 description: >-
   As part of the WinCredit 3 project, I migrated the component library from
@@ -8,18 +9,22 @@ description: >-
 period: 2024 – 2025
 role: UX Designer
 client: Finnofleet Schweiz AG
+clientVia: HIS Engineering AG
 externalUrl: https://finnofleet.ch/ch-de/loesungen/lendaro/
 related: wincredit-ux-patterns
 keywords:
   - Design System
   - Component Migration
   - Figma
+foreword: >-
+  This project is under NDA. The entry shows exemplary graphics and stays at the level of interaction mechanics.
 heroImage: ../../assets/projects/BNI_DS/BNI_DS-hero.jpg
 featured: true
 order: 1
 achievements:
-  - A fully production-ready design system used across multiple products
-  - Improved consistency, scalability and flexibility of the design system
+  - Production-ready design system for four products on one core library, around 50 components
+  - Up to 44% fewer layers in form fields after removing the base components underneath them
+  - Onboarded up to 15 people onto Figma across development, analysis and product, plus component usage guides for three designers
   - Design processes such as deprecation mode, starter kits, basic variables introduction
 aiAssisted: true
 ---
@@ -47,15 +52,7 @@ Although an initial cost-benefit analysis suggested that migrating to Figma migh
 ![Four feature cards on a column grid, two of them sitting off the grid by 10 and 26 pixels](../../assets/projects/BNI_DS/BNI_DS-layout_inconsistencies.jpg)
 _Growing design requirements contributed to some inconsistencies_
 
-## My responsibilities
-
-- Conduct a visual audit
-- Component library migration
-- Standardized design library for cross-project consistency
-- Continuous optimization of components and screen design process
-- Stakeholder education through brown-bag sessions
-
-## Conduct a visual audit
+## The visual audit
 
 To maintain design integrity, I conducted a visual audit of the existing
 assets and components to gain an understanding of the environment. The beginning involved
@@ -65,7 +62,7 @@ Also, visual qualities of the elements, such as color,
 typography, and spacing were investigated for inconsistencies and making
 necessary adjustments to bring them up to standard.
 
-![Audit grid of six components — button, field, checkbox, table, modal and tabs — with the deviating versions marked in red above the corrected ones labelled radius, spacing, state, divider, colour and type size](../../assets/projects/BNI_DS/BNI_DS-audit.jpg)
+![Audit grid of six components (button, field, checkbox, table, modal and tabs) with the deviating versions marked in red above the corrected ones labelled radius, spacing, state, divider, colour and type size](../../assets/projects/BNI_DS/BNI_DS-audit.jpg)
 _The visual audit consisted of taking inventory of the actual implementation and comparing it with the design components_
 
 ## Component library migration
@@ -84,7 +81,7 @@ and separating loaded design files in feature epics.
 ![Two layer panels side by side: a deep stack of generically named and partly hidden groups in Adobe XD, next to a flat Figma button with named layers, three variants and a usage guide](../../assets/projects/BNI_DS/BNI_DS-component_migration.jpg)
 _Components were built from scratch adhering to specified QA standards_
 
-## Standardized design library for cross-project consistency
+## One library for four products
 
 Standards for design components and interaction patterns were defined in a library in collaboration with the design team. It follows
 [Brad Frost's atomic design paradigm](https://atomicdesign.bradfrost.com/chapter-2/) while reflecting the documentation structure of Bootstrap 5, which is the visual code base of the product family. Instead of atoms, molecules and
@@ -95,7 +92,7 @@ Buttons, form fields, tables, modals and navigation carried across all of the fo
 ![A core library split into components, layout, forms and content feeds four products; each product links the shared components and keeps its own domain file, so a change there can no longer ripple into the other three](../../assets/projects/BNI_DS/BNI_DS-file_hierarchy.jpg)
 _The hierarchy of the design files reflected the Bootstrap 5 documentation_
 
-## Continuous optimization of components and screen design process
+## Keeping the components and the workflow current
 
 As part of my responsibility, I continuously improved the components based on feedback from the design team. For example, I set conventions to leverage advanced design components such as instance swap properties (before Figma implemented them natively) and starter kits to streamline the workflow. This ensured that the components not only met the current project requirements, but were modular to implement in future applications.
 
@@ -109,7 +106,7 @@ _A deprecation process indicated and archived outdated components_
 
 ## Stakeholder education
 
-Finally, I held brown-bag sessions to onboard the design and development team. These sessions ensured that everyone involved could get familiar with Figma and navigate through the new design system in their
+Finally, I held brown-bag sessions to onboard the design and development team. Up to fifteen people took part: the developers, three business analysts, the product manager and the product owner, with a separate deep dive on component usage guides for the three designers. These sessions ensured that everyone involved could get familiar with Figma and navigate through the new design system in their
 respective roles. It also involved weekly open hours to improve component composition and monthly sessions to discuss further opportunities such as
 implementing variables or plugins.
 
@@ -121,11 +118,19 @@ _Brown-bag sessions helped to introduce how to navigate through the file structu
 My main challenge was to create an appropriate shared resource and understanding for all stakeholders, while ensuring that this design system was ready for production. Whilst I had experience of setting up Figma components
 from previous projects, in most cases the system was set up for mostly designers. Therefore, this project required attention to detail as well as collaboration between the different disciplines and the pace to finish deliverables.
 
-Another challenge was the performance of the components within Figma. Wwe had issues with loading times as all the designs were located in a few files. One option was to seperate the files into more cohevise pages, but as a sustainable solution, I also reworked the component files to reduce layer count.
+Another challenge was the performance of the components within Figma. We had issues with loading times, as all the designs were located in a few files. Separating them into more cohesive pages was one option, but the sustainable solution was to rework the component files themselves. The largest gain came from the form fields. Each of them was assembled from base components, which had been convenient to build with, but meant every field carried the whole nested stack with it. Rebuilding the fields without that layer reduced their layer count by up to 44 percent.
 
 ## Outcome
 
-The transition to Figma did not only improved the scalability of the design system but also streamlined collaboration among the product team.
+Neither user research nor product KPIs were accessible to us in the design team. What we could
+observe was the system side and the feedback from the people building on it.
+
+Our component library shipped with around 50 components, from Bootstrap defaults to
+product-specific patterns, reused across four products instead of maintained
+per product. The designers reported that the starter kits took most of the work
+out of building tables, and that one central library instead of four made
+maintenance tractable. From the development side, the feedback was that having
+every component documented with all its states made the specifications readable.
 
 ## Lessons learned
 

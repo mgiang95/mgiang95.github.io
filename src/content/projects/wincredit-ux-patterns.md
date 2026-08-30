@@ -1,5 +1,6 @@
 ---
 title: Redesign and UX patterns for the new Software Generation
+seoTitle: "UX patterns for a B2B credit platform"
 subtitle: Guided workflows for WinCredit 3, a B2B credit tool
 description: >-
   Within a cross-functional team I redesigned core features and established UX
@@ -8,19 +9,23 @@ description: >-
 period: 2024 – 2025
 role: UX Designer
 client: Finnofleet Schweiz AG
+clientVia: HIS Engineering AG
 externalUrl: https://finnofleet.ch/ch-de/loesungen/lendaro/
 related: wincredit-design-system
 keywords:
   - UX Patterns
   - Redesign
   - User Journey Mapping
+foreword: >-
+  This project is under NDA. The entry shows exemplary graphics and stays at the level of interaction mechanics.
 heroImage: ../../assets/projects/BNI_redesign/BNI_redesign-hero.jpg
 featured: true
 order: 2
 achievements:
-  - Conceptualized solutions balancing functionality and usability
-  - Improved workflows with clear interactions and error prevention
-  - Streamlined collaboration with fewer design iterations
+  - Modal-based editing mode that shows the consequences of a change before it is logged on the database
+  - Dashboard scoped against feature bloat, with progress feedback for data synced from multiple databases
+  - Journey map of the credit extension case across the business applications
+  - UX patterns carried into the application through component review with the development team
 aiAssisted: true
 ---
 
@@ -53,15 +58,7 @@ software.
 ![Credit line screen in WinCredit 2 with a dozen unstructured input fields, two date fields filled in different formats, a free-text notepad, and no summary before saving](../../assets/projects/BNI_redesign/BNI_redesign-unrestricted_input.jpg)
 _Input masks were unrestrictive, which led to inconsistencies and confusion among users_
 
-## My responsibilities
-
-- Redesign core features to improve usability
-- Collaborate with business analysts and developers to ensure feasibility
-- Conduct user journey mapping to simplify complex processes
-- Facilitate feedback loops between UX and developers
-- Hold brown-bag sessions to train stakeholders on design principles
-
-## Redesign core functionalities to improve usability
+## Guided workflows for core functions
 
 The flexibility of the legacy software often led to errors and required very
 specific inputs. Our goal was therefore to create guiding workflows without
@@ -75,10 +72,10 @@ were aware of the impact of their actions. Not only did the redesign simplify
 the core functionality, but also maintained the customizability required for
 different clients, such as the complexity of a notepad field.
 
-![A modal titled Edit credit line over the dimmed WinCredit 3 screen: limit and date fields on the left, toggles on the right showing the effects of the change — recalculate interest, notify the branch, reset the rating — and a confirm button that writes to the database](../../assets/projects/BNI_redesign/BNI_redesign-editing_mode.jpg)
+![A modal titled Edit credit line over the dimmed WinCredit 3 screen: limit and date fields on the left, toggles on the right showing the effects of the change (recalculate interest, notify the branch, reset the rating), and a confirm button that writes to the database](../../assets/projects/BNI_redesign/BNI_redesign-editing_mode.jpg)
 _Modal-based editing masks ensured that users were aware of the impact of their actions_
 
-## Dashboard development
+## The dashboard
 
 Another main task involved the development of a dashboard. Initially, the
 requirements contained a wide range of features that, from a UX perspective,
@@ -120,7 +117,7 @@ the overall efficiency of the process.
 ![Journey map across two applications: sales find the dossier and request a change in WinCredit, back office checks the terms in core banking where fixed-term data cannot be mutated and releases the change for verification, with data pulled from a core banking, limit and rating database](../../assets/projects/BNI_redesign/BNI_redesign-journey_map.jpg)
 _The user journey map compressed the entire use case to question elements in the requirement list_
 
-## Collaboration with development team
+## Collaboration with development and analysis
 
 I worked closely with the dev team to ensure that design concepts were
 technically feasible. An
@@ -131,9 +128,10 @@ concepts of progress feedback (such as a "last updated" timestamp), or a
 manual refresh option with status indicators to give users control within the
 technical constraints.
 
-These challenges were addressed through open communication with the
-development team, ensuring both the technical and usability aspects were
-optimized.
+The same loop ran with the business analysts, who held the domain knowledge
+about credit processes that neither design nor development had. Brown-bag
+sessions carried the principles back the other way, so the patterns we agreed on
+were understood by everyone who had to build or specify against them.
 
 ![Three databases feed one dashboard widget, one of them delayed by six minutes; the widget answers with a last-updated timestamp, a manual refresh button and a status dot per row that marks the delayed source](../../assets/projects/BNI_redesign/BNI_redesign-sync_feedback.jpg)
 _Data-sync issues were addressed by methods like timestamps and a manual refresh_
@@ -151,10 +149,14 @@ the development team to discuss technical feasibility. This
 proactive approach prevented issues and reduced friction as the project
 progressed.
 
-![Four states of a submit button — default, hover, focus and disabled — next to its SCSS, with the missing focus ring marked on the focus state](../../assets/projects/BNI_redesign/BNI_redesign-component_review.jpg)
+![Four states of a submit button (default, hover, focus and disabled) next to its SCSS, with the missing focus ring marked on the focus state](../../assets/projects/BNI_redesign/BNI_redesign-component_review.jpg)
 _As UX team, we supported the development team with component construction_
 
 ## Outcome
+
+Neither user research nor product KPIs were accessible to us in the design team. What we could establish was the
+review process: every pattern went through component review with the development
+team before it shipped.
 
 In the end, our team streamlined the collaboration process,
 improving it with each sprint. Our redesigns of the dashboard and core
@@ -169,7 +171,7 @@ user-friendly, scalable, and adaptable to future developments. We achieved this 
 
 ## Shoutout
 
-Thanks to Rafael and Sonja, I got the opportunity to work on
+Thanks to Sonja and Rafael, I got the opportunity to work on
 this project. Their high-level UX design approach was impressive and something
 I aim to apply in future projects. Lastly, I appreciate the development team,
 especially Damian, for their technical explanations on the context.

@@ -7,6 +7,7 @@ import Accordion from "../components/Accordion.astro";
 import Outro from "../components/Outro.astro";
 import Reel from "../components/Reel.astro";
 import { inlineMarkdown } from "../lib/inline-md";
+import { formatPeriod, formatMonth } from "../lib/timeline";
 import reel from "../data/reel.json";
 
 const intro = await getEntry("about", "intro");
@@ -20,7 +21,7 @@ const timeline = (await getCollection("timeline")).sort(
 // Highlights shown before the fold of a timeline entry. Anything beyond goes
 // behind a disclosure, so a long posting cannot outweigh a short one when the
 // timeline is scanned. Entries at or below this count show no toggle at all.
-const HIGHLIGHT_PREVIEW = 2;
+const HIGHLIGHT_PREVIEW = 3;
 
 const certifications = (await getCollection("certifications")).sort((a, b) =>
   b.data.date.localeCompare(a.data.date),
@@ -84,32 +85,11 @@ const axisTemplate = steps
     return `${Math.max(1, next - Number(step.year))}fr`;
   })
   .join(" ");
-
-/** "2022-09" -> "Sep 2022" for display. */
-function formatDate(date: string): string {
-  const [year, month] = date.split("-").map(Number);
-  return new Date(year, month - 1).toLocaleString("en", {
-    month: "short",
-    year: "numeric",
-  });
-}
-
-// UTC: yaml dates parse as UTC midnight, so a time zone west of UTC would
-// otherwise pull the first of a month back into the previous one.
-function formatPeriod(start: Date, end: Date | null): string {
-  const fmt = (d: Date) =>
-    d.toLocaleString("en", {
-      timeZone: "UTC",
-      month: "short",
-      year: "numeric",
-    });
-  return end ? `${fmt(start)} – ${fmt(end)}` : `since ${fmt(start)}`;
-}
 ---
 
 <BaseLayout
   title="About"
-  description={`About ${intro.data.name} — Design System Engineer and UX Designer in Zurich`}
+  description={`About ${intro.data.name}, Design System Engineer and UX Designer in Zurich`}
 >
   <section class="about__intro">
     <div class="about__bio">
@@ -240,10 +220,41 @@ function formatPeriod(start: Date, end: Date | null): string {
                 )}
               </div>
             )}
+            {/* Client engagements inside one employment: named and dated, so
+                a consultancy posting does not read as one undated block. */}
+            {entry.data.mandates.map((mandate) => (
+              <div class="about__mandate">
+                <p class="about__mandate-client">
+                  <span class="about__mandate-label">Client mandate at</span>
+                  {mandate.client}
+                  <span class="about__mandate-period">
+                    {formatPeriod(mandate.dateStart, mandate.dateEnd)}
+                  </span>
+                </p>
+                <div class="about__highlights prose prose--compact">
+                  <ul>
+                    {mandate.highlights.map((highlight) => (
+                      <li>
+                        <span set:html={inlineMarkdown(highlight)} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
           </TimelineItem>
         ))
       }
     </ul>
+    {
+      /* Placed after the stations, not in the page head: whoever has read
+         this far is the one who wants the document. Same content, generated
+         from the same collection — the link says so rather than implying a
+         second, fuller version exists. */
+    }
+    <p class="about__cv-link">
+      <a href="/cv">Get the CV in a printable format</a>
+    </p>
   </section>
 
   <section class="about__certs" aria-labelledby="certs-heading">
@@ -285,7 +296,7 @@ function formatPeriod(start: Date, end: Date | null): string {
           {
             certifications.map(({ data }) => (
               <tr class={`about__certs-row about__certs-row--${data.type}`}>
-                <td class="about__certs-date">{formatDate(data.date)}</td>
+                <td class="about__certs-date">{formatMonth(data.date)}</td>
                 <td class="about__certs-type">{data.type}</td>
                 <td>
                   <p class="about__certs-title">
@@ -351,6 +362,38 @@ function formatPeriod(start: Date, end: Date | null): string {
     }
   }
 
+  .about__mandate {
+    margin-block-start: var(--space-stack-md);
+  }
+
+  .about__mandate-client {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-inline-md);
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    letter-spacing: var(--typography-label-letter-spacing);
+    color: var(--color-text-muted);
+  }
+
+  .about__mandate-label {
+    color: var(--color-text-muted);
+  }
+
+  .about__mandate-period {
+    font-weight: var(--font-weight-regular);
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--color-text-muted);
+  }
+
+  .about__cv-link {
+    margin-block-start: var(--space-stack-lg);
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+  }
+
   /* Section break, not block rhythm: at stack-xl a new heading read as the
      next paragraph of the section above it. */
   .about__values,
@@ -376,7 +419,7 @@ function formatPeriod(start: Date, end: Date | null): string {
     display: grid;
     /* Loose between statements, tight inside one. That contrast is what
        makes the whitespace read as intentional. */
-    gap: var(--space-stack-xl);
+    gap: var(--space-stack-md);
   }
 
   .about__value {

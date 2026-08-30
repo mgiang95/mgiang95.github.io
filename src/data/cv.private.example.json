@@ -1,0 +1,13 @@
+{
+  "address": ["Street 1", "8000 Zurich"],
+  "phone": "+41 00 000 00 00",
+  "references": [
+    {
+      "name": "Full Name",
+      "role": "Role · Company",
+      "email": "name@company.com",
+      "phone": "+41 00 000 00 00",
+      "misc": "How this person knows the work"
+    }
+  ]
+}

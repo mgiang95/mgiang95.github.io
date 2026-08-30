@@ -1,0 +1,13 @@
+version: "1.0"
+order: 10
+type: work
+title: Research assistant
+institution: TH Ulm
+location: Ulm, DE
+country: ger
+dateStart: 2015-10-01
+dateEnd: 2018-02-28
+facts: []
+highlights:
+  - >-
+    Designed and built websites for intercultural design workshops.

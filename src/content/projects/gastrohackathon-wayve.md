@@ -16,7 +16,6 @@ client: 2nd GastroHackathon
 externalUrl: https://www.fh-salzburg.ac.at/en/study/ct/human-computer-interaction-joint-master/projects/wayve-a-wearable-device-for-tourists
 keywords:
   - Interaction Design
-  - Concept Design
   - Physical Prototyping
 heroImage: ../../assets/projects/wayve/wayve-hero.jpg
 featured: false

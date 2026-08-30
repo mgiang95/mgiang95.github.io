@@ -34,6 +34,19 @@ interface Props {
    * demo, which is itself an h3. Ignored by the strip variant.
    */
   headingLevel?: "h2" | "h3" | "h4";
+  /**
+   * Accessible name of the whole control group. Several instances coexist on
+   * one page (nav popover, poster strip, two docs demos), and with the same
+   * name they are that many indistinguishable groups of "Color scheme" and
+   * "Density" in a screen reader's region and form listing. Give every
+   * instance beyond the primary one a name that says where it sits.
+   *
+   * It does not change the visible heading, which stays the short mark the
+   * design asks for. A non-default name is applied to the group itself
+   * (aria-label on the section, which wins over the heading reference), so
+   * only the listing reads it.
+   */
+  label?: string;
 }
 
 const DEFAULT_HUE = 220;
@@ -72,6 +85,7 @@ function readInitial<T>(read: () => T, fallback: T): T {
 export default function ThemePanel({
   variant = "panel",
   headingLevel = "h2",
+  label = "Theme",
 }: Props) {
   // Several instances can coexist (hero, nav popover, /system docs) — ids
   // and radio-group names must be unique per instance or the native radio
@@ -284,7 +298,11 @@ export default function ThemePanel({
   // contrast badge in the poster annotations.
   if (variant === "strip") {
     return (
-      <div className="theme-panel theme-panel--strip">
+      <div
+        className="theme-panel theme-panel--strip"
+        role="group"
+        aria-label={label}
+      >
         {schemeGroup}
         {densityGroup}
         {resetButton}
@@ -300,6 +318,7 @@ export default function ThemePanel({
     <section
       className="theme-panel"
       aria-labelledby={`theme-panel-heading-${uid}`}
+      {...(label === "Theme" ? {} : { "aria-label": label })}
     >
       <div className="theme-panel__head">
         <Heading
@@ -343,7 +362,7 @@ export default function ThemePanel({
         >
           {worst.ratio === Infinity ? "–" : `${worst.ratio.toFixed(2)}:1`}
         </span>{" "}
-        most critical pair ({worst.fg} on {worst.bg}, needs {worst.min}:1) —{" "}
+        most critical pair ({worst.fg} on {worst.bg}, needs {worst.min}:1),{" "}
         {passes ? "WCAG AA ✓" : "below AA"}
       </p>
     </section>

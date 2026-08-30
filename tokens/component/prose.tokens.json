@@ -5,7 +5,7 @@
       "color": {
         "$value": "{color.interactive.default}",
         "$type": "color",
-        "$description": "Chevron in front of list items — the accent as a typographic mark, not a decoration."
+        "$description": "Chevron in front of list items: the accent as a typographic mark, not a decoration."
       },
       "gap": {
         "$value": "{space.inline.xl}",

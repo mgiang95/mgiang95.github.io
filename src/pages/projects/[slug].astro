@@ -19,11 +19,13 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const {
   title,
+  seoTitle,
   subtitle,
   description,
   period,
   role,
   client,
+  clientVia,
   externalUrl,
   keywords,
   heroImage,
@@ -37,7 +39,7 @@ const { Content } = await render(entry);
 const relatedEntry = related ? await getEntry(related) : undefined;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={seoTitle ?? title} description={description}>
   <article class="case">
     {
       /* No annotations row here, unlike the other page headers: everything it
@@ -75,7 +77,12 @@ const relatedEntry = related ? await getEntry(related) : undefined;
         client && (
           <div class="case__fact">
             <dt>Client</dt>
-            <dd>{externalUrl ? <a href={externalUrl}>{client}</a> : client}</dd>
+            <dd>
+              {externalUrl ? <a href={externalUrl}>{client}</a> : client}
+              {clientVia && (
+                <span class="case__client-via">via {clientVia}</span>
+              )}
+            </dd>
           </div>
         )
       }
@@ -224,6 +231,11 @@ const relatedEntry = related ? await getEntry(related) : undefined;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    /* Each fact is as tall as its own content. Stretched to the row height
+       instead, their inner grid would distribute the surplus between label
+       and value, so the label of a one-line fact would drift away from it by
+       however many lines the tallest fact in the row happens to have. */
+    align-items: start;
     gap: var(--space-stack-sm) var(--space-inline-xxl);
     margin-block: var(--space-stack-lg);
     padding-block: var(--space-inset-md);
@@ -243,6 +255,22 @@ const relatedEntry = related ? await getEntry(related) : undefined;
 
   .case__fact dd {
     margin: 0;
+  }
+
+  /* Carrier of the engagement (employer behind a client mandate). Quiet
+     second line so the client name stays the one linked, scannable item.
+
+     The measure is what keeps the band justified: mono runs wide, and a long
+     carrier name would otherwise set the width of the whole Client fact,
+     push "Key areas" onto a second row and leave the three remaining facts
+     to share the full container width between them. Capped, the line wraps
+     under the client name and the fact stays as wide as the name itself. */
+  .case__client-via {
+    display: block;
+    max-inline-size: 26ch;
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    color: var(--color-text-muted);
   }
 
   .case__keywords {

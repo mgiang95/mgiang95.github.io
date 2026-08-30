@@ -6,6 +6,7 @@
  *   [data-theme="dark"]      semantic color overrides
  *   [data-density="tight"]   semantic spacing overrides
  *   [data-density="comfy"]   semantic spacing overrides
+ *   @media print             semantic spacing overrides (print density)
  *
  * Light/normal are the defaults on :root so the site works without JS.
  */
@@ -89,13 +90,23 @@ await run({
   filter: overrideOnly("space-comfy"),
 });
 
+// Print is a medium, not a preference: the selector has to outrank the
+// density attribute, or a reader who set "comfy" would print a comfy sheet.
+await run({
+  source: [`${TOKENS}/semantic/space-print.tokens.json`],
+  include: [`${TOKENS}/primitives/*.tokens.json`],
+  file: "print.css",
+  selector: ":root, :root[data-density]",
+  filter: overrideOnly("space-print"),
+});
+
 const banner = `/**
  * GENERATED FILE — do not edit by hand.
  * Source of truth: /tokens (DTCG JSON). Rebuild with \`npm run tokens\`.
  */
 `;
 const parts = await Promise.all(
-  ["base.css", "dark.css", "tight.css", "comfy.css"].map((f) =>
+  ["base.css", "dark.css", "tight.css", "comfy.css", "print.css"].map((f) =>
     readFile(path.join(BUILD_DIR, f), "utf8"),
   ),
 );
@@ -112,8 +123,15 @@ const systemDark =
   ) +
   "}\n";
 
+// The print density is a medium query, not a selector state.
+const [base, dark, tight, comfy, print] = stripped;
+const printScope = "@media print {\n" + print + "}\n";
+
 await mkdir(path.dirname(OUT_FILE), { recursive: true });
-await writeFile(OUT_FILE, banner + "\n" + [...stripped, systemDark].join("\n"));
+await writeFile(
+  OUT_FILE,
+  banner + "\n" + [base, dark, tight, comfy, systemDark, printScope].join("\n"),
+);
 await rm(BUILD_DIR, { recursive: true, force: true });
 
 console.log(`✔ tokens built -> ${OUT_FILE}`);

@@ -1,5 +1,6 @@
 ---
 title: "Two token tiers, because Bootstrap already provided the third"
+seoTitle: "Two token tiers were enough"
 description: "I went into a workshop expecting to teach three token tier hierarchy and through the existing technical infrastructure of the proejct, I recommended two in the end."
 date: 2025-06-29
 hero:

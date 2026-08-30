@@ -71,7 +71,35 @@
         "$value": "clamp(2.75rem, 2.03rem + 3.09vw, 4.5rem)",
         "$type": "dimension"
       },
-      "$description": "Type scale with large contrasts between steps (Swiss typography). Steps 200-400 and 700-900 are fluid: clamp() interpolates between ~375px and ~1280px viewports; the rem term keeps browser zoom working (WCAG 1.4.4), and rem bounds keep the caps zoomable too. Reading sizes ramp gently (300: 16px to 18px, 400: 18px to 20px) — 16px stays the floor on narrow screens where larger type costs line length. Step 200 (labels, captions, code: 14px to 16px) carries the SAME 0.221vw slope as step 300, so the label sits one constant step below the body text at every width. Static, it did not: at 1280px a 14px label against 18px body had drifted to a ratio of 0.78 and read as fine print. Step 100 stays static — nothing below label size should grow."
+      "print": {
+        "$description": "Absolute steps for paged media. The screen ramp is fluid — its clamp() terms resolve against the paper width and its rem terms against the reader's browser setting, neither of which a printed sheet should depend on. Typographic points, because that is the unit a printed page is measured in.",
+        "xs": {
+          "$value": "7.5pt",
+          "$type": "dimension",
+          "$description": "Data lines: dates, places, grades, the capability rail."
+        },
+        "sm": {
+          "$value": "9pt",
+          "$type": "dimension",
+          "$description": "Body copy of a printed sheet."
+        },
+        "md": {
+          "$value": "10.5pt",
+          "$type": "dimension",
+          "$description": "Entry titles — one step over body, the way a CV separates a station from its description."
+        },
+        "lg": {
+          "$value": "13pt",
+          "$type": "dimension",
+          "$description": "Section headings."
+        },
+        "xl": {
+          "$value": "22pt",
+          "$type": "dimension",
+          "$description": "The name on the sheet. The only display size paper needs."
+        }
+      },
+      "$description": "Type scale with large contrasts between steps (Swiss typography). Steps 200-400 and 700-900 are fluid: clamp() interpolates between ~375px and ~1280px viewports; the rem term keeps browser zoom working (WCAG 1.4.4), and rem bounds keep the caps zoomable too. Reading sizes ramp gently (300: 16px to 18px, 400: 18px to 20px), and 16px stays the floor on narrow screens where larger type costs line length. Step 200 (labels, captions, code: 14px to 16px) carries the SAME 0.221vw slope as step 300, so the label sits one constant step below the body text at every width. Static, it did not: at 1280px a 14px label against 18px body had drifted to a ratio of 0.78 and read as fine print. Step 100 stays static, since nothing below label size should grow."
     },
     "weight": {
       "regular": {
@@ -81,6 +109,11 @@
       "medium": {
         "$value": 500,
         "$type": "fontWeight"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight",
+        "$description": "Names of things: the title of a station, a degree, an award. One step under bold, which stays with the section headings above them — the variable face carries a continuous weight axis, so 600 is a real instance and not a synthesised one."
       },
       "bold": {
         "$value": 700,

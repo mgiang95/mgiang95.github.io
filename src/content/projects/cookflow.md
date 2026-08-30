@@ -5,6 +5,11 @@ description: >-
   The app is designed to host cooking sessions. The focus is on the
   process from initial sketches to an interactive high-fidelity prototype,
   including the development of a comprehensive component library.
+summary: >-
+  Where the design system work started. A borrowing and renting app built as a
+  student project, and the first component library I set up from nothing instead
+  of inheriting. What it taught me about early component complexity came back
+  years later in production work.
 period: "2021"
 role: Student
 client: University project
@@ -16,16 +21,17 @@ heroImage: ../../assets/projects/cookflow/Cookflow-hero.jpg
 featured: true
 order: 4
 foreword: >-
-  You might be wondering why I prioritized a university project so high on the
-  list. The reason is that this project introduced me to the foundational work
-  of component-based systems. Previous work had already a library in place that I could work with, but I set it up myself. This was the foundation to understand the fundamental process about design systems and component libraries.
+  You might be wondering why a university project sits this high on the list. In
+  the jobs before it, a component library was always already there and my part
+  was to work inside it. Cookflow was the first time I had to build one from
+  nothing, which is where the process behind design systems became visible to me.
 ---
 
 ## About Cookflow
 
 My idea for this project was a borrowing and renting app. Along this concept, I also had to build a component library from scratch. The platform allowed users to host cooking sessions and split the cost of ingredients to fight food waste. This concept, named _Cookflow_, introduced users to new recipes and cooking techniques among the community.
 
-![A phone showing the Cookflow launch screen — the script logo with a strawberry, on a dark background patterned with hand-drawn food icons](../../assets/projects/cookflow/Cookflow-app.jpg)
+![A phone showing the Cookflow launch screen: the script logo with a strawberry, on a dark background patterned with hand-drawn food icons](../../assets/projects/cookflow/Cookflow-app.jpg)
 _Cookflow is an app concept designed to host cooking sessions_
 
 ## Deliverables
@@ -50,7 +56,7 @@ Building a modular system is time-saving when there is a plentiful amount of
 repetitive elements and screens involved. Issues came up, especially in the beginning when the speed of
 developing variations was affected.
 
-![A reservation screen next to the four library components it is assembled from — card header, circle button, multi-line text field and button — each with its library number](../../assets/projects/cookflow/Cookflow-lowfi.jpg)
+![A reservation screen next to the four library components it is assembled from (card header, circle button, multi-line text field and button), each with its library number](../../assets/projects/cookflow/Cookflow-lowfi.jpg)
 _Creating a reusable component library early introduced challenges in composition, slowing down design variations_
 
 ## Transition to high-fidelity wireframes
@@ -100,3 +106,8 @@ design approach:
 - Setting up a solid foundation for font sizes and color schemes early in the
   process is important to transition from low-fidelity to high-fidelity
   screens.
+
+The first of those came back years later in production work.
+[The cost of base components in long forms](/notes/base-components-layer-count)
+is the same observation made again, in a B2B design system where the layer count
+had a measurable price.

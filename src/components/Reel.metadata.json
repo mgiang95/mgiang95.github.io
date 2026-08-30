@@ -17,7 +17,7 @@
     "antiPatterns": [
       {
         "scenario": "Rotating content the reader needs (statements, features, testimonials)",
-        "reason": "Moving essential content without user intent fails WCAG 2.2.2 and is easy to miss — the reader cannot get a clip back except by waiting out the round.",
+        "reason": "Moving essential content without user intent fails WCAG 2.2.2 and is easy to miss: the reader cannot get a clip back except by waiting out the round.",
         "alternative": "Gallery: the user scrolls, nothing moves on its own."
       },
       {
@@ -39,6 +39,6 @@
     "prefers-reduced-motion: the reel starts paused and waits for the play button",
     "Each clip carries an aria-label describing what it shows; the progress segments name their clip for screen readers",
     "Clips are muted and have no audio track at all",
-    "Without JS the first clip loops and the controls stay hidden — no dead buttons"
+    "Without JS the first clip loops and the controls stay hidden, so there are no dead buttons"
   ]
 }

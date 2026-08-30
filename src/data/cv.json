@@ -1,0 +1,83 @@
+{
+  "role": "Design System Engineer and UX Designer",
+  "summary": "Over seven years of experience across research, interaction design and frontend development in various industries. I build scalable design systems that streamline processes, strengthen the brand, and bring design and development closer together.",
+  "location": "Zurich, Switzerland",
+  "keyFacts": [
+    "Over seven years of professional UX and UI design experience",
+    "M. Sc. Human-Computer Interaction, grade 1.3 (pass with distinction)",
+    "CAS Object Oriented Programming"
+  ],
+  "capabilities": [
+    {
+      "label": "Design systems",
+      "items": [
+        "Token architecture and theming",
+        "Component libraries and specification",
+        "Documentation and governance",
+        "Adoption and contribution models"
+      ]
+    },
+    {
+      "label": "Design",
+      "items": [
+        "UI and interaction design",
+        "User research and usability testing",
+        "User requirements engineering",
+        "Workshop facilitation"
+      ]
+    },
+    {
+      "label": "Engineering",
+      "items": [
+        "HTML, CSS, TypeScript",
+        "Astro, React, Lit",
+        "DTCG tokens, Style Dictionary",
+        "Git and CI pipelines"
+      ]
+    }
+  ],
+  "tools": [
+    "Figma",
+    "Penpot",
+    "Sketch",
+    "Miro",
+    "VS Code",
+    "Claude Code",
+    "Git",
+    "Photoshop",
+    "Illustrator",
+    "InDesign",
+    "After Effects",
+    "Premiere",
+    "WordPress"
+  ],
+  "languages": [
+    {
+      "name": "German",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Professional"
+    },
+    {
+      "name": "Cantonese",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Mandarin",
+      "level": "Intermediate"
+    },
+    {
+      "name": "Korean",
+      "level": "Intermediate"
+    }
+  ],
+  "additional": [
+    "Lived in five countries on three continents",
+    "Third chair of the student council and semester speaker (2020 – 2022)",
+    "Volunteer for the web presence of a local handball club (2014 – 2020)",
+    "Productivity methods, hiking, Asian cuisine and slow cooking"
+  ],
+  "references": "Names and contact details of former supervisors on request."
+}

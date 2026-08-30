@@ -1,6 +1,6 @@
 {
   "reel": {
-    "$description": "Rotating clip reel: muted videos play one after another on a flat color field, with a segmented progress bar and pause/skip controls. Unlike an auto-rotating content carousel this carries no information the page needs — and it can be stopped.",
+    "$description": "Rotating clip reel: muted videos play one after another on a flat color field, with a segmented progress bar and pause/skip controls. Unlike an auto-rotating content carousel this carries no information the page needs, and it can be stopped.",
     "field": {
       "background": {
         "$value": "{color.surface.sunken}",

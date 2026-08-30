@@ -1,6 +1,6 @@
 {
   "name": "Cloud",
-  "description": "The brand mark as a tonal shape. The PNG is used as a mask, so the silhouette comes from its alpha channel and the colour from a token — the mark follows hue and colour scheme instead of being a fixed white bitmap.",
+  "description": "The brand mark as a tonal shape. The PNG is used as a mask, so the silhouette comes from its alpha channel and the colour from a token, so the mark follows hue and colour scheme instead of being a fixed white bitmap.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
@@ -12,7 +12,7 @@
     "antiPatterns": [
       {
         "scenario": "Printing the mark behind body copy",
-        "reason": "The contrast proof covers text against surface tokens, not against a shape laid over them — text over the mark is contrast nobody verified.",
+        "reason": "The contrast proof covers text against surface tokens, not against a shape laid over them, so text over the mark is contrast nobody verified.",
         "alternative": "Place the mark in the empty part of the field and let it bleed off the edge; keep the text column clear."
       },
       {
@@ -29,7 +29,7 @@
   },
   "tokenPrefixes": ["cloud"],
   "a11y": [
-    "Decorative: aria-hidden and pointer-events: none — it carries no meaning and takes no focus",
+    "Decorative: aria-hidden and pointer-events: none, it carries no meaning and takes no focus",
     "Never the sole carrier of information; the mark is redundant to the text next to it"
   ]
 }

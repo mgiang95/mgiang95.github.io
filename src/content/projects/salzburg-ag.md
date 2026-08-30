@@ -37,7 +37,7 @@ This behavior is also known as load shifting: moving consumption to the hours wh
 
 After this insight, I structured the research in three stages of user-centered design, each one testing the assumptions of the prevoius stage.
 
-![Three research stages side by side — a workshop with four experts, a prototype tested with seven solar and EV users, and a main study with eight solar households — each with its methods and its outcome](../../assets/projects/ava/AVA-research_stages.jpg)
+![Three research stages side by side: a workshop with four experts, a prototype tested with seven solar and EV users, and a main study with eight solar households, each with its methods and its outcome](../../assets/projects/ava/AVA-research_stages.jpg)
 _A user-centered process from ideation to synthesis in three stages_
 
 ## Stage 1: the workshop

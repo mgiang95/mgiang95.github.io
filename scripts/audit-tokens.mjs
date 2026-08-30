@@ -183,11 +183,7 @@ export async function runAudit(config) {
     for (const m of css.matchAll(
       /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/g,
     )) {
-      fail(
-        file,
-        "C1",
-        `color literal "${m[0]}" — colors must come from tokens`,
-      );
+      fail(file, "C1", `color literal "${m[0]}": colors must come from tokens`);
     }
 
     // C2 — px lengths beyond hairlines.
@@ -197,7 +193,7 @@ export async function runAudit(config) {
         fail(
           file,
           "C2",
-          `"${m[0]}" — use spacing tokens, px only for 1-2px hairlines`,
+          `"${m[0]}": use spacing tokens, px only for 1-2px hairlines`,
         );
     }
 
@@ -215,7 +211,7 @@ export async function runAudit(config) {
         fail(
           file,
           "C4",
-          `var(${name}) is a primitive — components consume component/semantic tokens only`,
+          `var(${name}) is a primitive: components consume component/semantic tokens only`,
         );
       }
     }
@@ -316,7 +312,7 @@ export async function runAudit(config) {
       fail(
         path.join(config.componentsDir, `${name}.metadata.json`),
         "M1",
-        `metadata without a component — delete or restore ${name}`,
+        `metadata without a component: delete or restore ${name}`,
       );
     }
   }
@@ -408,7 +404,7 @@ if (isMain) {
     process.exit(1);
   }
   console.log(
-    `✔ audit passed — ${stats.components} components, ` +
+    `✔ audit passed: ${stats.components} components, ` +
       `${stats.tokens} tokens, invariants hold.`,
   );
 }

@@ -1,12 +1,12 @@
 {
   "name": "ProjectRow",
-  "description": "Editorial index row for one case study: full-width, hairline-separated, image beside large type. Title, a mono fact line (client on the left, period flush to the trailing edge so all rows share one date axis), a short paragraph on the case and the key areas as badges — enough to judge the project without opening it. Hovering colors the top edge with the poster accent.",
+  "description": "Editorial index row for one case study: full-width, hairline-separated, image beside large type. Title, a mono fact line (client on the left, period flush to the trailing edge so all rows share one date axis), a short paragraph on the case and the key areas as badges, enough to judge the project without opening it. Hovering colors the top edge with the poster accent.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
   "usage": {
     "useCases": [
-      "The work index on the home page — one row per featured case study, stacked vertically"
+      "The work index on the home page: one row per featured case study, stacked vertically"
     ],
     "antiPatterns": [
       {
@@ -24,7 +24,7 @@
   "tokenPrefixes": [],
   "a11y": [
     "Whole row is one link; the image is decorative (empty alt)",
-    "Product, client and period are read as part of the link name — no visual-only facts",
+    "Product, client and period are read as part of the link name, with no visual-only facts",
     "Keyword list carries an aria-label"
   ]
 }

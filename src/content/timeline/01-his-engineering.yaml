@@ -1,4 +1,4 @@
-version: "4.1"
+version: "4.2"
 order: 1
 type: work
 title: Design System Engineer / UX Designer
@@ -7,18 +7,34 @@ location: Zurich, CH
 country: sui
 dateStart: 2023-09-01
 dateEnd: null
+facts: []
 highlights:
   - >-
-    [Crafted a central design system](/projects/wincredit-design-system) in
-    Figma serving four software products.
+    Organised the company's trade fair presence with two hires afterwards.
   - >-
-    [Designed UI on the Bootstrap CSS framework](/projects/wincredit-ux-patterns);
-    adopted by a cross-functional team for the product launch.
-  - >-
-    Organised the company's trade fair presence; two hires followed from it.
-  - >-
-    Extended the internal corporate design material and aligned it with the
-    product design system.
+    Extended the internal corporate design material.
   - >-
     Ran internal workshops on organisational methods for cross-functional
     teams.
+mandates:
+  - client: Planzer Transport AG
+    dateStart: 2026-08-24
+    dateEnd: null
+    highlights:
+      - >-
+        Set up the token architecture and the theming layer behind the client's
+        web applications.
+      - >-
+        Specified the core component library and its documentation for the
+        product teams.
+
+  - client: Finnofleet Schweiz AG
+    dateStart: 2024-01-08
+    dateEnd: 2025-12-31
+    highlights:
+      - >-
+        [Crafted a central design system](/projects/wincredit-design-system) in
+        Figma serving four software products.
+      - >-
+        [Designed UI on the Bootstrap CSS framework](/projects/wincredit-ux-patterns);
+        adopted by a cross-functional team for the product launch.

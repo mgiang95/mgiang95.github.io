@@ -8,7 +8,7 @@
     "useCases": [
       "Long reference sections that would otherwise dominate the page (token tables on /system)",
       "Progressive disclosure of secondary detail in authored pages",
-      "Overflow inside a host block that already draws its own boundary — the trailing timeline highlights on /about use the bare variant"
+      "Overflow inside a host block that already draws its own boundary. The trailing timeline highlights on /about use the bare variant"
     ],
     "antiPatterns": [
       {

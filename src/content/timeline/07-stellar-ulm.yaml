@@ -1,5 +1,5 @@
 version: "2.0"
-order: 6
+order: 7
 type: work
 title: Interaction Designer
 institution: stellar design und engineering GmbH
@@ -8,6 +8,8 @@ country: ger
 dateStart: 2018-08-01
 dateEnd: 2020-08-31
 note: "intern: Aug 2016 – Dec 2017"
+facts:
+  - "Client mandates: Linde Material Handling GmbH, automotive and appliance manufacturers"
 highlights:
   - >-
     Conceptualized features for the fleet management system

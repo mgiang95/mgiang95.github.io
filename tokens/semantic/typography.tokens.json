@@ -70,7 +70,7 @@
       }
     },
     "heading-xl": {
-      "$description": "Section headlines that carry a full-width field on their own (the closing contact field). One step above heading-lg — poster scale, but still a heading and not the page title.",
+      "$description": "Section headlines that carry a full-width field on their own (the closing contact field). One step above heading-lg: poster scale, but still a heading and not the page title.",
       "size": {
         "$value": "{font.size.800}",
         "$type": "dimension"

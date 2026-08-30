@@ -15,3 +15,8 @@ figma/plugin/
 
 # Local Claude Code tooling (permissions, preview launch config)
 .claude/
+
+# Private CV overlay: phone, postal address and named referees for the copy
+# that is sent to one recipient. Never committed, never deployed — the
+# published /cv is the public version.
+src/data/cv.private.json

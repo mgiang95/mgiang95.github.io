@@ -1,5 +1,6 @@
 ---
 title: Rebuilding Fleet Management Software around Modules
+seoTitle: "Modular fleet management software"
 subtitle: connect:desk, a desktop app for analysing connected forklift and truck fleets
 description: >-
   Years of added features left the UI cluttered and slow for large fleets. We
@@ -10,6 +11,7 @@ summary: >-
 period: 2018 – 2020
 role: Interaction Designer
 client: Linde Material Handling GmbH
+clientVia: stellar design und engineering GmbH
 externalUrl: https://www.linde-mh.ch/de_ch/Loesungen/Flottenmanagement/connect-desk/
 keywords:
   - Modularization
@@ -19,9 +21,9 @@ heroImage: ../../assets/projects/connect_desk/connect_desk-hero.jpg
 featured: true
 order: 3
 achievements:
-  - Software modularization for performance improvements
+  - Software split into modules that customers could configure functions that are actually being used
   - New features such as Zone Control, battery management and driver reports
-  - Updating and evolving the design system
+  - Component library rebuilt off skeuomorphism on Atomic Design, with naming conventions aligned to the development team
 ---
 
 ## About connect:desk
@@ -67,7 +69,7 @@ development team. It was crucial to update the component library regularly and
 maintain system stability across the platform, ensuring that new or modified
 features integrated seamlessly with existing ones.
 
-![The same administration screen with its modular parts numbered — zone control, crash detection, pre-op check, usage rules and assignment — each switchable in the account settings behind a separate permission](../../assets/projects/connect_desk/connect_desk-modules.jpg)
+![The same administration screen with its modular parts numbered (zone control, crash detection, pre-op check, usage rules and assignment), each switchable in the account settings behind a separate permission](../../assets/projects/connect_desk/connect_desk-modules.jpg)
 _Modularization enabled toggling features, ensuring usability and stability through careful dependency and permissions mapping_
 
 ## Introducing zone control
@@ -105,7 +107,7 @@ With stacking features and newly introduced UI elements, we faced performance
 issues, especially for clients managing larger fleets.
 
 Our exploration involved several design variants from smaller adjustments to more radical redesigns. In the end, we chose an approach where we retained the existing information architecture and focused on changing assets, subtle color adjustmenets. Also the technical limitations of JavaFX were considered for future design feature updates. Key UI elements
-like buttons, input fields, and the app frame were updated, leading to faster loading times, particularly through modularization.
+like buttons, input fields, and the app frame were updated. The modularization was the part that mattered for load times, since a client no longer paid for functions their site never opened.
 
 Removing skeuomorphism and transitioning to a cleaner, more modern design
 required us to adjust the component library which followed

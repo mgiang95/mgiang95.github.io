@@ -1,9 +1,18 @@
 {
   "color": {
     "surface": {
-      "default": { "$value": "{color.neutral.950}", "$type": "color" },
-      "raised": { "$value": "{color.neutral.900}", "$type": "color" },
-      "sunken": { "$value": "{color.neutral.1000}", "$type": "color" },
+      "default": {
+        "$value": "{color.neutral.950}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.neutral.900}",
+        "$type": "color"
+      },
+      "sunken": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      },
       "accent": {
         "$value": "{color.accent.400}",
         "$type": "color",
@@ -12,23 +21,73 @@
       "accent-mark": {
         "$value": "{color.accent.100}",
         "$type": "color",
-        "$description": "Tonal graphic layer inside accent zones. Lighter than the accent surface here, because text.on-accent is dark in this scheme — the mark always steps away from the text, never towards it."
+        "$description": "Tonal graphic layer inside accent zones. Lighter than the accent surface here, because text.on-accent is dark in this scheme, so the mark always steps away from the text, never towards it."
+      }
+    },
+    "data": {
+      "$description": "Categorical fills for data figures. Every step clears 3:1 against surface.default, but with a single hue the set can only be a luminance ladder: four fills that are each legible on the page cannot also be 3:1 against one another, the best possible set reaches 1.5:1. Segments that touch therefore need a separating hairline, and the reading of a figure must never rest on fill alone.",
+      "1": {
+        "$value": "{color.accent.400}",
+        "$type": "color",
+        "$description": "Leading category. Same step as surface.accent, so the primary share of a figure reads as the accent of the page."
+      },
+      "2": {
+        "$value": "{color.accent.100}",
+        "$type": "color",
+        "$description": "Second category. Tonal accent step, light against the dark surface."
+      },
+      "3": {
+        "$value": "{color.neutral.500}",
+        "$type": "color",
+        "$description": "Third category. Neutral mid step, the same value in both schemes."
+      },
+      "4": {
+        "$value": "{color.neutral.300}",
+        "$type": "color",
+        "$description": "Fourth category. Neutral light step, the quietest of the four."
       }
     },
     "text": {
-      "primary": { "$value": "{color.neutral.50}", "$type": "color" },
-      "secondary": { "$value": "{color.neutral.300}", "$type": "color" },
-      "muted": { "$value": "{color.neutral.400}", "$type": "color" },
-      "on-accent": { "$value": "{color.neutral.1000}", "$type": "color" }
+      "primary": {
+        "$value": "{color.neutral.50}",
+        "$type": "color"
+      },
+      "secondary": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "{color.neutral.400}",
+        "$type": "color"
+      },
+      "on-accent": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color"
+      }
     },
     "border": {
-      "default": { "$value": "{color.neutral.800}", "$type": "color" },
-      "strong": { "$value": "{color.neutral.500}", "$type": "color" }
+      "default": {
+        "$value": "{color.neutral.800}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.neutral.500}",
+        "$type": "color"
+      }
     },
     "interactive": {
-      "default": { "$value": "{color.accent.400}", "$type": "color" },
-      "hover": { "$value": "{color.accent.300}", "$type": "color" },
-      "active": { "$value": "{color.accent.200}", "$type": "color" }
+      "default": {
+        "$value": "{color.accent.400}",
+        "$type": "color"
+      },
+      "hover": {
+        "$value": "{color.accent.300}",
+        "$type": "color"
+      },
+      "active": {
+        "$value": "{color.accent.200}",
+        "$type": "color"
+      }
     }
   }
 }

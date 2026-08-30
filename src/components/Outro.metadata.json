@@ -10,7 +10,7 @@
     },
     {
       "name": "boxed (bleed={false})",
-      "use": "Shows the field inside a bounded container without the bleed maths going wrong. For documentation only — the /system demo box; never a product placement."
+      "use": "Shows the field inside a bounded container without the bleed maths going wrong. For documentation only: the /system demo box, never a product placement."
     }
   ],
   "usage": {
@@ -21,13 +21,13 @@
     "antiPatterns": [
       {
         "scenario": "Two of them on one page",
-        "reason": "The field is the bookend — a second one turns the closing gesture into a banner and doubles the accent surface.",
+        "reason": "The field is the bookend, and a second one turns the closing gesture into a banner and doubles the accent surface.",
         "alternative": "One bleeding instance per page, as the last section. A boxed documentation preview does not count against it: it is bounded, sits inside a docs panel and is not a closing gesture."
       },
       {
         "scenario": "Different contact details per page",
         "reason": "The row is the same everywhere by design; per-page addresses make the site look like several people.",
-        "alternative": "Change data/contact.json — every instance follows."
+        "alternative": "Change data/contact.json and every instance follows."
       },
       {
         "scenario": "Inside a narrow column or a card",
@@ -38,8 +38,8 @@
   },
   "tokenPrefixes": ["outro", "cloud"],
   "a11y": [
-    "Section labelled by its own headline; the id is generated per instance. headingLevel (\"h2\" default, \"h3\"/\"h4\") fits the headline into the surrounding outline — h4 inside the docs demo, which is an h3 itself",
-    "The mail address is a real mailto link — the copy-to-clipboard upgrade in BaseLayout only applies on precise pointers and keeps the link as fallback",
+    "Section labelled by its own headline; the id is generated per instance. headingLevel (\"h2\" default, \"h3\"/\"h4\") fits the headline into the surrounding outline: h4 inside the docs demo, which is an h3 itself",
+    "The mail address is a real mailto link, and the copy-to-clipboard upgrade in BaseLayout only applies on precise pointers and keeps the link as fallback",
     "The mark is decorative and aria-hidden (Cloud), and hidden below 60rem where the field gets narrow",
     "Text on the accent surface uses the proven text.on-accent pairing"
   ]

@@ -15,6 +15,7 @@
     "dev": "npm run tokens && astro dev",
     "build": "npm run format:check && npm run tokens && npm run check:contrast && npm run audit && npm test && astro build",
     "preview": "astro preview",
+    "cv": "node -e \"const f='src/data/cv.private.json',s=require('fs');s.existsSync(f)||s.copyFileSync('src/data/cv.private.example.json',f);console.log('private CV overlay: '+f)\" && npm run dev",
     "astro": "astro"
   },
   "dependencies": {

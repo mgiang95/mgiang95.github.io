@@ -23,13 +23,17 @@ const COST_BY_PHASE = [
 ];
 const costMax = Math.max(...COST_BY_PHASE.map((entry) => entry.factor));
 
-// Where WCAG success criteria get decided when they are mapped against real
-// product work. `tone` selects the segment fill; the shares drive the column
-// widths, so the bar is the data and not a drawing of it.
+// Where WCAG success criteria get decided, counted from the W3C ARRM matrix:
+// which role group holds primary ownership of each of the 78 WCAG 2.1 success
+// criteria. Categories are disjoint — "both" means design and front-end are
+// each primary owner of part of the criterion, not that either might be.
+// `tone` selects the segment fill; the shares drive the column widths, so the
+// bar is the data and not a drawing of it.
 const WCAG_ORIGIN = [
-  { area: "Design", share: 64, tone: "design" },
-  { area: "Engineering", share: 22, tone: "engineering" },
-  { area: "Both", share: 14, tone: "both" },
+  { area: "Design", share: 55, tone: "design" },
+  { area: "Both", share: 22, tone: "both" },
+  { area: "Engineering", share: 9, tone: "engineering" },
+  { area: "Content, business", share: 14, tone: "content" },
 ];
 const originTemplate = WCAG_ORIGIN.map((entry) => `${entry.share}fr`).join(" ");
 
@@ -49,14 +53,15 @@ const more = (
   <section class="poster" aria-labelledby="poster-headline">
     <p class="poster__kicker">Michael Giang - Zurich</p>
     <h1 class="poster__headline" id="poster-headline">
-      Multidisciplinary designer with 7+ years of experience
+      I write tokens, components and rules for design systems
     </h1>
 
     <div class="poster__annotations">
       <p class="poster__description">
-        I make complex problems manageable by turning them into clear
-        abstractions. I look for patterns, translate them into design systems,
-        and test ideas by building them as prototypes.
+        Seven years across research, interaction design and front-end. I work in
+        the layer between design and engineering: I find the pattern and
+        translate it into a manageable solution that a team can convert like
+        tokens, components, and the rules that keep them consistent.
       </p>
       <p class="poster__description">
         This portfolio runs on the same foundation about consistency and
@@ -92,14 +97,14 @@ const more = (
 
     <div class="poster__controls">
       <div class="poster__instruments">
-        <ThemePanel client:idle variant="strip" />
+        <ThemePanel client:idle variant="strip" label="Theme, quick controls" />
         <token-inspector
           compact
           label="inspect the tokens"
           class="poster__inspect"
           tiers={JSON.stringify(tiers)}></token-inspector>
       </div>
-      <a class="poster__how" href="/system">how this is built →</a>
+      <a class="poster__how" href="/system">how this site was built →</a>
     </div>
   </section>
 
@@ -117,10 +122,10 @@ const more = (
         A product's foundations are the key to its quality and scalability
       </h2>
       <p class="foundations__lead">
-        Accessibility, performance and security are system-level requirements,
-        Problems arise as early as the layout, contrast, content, and
-        interaction patterns stages, and the later they come to light, the
-        higher the cost of fixing them.
+        Accessibility, performance and security are system-level requirements.
+        Problems arise as soon as we start working on the layout, contrast,
+        content, and interaction patterns, and the longer they fo undetected,
+        the higher the cost of fixing them.
       </p>
     </div>
 
@@ -149,10 +154,13 @@ const more = (
           }
         </ol>
         <p class="foundations__source">
-          Source: <a
-            href="https://www.functionize.com/blog/the-cost-of-finding-bugs-later-in-the-sdlc"
-            rel="noreferrer">Functionize</a
-          >
+          Approximate values after <a
+            href="https://doi.org/10.1109/2.962984"
+            rel="noreferrer">Boehm and Basili (2001)</a
+          >. However, <a
+            href="https://doi.org/10.1007/s10664-016-9469-x"
+            rel="noreferrer">Menzies et al. (2017)</a
+          > found no consistent escalation across 171 projects.
         </p>
       </figure>
 
@@ -188,18 +196,18 @@ const more = (
           }
         </ul>
         <p class="foundations__source">
-          Source: <a
-            href="https://www.deque.com/blog/auditing-design-systems-for-accessibility/"
-            rel="noreferrer">Deque</a
-          >
+          Counted from the <a
+            href="https://www.w3.org/WAI/planning/arrm/wcag-sc/"
+            rel="noreferrer">W3C ARRM matrix</a
+          >, 78 WCAG 2.1 success criteria by primary ownership
         </p>
       </figure>
     </div>
 
     <p class="foundations__close">
-      These issues are system gaps: unclear guidance, fragmented ownership,
-      workflows that delay the decision. It leads to recurring regressions and
-      finally unnecssary iterations between delivery.
+      These issues are typically system gaps with unclear guidance, fragmented
+      ownership and workflows that delay key decisions. It leads to recurring
+      regressions and finally unnecssary iterations between delivery.
     </p>
   </section>
 
@@ -676,19 +684,29 @@ const more = (
     display: block;
   }
 
+  /* Four categorical fills from the data ramp. On a single hue the ramp is a
+     luminance ladder, and four fills that each clear 3:1 against the page
+     cannot also be 3:1 against each other — the best possible set reaches
+     1.5:1. The hairline gap below carries the segment boundaries instead, so
+     the bar stays readable however close two fills sit. */
   .foundations__split-segment--design,
   .foundations__legend-swatch--design {
-    background: var(--color-surface-accent);
-  }
-
-  .foundations__split-segment--engineering,
-  .foundations__legend-swatch--engineering {
-    background: var(--color-border-strong);
+    background: var(--color-data-1);
   }
 
   .foundations__split-segment--both,
   .foundations__legend-swatch--both {
-    background: var(--color-border-default);
+    background: var(--color-data-2);
+  }
+
+  .foundations__split-segment--engineering,
+  .foundations__legend-swatch--engineering {
+    background: var(--color-data-3);
+  }
+
+  .foundations__split-segment--content,
+  .foundations__legend-swatch--content {
+    background: var(--color-data-4);
   }
 
   .foundations__legend {

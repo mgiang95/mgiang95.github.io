@@ -1,6 +1,6 @@
 {
   "name": "AiDisclaimer",
-  "description": "Disclosure note under an entry whose prose was language-edited with AI assistance: a hairline rule, a mono label and one muted paragraph. Rendered from the `aiAssisted` flag in the frontmatter of a note or a case study. The wordings are constants inside the component — one per entry kind, selected by the `kind` prop, never authored per entry. One claim per kind, identical on every entry of that kind, is what makes the disclosure checkable instead of decorative.",
+  "description": "Disclosure note under an entry whose prose was language-edited with AI assistance: a hairline rule, a mono label and one muted paragraph. Rendered from the `aiAssisted` flag in the frontmatter of a note or a case study. The wordings are constants inside the component: one per entry kind, selected by the `kind` prop, never authored per entry. One claim per kind, identical on every entry of that kind, is what makes the disclosure checkable instead of decorative.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
@@ -26,7 +26,7 @@
       },
       {
         "scenario": "Deriving the kind from frontmatter instead of passing it in the page",
-        "reason": "The entry pages already know statically which collection they render. A frontmatter field would let an author set a kind that contradicts the page it appears on — a wrong disclosure is worse than none.",
+        "reason": "The entry pages already know statically which collection they render. A frontmatter field would let an author set a kind that contradicts the page it appears on, and a wrong disclosure is worse than none.",
         "alternative": "Keep `aiAssisted` a boolean and pass kind=\"note\" / kind=\"project\" at the call site."
       },
       {
@@ -36,7 +36,7 @@
       },
       {
         "scenario": "Site-wide placement (layout, footer, every page)",
-        "reason": "The claim is about one text. Attached to the chrome it says nothing about the entry the reader is on.",
+        "reason": "The claim is about one text. Attached to the chrome it says nothing about the entry the reader is on. Not to be confused with the colophon in the site footer: that one is about the build of the site itself, which is the same on every page, so the chrome is exactly where it belongs. This rule is about claims that describe a single entry's text.",
         "alternative": "Set aiAssisted: true per entry"
       },
       {

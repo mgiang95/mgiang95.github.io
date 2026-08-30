@@ -1,0 +1,1099 @@
+---
+/**
+ * /cv — the CV as a page, generated from the same collections /about reads.
+ * One source for the stations, two presentations: /about narrates them with
+ * disclosures and filters, this page lays all of it out in document order so
+ * it can be read in one pass and printed to PDF.
+ *
+ * The layout follows the poster logic of the site rather than the document
+ * default: a flat field carrying portrait, name and summary, the accent ramp
+ * cropped against its right edge, then a narrow rail of capabilities beside
+ * the stations.
+ *
+ * Reading order is deliberate. The rail sits on the left visually but comes
+ * last in the markup, because a PDF's text layer follows paint order — a
+ * sidebar written first is a sidebar that a CV parser reads before the name.
+ * Same reason the contact line stays in the head instead of the rail.
+ *
+ * Public version on purpose: no postal address, no phone number, no named
+ * referees. Those belong in the copy sent to a single recipient, not on an
+ * indexable page — the referees' data is not mine to publish.
+ */
+import { getCollection, getEntry } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ACCENT_RAMP_STEPS } from "../lib/tokens";
+import { formatPeriod, formatMonth } from "../lib/timeline";
+import { inlineMarkdown } from "../lib/inline-md";
+import portrait from "../assets/about/img-portrait.png";
+import contact from "../data/contact.json";
+import cv from "../data/cv.json";
+/**
+ * Inline SVG bodies for the contact rows, as a viewBox and a body per icon, all in
+ * the same filled construction. The two brand marks come from the legacy site (extracted,
+ * not imported — /legacy never ships); house, envelope, handset and window
+ * are drawn to match them. Inline rather than <img> because they have to
+ * take the accent from the token layer and survive the print pipeline. The
+ * grid is per icon: a glyph drawn on 24 does not survive being re-fitted to
+ * 32 by hand.
+ */
+import contactIcons from "../data/contact-icons.json";
+
+interface PrivateCv {
+  address?: string[];
+  phone?: string;
+  references?: {
+    name: string;
+    role: string;
+    email?: string;
+    phone?: string;
+    misc?: string;
+  }[];
+}
+
+/**
+ * Optional private overlay, git-ignored. The published page must not carry a
+ * phone number, a postal address or named referees — an indexed page is not
+ * where a phone number belongs, and the referees' details are not mine to
+ * publish. The copy sent to one recipient is a different document, so
+ * `src/data/cv.private.json` adds those fields when it exists locally and is
+ * simply absent from the deploy, which builds from the repository.
+ *
+ * Shape, every field optional:
+ *   { "address": ["Street 1", "8000 City"],
+ *     "phone": "+41 …",
+ *     "references": [{ "name": "…", "role": "…", "email": "…",
+ *                      "phone": "…", "misc": "…" }] }
+ */
+const privateModules = import.meta.glob<{ default: PrivateCv }>(
+  "../data/cv.private.json",
+  { eager: true },
+);
+const privateCv: PrivateCv = Object.values(privateModules)[0]?.default ?? {};
+
+const intro = await getEntry("about", "intro");
+if (!intro) throw new Error("about/intro.md missing");
+
+const timeline = (await getCollection("timeline")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const work = timeline.filter((entry) => entry.data.type === "work");
+const education = timeline.filter((entry) => entry.data.type === "education");
+
+const certifications = (await getCollection("certifications")).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+
+/** "https://www.linkedin.com/in/michael-giang/" -> "linkedin.com/in/michael-giang" */
+const linkLabel = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const site = linkLabel(Astro.site?.href ?? "https://mgiang95.github.io/");
+
+/**
+ * The contact block as data: how to reach me on the left, where to find the
+ * work on the right. Each row is an icon plus one value, so the block reads
+ * down a column instead of across a run of separated strings.
+ */
+const contactColumns: {
+  icon: keyof typeof contactIcons;
+  text: string;
+  href?: string;
+  strong?: boolean;
+}[][] = [
+  [
+    {
+      icon: "home",
+      text: privateCv.address ? privateCv.address.join(", ") : cv.location,
+    },
+    ...(privateCv.phone
+      ? [{ icon: "phone" as const, text: privateCv.phone }]
+      : []),
+    {
+      icon: "mail",
+      text: contact.email,
+      href: `mailto:${contact.email}`,
+      strong: true,
+    },
+  ],
+  [
+    { icon: "site", text: site, href: Astro.site?.href ?? "/" },
+    {
+      icon: "linkedin",
+      text: linkLabel(contact.linkedin),
+      href: contact.linkedin,
+    },
+    { icon: "github", text: linkLabel(contact.github), href: contact.github },
+  ],
+];
+
+// The rail carries what the collections do not: capability groups first,
+// then languages; the tool list follows as a running line.
+const railGroups = [
+  ...cv.capabilities,
+  {
+    label: "Languages",
+    items: cv.languages.map(
+      (language) => `${language.name}: ${language.level}`,
+    ),
+  },
+];
+---
+
+<BaseLayout
+  title="CV"
+  description="Curriculum vitae of Michael Giang, Design System Engineer and UX Designer in Zurich: experience, education, certifications and awards."
+>
+  <article class="cv">
+    <header class="cv__head">
+      <div class="cv__band">
+        <div class="cv__identity">
+          <p class="cv__eyebrow">Curriculum vitae</p>
+          <h1 class="cv__name">{intro.data.name}</h1>
+          <p class="cv__role">{cv.role}</p>
+          <p class="cv__summary">{cv.summary}</p>
+          {
+            /* Two columns, one value per row: how to reach me on the left,
+               where to find the work on the right. Set in the body face, not
+               in mono — as a run of separated values the addresses were data
+               to look at, and what they have to be is easy to read. The site
+               travels here because paper loses the links in the entries
+               below. */
+          }
+          <div class="cv__contact">
+            {
+              contactColumns.map((column) => (
+                <ul class="cv__contact-group">
+                  {column.map((item) => (
+                    <li
+                      class:list={[
+                        "cv__contact-row",
+                        { "cv__contact-row--strong": item.strong },
+                      ]}
+                    >
+                      {/* Decorative: every row says in words what it is. */}
+                      <svg
+                        class="cv__contact-icon"
+                        viewBox={contactIcons[item.icon].viewBox}
+                        aria-hidden="true"
+                        set:html={contactIcons[item.icon].body}
+                      />
+                      {item.href ? (
+                        <a href={item.href}>{item.text}</a>
+                      ) : (
+                        <span>{item.text}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ))
+            }
+          </div>
+        </div>
+        {
+          /* Decorative: the h1 beside it carries the identity, and a repeated
+             name would only add noise for a screen reader and for a parser. */
+        }
+        <Image class="cv__portrait" src={portrait} alt="" loading="eager" />
+        <div class="cv__ramp" aria-hidden="true">
+          {
+            ACCENT_RAMP_STEPS.map((step) => (
+              <span style={`background: var(--color-accent-${step})`} />
+            ))
+          }
+        </div>
+      </div>
+      <p class="cv__actions">
+        <button class="cv__print-button" type="button" data-print>
+          Save as PDF
+        </button>
+      </p>
+    </header>
+
+    <div class="cv__body">
+      <div class="cv__main">
+        <section class="cv__section" aria-labelledby="cv-experience">
+          <h2 class="cv__section-title" id="cv-experience">Experience</h2>
+          <ul class="cv__entries">
+            {
+              work.map((entry) => (
+                <li class="cv__entry">
+                  {/* Two rows, each with a fact on the outer edge: what the
+                      role was and when, then who it was for and where. On one
+                      line the employer competed with the role for the same
+                      weight; stacked, the reading order is unambiguous. */}
+                  <div class="cv__entry-row">
+                    <h3 class="cv__entry-title">{entry.data.title}</h3>
+                    <p class="cv__entry-period">
+                      {formatPeriod(entry.data.dateStart, entry.data.dateEnd)}
+                      {entry.data.note && ` · ${entry.data.note}`}
+                    </p>
+                  </div>
+                  <div class="cv__entry-row">
+                    <p class="cv__entry-org">{entry.data.institution}</p>
+                    <p class="cv__entry-place">{entry.data.location}</p>
+                  </div>
+                  {entry.data.facts.map((fact) => (
+                    <p class="cv__entry-fact">{fact}</p>
+                  ))}
+                  {entry.data.highlights.length > 0 && (
+                    <ul class="cv__highlights">
+                      {/* Every highlight, no disclosure: a CV is read in one
+                          pass and printed whole. */}
+                      {entry.data.highlights.map((highlight) => (
+                        <li>
+                          {/* One wrapper: the chevron and the text are the two
+                              grid items, so a link inside the text cannot
+                              become a column of its own. */}
+                          <span set:html={inlineMarkdown(highlight)} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {entry.data.mandates.map((mandate) => (
+                    <div class="cv__mandate">
+                      <div class="cv__entry-row">
+                        <p class="cv__mandate-client">
+                          <span class="cv__mandate-label">Client mandate</span>
+                          {mandate.client}
+                        </p>
+                        <p class="cv__entry-period">
+                          {formatPeriod(mandate.dateStart, mandate.dateEnd)}
+                        </p>
+                      </div>
+                      <ul class="cv__highlights">
+                        {mandate.highlights.map((highlight) => (
+                          <li>
+                            <span set:html={inlineMarkdown(highlight)} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="cv__section" aria-labelledby="cv-education">
+          <h2 class="cv__section-title" id="cv-education">Education</h2>
+          <ul class="cv__entries">
+            {
+              education.map((entry) => (
+                <li class="cv__entry">
+                  <div class="cv__entry-row">
+                    <h3 class="cv__entry-title">{entry.data.title}</h3>
+                    <p class="cv__entry-period">
+                      {formatPeriod(entry.data.dateStart, entry.data.dateEnd)}
+                      {entry.data.note && ` · ${entry.data.note}`}
+                    </p>
+                  </div>
+                  <div class="cv__entry-row">
+                    <p class="cv__entry-org">{entry.data.institution}</p>
+                    <p class="cv__entry-place">{entry.data.location}</p>
+                  </div>
+                  {/* Grades and focus, but no highlights: the project work
+                      that happened alongside a degree is work, and it is
+                      already in the stations above. The full version with
+                      those bullets stays on /about. */}
+                  {entry.data.facts.map((fact) => (
+                    <p class="cv__entry-fact">{fact}</p>
+                  ))}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="cv__section" aria-labelledby="cv-certifications">
+          <h2 class="cv__section-title" id="cv-certifications">
+            Certifications and awards
+          </h2>
+          <ul class="cv__records">
+            {
+              certifications.map(({ data }) => (
+                <li class="cv__record">
+                  <p class="cv__record-date">{formatMonth(data.date)}</p>
+                  <div class="cv__record-body">
+                    <p class="cv__record-title">
+                      {data.url ? (
+                        <a href={data.url}>{data.title}</a>
+                      ) : (
+                        data.title
+                      )}
+                    </p>
+                    {/* No description: on a CV the award is the fact, and
+                        the story behind it belongs in a conversation. */}
+                    <p class="cv__record-issuer">{data.issuer}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="cv__section" aria-labelledby="cv-references">
+          <h2 class="cv__section-title" id="cv-references">References</h2>
+          {
+            privateCv.references ? (
+              <ul class="cv__referees">
+                {privateCv.references.map((referee) => (
+                  <li>
+                    <p class="cv__referee-name">{referee.name}</p>
+                    <p class="cv__referee-role">{referee.role}</p>
+                    {/* One value per line: a mail address and a phone
+                        number are two ways to reach someone, not one
+                        string — and neither should wrap into the other. */}
+                    {referee.email && (
+                      <p class="cv__referee-contact">{referee.email}</p>
+                    )}
+                    {referee.phone && (
+                      <p class="cv__referee-contact">{referee.phone}</p>
+                    )}
+                    {referee.misc && (
+                      <p class="cv__referee-misc">{referee.misc}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="cv__references">{cv.references}</p>
+            )
+          }
+        </section>
+      </div>
+
+      <aside
+        class="cv__rail"
+        aria-label="Key facts, capabilities, languages, tools and background"
+      >
+        {
+          /* First in the rail, as the quick answer to "who is this":
+             the three facts a reader checks before reading a single
+             station. */
+        }
+        <div class="cv__rail-block">
+          <p class="cv__rail-label">Key facts</p>
+          <ul class="cv__rail-list cv__rail-list--prose">
+            {cv.keyFacts.map((fact) => <li>{fact}</li>)}
+          </ul>
+        </div>
+        {
+          railGroups.map((group) => (
+            <div class="cv__rail-block">
+              <p class="cv__rail-label">{group.label}</p>
+              <ul class="cv__rail-list">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div class="cv__rail-block">
+          <p class="cv__rail-label">Tools</p>
+          <p class="cv__rail-tools">{cv.tools.join(" · ")}</p>
+        </div>
+        {
+          /* Last in the rail: the facts that are not qualifications but say
+             something about the person — each one checkable, which is what
+             keeps them worth the space. */
+        }
+        <div class="cv__rail-block">
+          <p class="cv__rail-label">Additional</p>
+          <ul class="cv__rail-list cv__rail-list--prose">
+            {cv.additional.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<noscript>
+  <style>
+    /* Printing is the browser's own command; the button only shortens the
+       way to it. Without JS it would do nothing, so it is not offered. */
+    .cv__actions {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  document
+    .querySelector<HTMLButtonElement>("[data-print]")
+    ?.addEventListener("click", () => window.print());
+</script>
+
+<style>
+  .cv {
+    /* One measure for the portrait column and the rail column, so the head
+       and the stations below sit on the same two axes — the left edge of the
+       portrait over the left edge of the rail, the first line of the summary
+       over the section headings. */
+    --cv-rail: 13rem;
+    max-width: 64rem;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Head                                                                */
+  /* ------------------------------------------------------------------ */
+
+  /* A printed field, also on screen: the head keeps the light accent tint in
+     both themes, the way the Outro keeps its accent field. The cut-out
+     portrait then always stands on a light ground, and what comes out of the
+     printer is the same object that is on screen. Text tokens are pinned to
+     the neutral ramp for the same reason — every one of them is above AA on
+     accent-50 for every hue (lowest: the link at 4.6:1). */
+  .cv__band {
+    --color-text-primary: var(--color-neutral-950);
+    --color-text-secondary: var(--color-neutral-700);
+    --color-text-muted: var(--color-neutral-600);
+    --color-interactive-default: var(--color-accent-700);
+    --color-interactive-hover: var(--color-accent-800);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-stack-lg);
+    background: var(--color-accent-50);
+    color: var(--color-text-primary);
+    padding: var(--space-inset-xl);
+    padding-inline-end: calc(var(--space-inset-xl) + var(--space-8));
+  }
+
+  /* Portrait first visually, identity second — the markup runs the other way
+     round so the name leads the text layer. */
+  @media (min-width: 40rem) {
+    .cv__band {
+      grid-template-columns: var(--cv-rail) minmax(0, 1fr);
+      column-gap: var(--space-gutter);
+      align-items: center;
+    }
+
+    .cv__identity {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .cv__portrait {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  /* The one round corner in the system. Radii are set to none everywhere
+     else because surfaces and controls are poster geometry — a portrait is
+     neither, and the cut-out reads as a cropped rectangle without the mask. */
+  .cv__portrait {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-full);
+  }
+
+  /* The site's accent ramp, turned upright and cropped against the right
+     edge of the field. Same eleven steps as the footer, same hue slider. */
+  .cv__ramp {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--space-9);
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .cv__eyebrow {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    letter-spacing: var(--typography-label-letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .cv__name {
+    font-size: var(--font-size-900);
+    margin-block-start: var(--space-stack-xs);
+  }
+
+  .cv__role {
+    font-size: var(--font-size-600);
+    color: var(--color-text-secondary);
+    margin-block-start: var(--space-stack-xs);
+  }
+
+  /* 72 characters: the classic measure, and the width at which the summary
+     and the contact block below it end on the same right edge. At 58ch the
+     paragraph stopped visibly short of the addresses and the head read as
+     two blocks of different width. */
+  .cv__summary {
+    max-width: 72ch;
+    margin-block-start: var(--space-stack-md);
+  }
+
+  .cv__contact {
+    display: grid;
+    gap: var(--space-stack-sm) var(--space-gutter);
+    margin-block-start: var(--space-stack-md);
+    line-height: var(--font-line-height-snug);
+    color: var(--color-text-secondary);
+  }
+
+  /* Two columns as soon as there is room for them; stacked below that. */
+  @media (min-width: 40rem) {
+    .cv__contact {
+      grid-template-columns: repeat(2, minmax(0, max-content));
+      font-size: var(--font-size-200);
+    }
+  }
+
+  .cv__contact-group {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-inline-xs);
+  }
+
+  /* Icon and value on one line, the value never broken inside: the hyphen in
+     a profile URL is a break opportunity, and the line split "michael-" from
+     "giang". */
+  .cv__contact-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-inline-md);
+    white-space: nowrap;
+  }
+
+  /* Sized in em, so the mark scales with the row it belongs to. The accent
+     is the same one the ramp runs through — the icons are the only place on
+     the sheet where it appears at text size. */
+  .cv__contact-icon {
+    flex: none;
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    /* Through `color`, so a glyph that is fattened with a stroke of its own
+       colour (the receiver) picks the accent up for both fill and stroke. */
+    color: var(--color-accent-600);
+    fill: currentColor;
+  }
+
+  /* The one address that gets used: a step louder than the rest of the
+     block, carried by tone since the column layout already groups them. */
+  .cv__contact-row--strong {
+    color: var(--color-text-primary);
+  }
+
+  .cv__actions {
+    margin-block-start: var(--space-stack-lg);
+  }
+
+  /* Secondary button vocabulary: an outlined square, no fill — the primary
+     action of this page is reading it. */
+  .cv__print-button {
+    font-family: var(--typography-control-family);
+    font-size: var(--typography-control-size);
+    font-weight: var(--typography-control-weight);
+    line-height: var(--typography-control-line-height);
+    color: var(--button-secondary-text);
+    background: none;
+    border: 1px solid var(--button-secondary-border);
+    border-radius: var(--button-radius);
+    padding: var(--button-padding-block) var(--button-padding-inline);
+    cursor: pointer;
+    transition: border-color var(--motion-state-duration)
+      var(--motion-state-easing);
+  }
+
+  .cv__print-button:hover {
+    border-color: var(--button-secondary-border-hover);
+    background: var(--button-secondary-background-hover);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Body: stations in the wide column, capabilities in the rail          */
+  /* ------------------------------------------------------------------ */
+
+  /* The same inset the field above has, so the rail starts under the
+     portrait and the stations start under the summary. On paper the sheet
+     margin does this job and the padding is handed back. */
+  .cv__body,
+  .cv__actions {
+    padding-inline: var(--space-inset-xl);
+  }
+
+  .cv__body {
+    margin-block-start: var(--space-stack-xl);
+    display: grid;
+    gap: var(--space-stack-xl);
+  }
+
+  @media (min-width: 60rem) {
+    .cv__body {
+      grid-template-columns: var(--cv-rail) minmax(0, 1fr);
+      column-gap: var(--space-gutter);
+      /* The first rail label sits on the baseline of the first section
+         heading — the two columns start on one line, not on one box edge. */
+      align-items: baseline;
+    }
+
+    /* Explicit placement, because the markup order is main-then-rail. */
+    .cv__main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .cv__rail {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  .cv__section + .cv__section {
+    margin-block-start: var(--space-stack-xxl);
+  }
+
+  /* No rule under the heading. Size and space separate the sections; a line
+     as well was one signal too many, and it was the loudest thing on the
+     sheet. The air below it is what a rule was standing in for. */
+  .cv__section-title {
+    font-size: var(--typography-heading-lg-size);
+    line-height: var(--typography-heading-lg-line-height);
+    margin-block-end: var(--space-stack-xs);
+  }
+
+  /* The heading already carries the air above the first entry; the entry's
+     own top padding on top of it opened a gap wider than the one between
+     two stations. */
+  .cv__entry:first-child,
+  .cv__record:first-child {
+    padding-block-start: var(--space-inset-sm);
+  }
+
+  .cv__entries,
+  .cv__records {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cv__entry {
+    padding-block: var(--space-inset-lg);
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  /* Row of an entry: the name of the thing on the left, its date or place
+     on the right, both sitting on one baseline rather than on one box edge —
+     the mono line is smaller than the title and would otherwise ride high. */
+  .cv__entry-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-inline-xl);
+  }
+
+  /* One weight for the name of a thing — a station, a degree, an award, a
+     referee. The section headings above them keep bold, so the two levels
+     stay apart without a size change. As an <h3> the title would inherit
+     bold from the global heading rule; this is the step back from it. */
+  .cv__entry-title {
+    font-size: var(--typography-heading-sm-size);
+    line-height: var(--typography-heading-sm-line-height);
+    font-weight: var(--font-weight-semibold);
+    /* Long degree names ("Certificate of Advanced Studies …") otherwise
+       leave one word alone on the second line. */
+    text-wrap: balance;
+  }
+
+  .cv__entry-org {
+    color: var(--color-text-secondary);
+  }
+
+  .cv__entry-period,
+  .cv__entry-place,
+  .cv__entry-fact {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    line-height: var(--typography-label-line-height);
+    color: var(--color-text-muted);
+  }
+
+  /* One employment, several client engagements. The mandate is set in the
+     label register, so it reads as a subdivision of the station above it and
+     not as another job. */
+  .cv__mandate {
+    margin-block-start: var(--space-stack-lg);
+  }
+
+  .cv__mandate-label {
+    margin-inline-end: var(--space-inline-lg);
+    color: var(--color-text-muted);
+  }
+
+  .cv__mandate-client {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    letter-spacing: var(--typography-label-letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  /* Layout and marker come from the shared list vocabulary in global.css
+     (.prose ul / .case__achievements ul / .cv__highlights) — the same » on
+     the same hanging indent as every other list on the site. Only what is
+     specific to the CV lives here. */
+  .cv__highlights {
+    margin-block-start: var(--space-stack-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Records and rail                                                    */
+  /* ------------------------------------------------------------------ */
+
+  .cv__record {
+    display: grid;
+    gap: var(--space-inline-xs);
+    /* The date sits on the baseline of the title beside it, not on the top
+       edge of its cell — the two type sizes differ, so box alignment put the
+       date visibly above the line it belongs to. */
+    align-items: baseline;
+    padding-block: var(--space-inset-sm);
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  @media (min-width: 40rem) {
+    .cv__record {
+      grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+      column-gap: var(--space-inline-lg);
+    }
+  }
+
+  .cv__record-body {
+    display: grid;
+    /* Title and issuer are one unit, not two rows of a list: the gap was
+       reading as a paragraph break between them. */
+    gap: 0;
+  }
+
+  .cv__record-title {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* The date is a value and stays in mono; the issuer is the name of an
+     organisation and belongs to the same register as the employer line in a
+     station, which is set in the body face. */
+  .cv__record-date {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    line-height: var(--typography-label-line-height);
+    color: var(--color-text-muted);
+  }
+
+  .cv__record-issuer {
+    font-size: var(--typography-label-size);
+    line-height: var(--typography-label-line-height);
+    color: var(--color-text-muted);
+  }
+
+  .cv__record-description {
+    color: var(--color-text-secondary);
+    max-width: 62ch;
+  }
+
+  .cv__references {
+    color: var(--color-text-secondary);
+    padding-block-start: var(--space-inset-sm);
+  }
+
+  /* Only ever rendered from the private overlay: two per row, because a sheet
+     that names referees names two or three of them. */
+  .cv__referees {
+    list-style: none;
+    padding: 0;
+    padding-block-start: var(--space-inset-sm);
+    display: grid;
+    gap: var(--space-stack-md) var(--space-inline-xxl);
+  }
+
+  @media (min-width: 40rem) {
+    .cv__referees {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cv__referee-name {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Name, role, then the values — the same order and the same registers as
+     a station above: the role is language, the addresses are data. */
+  .cv__referee-role {
+    color: var(--color-text-secondary);
+    margin-block-end: var(--space-stack-xs);
+  }
+
+  .cv__referee-contact {
+    font-size: var(--typography-label-size);
+    color: var(--color-text-muted);
+  }
+
+  /* Mail and phone stack as one block; the step sits on the note that
+     follows them. It was on `.cv__referee-contact:last-of-type` before,
+     which matched nothing: name, role, contact and note are all <p>, so the
+     last <p> of the item is the note, never a contact line. */
+  /* A sentence, so it is set as one: body face, upright. In mono it was the
+     hardest line on the sheet to read, and no italic is loaded for either
+     family — the slant was synthesised. The muted tone does the work the
+     italic was meant to do. */
+  .cv__referee-misc {
+    margin-block-start: var(--space-stack-xs);
+    font-size: var(--typography-label-size);
+    color: var(--color-text-muted);
+  }
+
+  .cv__rail {
+    display: grid;
+    gap: var(--space-stack-lg);
+    align-content: start;
+  }
+
+  .cv__rail-label {
+    font-family: var(--typography-label-family);
+    font-size: var(--typography-label-size);
+    font-weight: var(--typography-label-weight);
+    letter-spacing: var(--typography-label-letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding-block-end: var(--space-inset-xs);
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  .cv__rail-list {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-stack-xs);
+    display: grid;
+    gap: var(--space-inline-xs);
+    font-size: var(--font-size-200);
+    color: var(--color-text-secondary);
+  }
+
+  /* Items that are sentences rather than terms: they wrap, so they need the
+     step between them to stay readable as separate entries. */
+  .cv__rail-list--prose {
+    gap: var(--space-inline-md);
+  }
+
+  .cv__rail-tools {
+    margin-block-start: var(--space-stack-xs);
+    font-size: var(--font-size-200);
+    color: var(--color-text-secondary);
+  }
+
+  /* Between the breakpoints the rail is a full-width band under the
+     stations; two columns keep it from running as one long list. */
+  @media (min-width: 40rem) and (max-width: 59.999rem) {
+    .cv__rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-inline-xxl);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Print — the PDF is this page, not a second document                 */
+  /* ------------------------------------------------------------------ */
+
+  @media print {
+    /* Paper is its own medium, and the sheet has its own scale for it: the
+       spacing comes from the print density in the token layer (@media print
+       in tokens.css), the sizes from the absolute print steps. Only the
+       typefaces stay what they are on screen. */
+    .cv {
+      /* Custom properties inherit, so redefining the semantic layer on the
+         article lands the sheet on paper values whatever theme the screen
+         was in — no fight with the [data-theme] rules on <html>. */
+      --color-surface-default: var(--color-neutral-0);
+      --color-text-primary: var(--color-neutral-1000);
+      --color-text-secondary: var(--color-neutral-800);
+      --color-text-muted: var(--color-neutral-600);
+      /* Hairlines on paper: at neutral-300 the separators between entries
+         read as a ruled form. Two steps lighter they do what a rule in a
+         printed document does — divide without being looked at. */
+      --color-border-default: var(--color-neutral-200);
+      --color-border-strong: var(--color-neutral-400);
+      --cv-rail: 7.5rem;
+      max-width: none;
+      /* The side margin of the sheet, so the head field can cancel it. */
+      padding-inline: var(--page-margin);
+      font-size: var(--font-size-print-sm);
+      color: var(--color-neutral-1000);
+      /* Field, ramp and portrait are the design, not decoration layered
+         behind text — they have to survive the browser default of not
+         printing backgrounds. */
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* The field bleeds into the page margin, so the sheet opens on colour
+       edge to edge like the poster it is modelled on. The top padding has to
+       give back what the first page gives up, or the eyebrow rides off the
+       top of the sheet. */
+    .cv__band {
+      margin-inline: calc(-1 * var(--page-margin));
+      padding: calc(var(--page-margin) + var(--space-stack-sm))
+        calc(var(--page-margin) + var(--space-7)) var(--space-stack-xl)
+        var(--page-margin);
+    }
+
+    .cv__ramp {
+      inline-size: var(--space-7);
+    }
+
+    .cv__name {
+      font-size: var(--font-size-print-xl);
+    }
+
+    .cv__section-title {
+      font-size: var(--font-size-print-lg);
+      /* A heading alone at the foot of a sheet is the one break to avoid. */
+      break-after: avoid;
+    }
+
+    .cv__entry-title {
+      font-size: var(--font-size-print-md);
+      line-height: var(--font-line-height-base);
+    }
+
+    /* Everything that carries prose sits on the body step ... */
+    .cv__role,
+    .cv__summary,
+    .cv__highlights,
+    .cv__record-title,
+    .cv__entry-org,
+    .cv__record-description,
+    .cv__references,
+    .cv__referee-name,
+    .cv__referee-role {
+      font-size: var(--font-size-print-sm);
+    }
+
+    /* ... and everything that carries data sits one step below it. */
+    .cv__contact,
+    .cv__eyebrow,
+    .cv__entry-period,
+    .cv__entry-place,
+    .cv__entry-fact,
+    .cv__mandate-client,
+    .cv__record-date,
+    .cv__record-issuer,
+    .cv__rail-label,
+    .cv__rail-list,
+    .cv__rail-tools,
+    .cv__referee-contact,
+    .cv__referee-misc {
+      font-size: var(--font-size-print-xs);
+    }
+
+    /* Every line of an entry that is not prose runs on the same leading. At
+       the reading line height of 1.5 the mono lines opened gaps of their own
+       between the title, the employer and the data, and the block lost its
+       rhythm. */
+    .cv__entry-org,
+    .cv__entry-period,
+    .cv__entry-place,
+    .cv__entry-fact,
+    .cv__mandate-client,
+    .cv__record-title,
+    .cv__record-date,
+    .cv__record-issuer,
+    .cv__referee-name,
+    .cv__referee-role,
+    .cv__referee-contact,
+    .cv__referee-misc {
+      line-height: var(--font-line-height-snug);
+    }
+
+    /* The rail keeps its column on paper: it is what makes the sheet read as
+       a CV rather than as a printed web page. Narrow and quiet — reference
+       material beside the stations, not a second story. Column count is set
+       explicitly because a print media query resolves its width against the
+       paper, not against the window that opened the dialog. */
+    .cv__body {
+      margin-block-start: var(--space-stack-xl);
+      padding-inline: 0;
+      grid-template-columns: var(--cv-rail) minmax(0, 1fr);
+      column-gap: var(--space-gutter);
+      align-items: baseline;
+    }
+
+    .cv__main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .cv__rail {
+      grid-column: 1;
+      grid-row: 1;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-stack-lg);
+    }
+
+    .cv__record {
+      grid-template-columns: minmax(0, 4rem) minmax(0, 1fr);
+      column-gap: var(--space-inline-lg);
+    }
+
+    /* One step tighter than the screen inset: on paper the rule between two
+       stations already separates them, and the padding only has to keep the
+       type off the line. */
+    .cv__entry {
+      padding-block: var(--space-inset-md);
+    }
+
+    .cv__entry,
+    .cv__record,
+    .cv__rail-block,
+    .cv__referees > li {
+      break-inside: avoid;
+    }
+
+    .cv__actions {
+      display: none;
+    }
+
+    /* Underlined blue link text on paper is noise: the addresses that matter
+       are printed in full in the contact line above. */
+    .cv :global(a) {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Not a selector, so it cannot be scoped — and it is this page's sheet
+     format, not the site's. The margin is a custom property because the head
+     field has to bleed back out over exactly this distance.
+
+     The side margins are zero and live on the article instead: content in a
+     page margin box is not painted, so a field that bleeds needs the paper
+     to end where the field ends. Top and bottom stay on @page, because those
+     have to repeat on every sheet, which an element's padding cannot do —
+     and the first sheet gives its top margin up so the head opens on colour
+     at the very edge. */
+  @page {
+    size: A4;
+    margin: 12mm 0;
+  }
+
+  @page :first {
+    margin-top: 0;
+  }
+
+  :root {
+    --page-margin: 12mm;
+  }
+</style>

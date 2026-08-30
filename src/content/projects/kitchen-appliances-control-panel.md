@@ -1,5 +1,6 @@
 ---
 title: Interaction patterns for novel kitchen appliances
+seoTitle: "Interaction patterns for kitchen appliances"
 subtitle: Innovation project for an oven control panel
 description: >-
   An innovation project around a new control element for ovens, exploring how a
@@ -7,6 +8,7 @@ description: >-
 period: "2016"
 role: Interaction Designer (intern)
 client: Household appliance manufacturer
+clientVia: stellar design und engineering GmbH
 keywords:
   - Interaction Design
   - Physical Prototyping

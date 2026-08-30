@@ -10,7 +10,7 @@
     },
     {
       "name": "strip",
-      "use": "Slim stacked switch column (scheme, density, reset) at the poster's edge; hue lives on the canvas, and the contrast badge stays with the full panel."
+      "use": "Slim stacked switch column (scheme, density, reset) at the poster's edge; hue lives on the canvas, and the contrast badge stays with the full panel. It has no heading, so the label prop names the group instead."
     }
   ],
   "usage": {
@@ -29,15 +29,21 @@
         "scenario": "Adding a second theming mechanism next to it",
         "reason": "State must stay on --hue, data-theme and data-density plus the pref-* storage keys the head script reads.",
         "alternative": "Extend ThemePanel; never introduce parallel state. Multiple instances are fine; they sync via the hue-change/pref-change events and use per-instance ids (useId)."
+      },
+      {
+        "scenario": "A second instance on a page left on the default label",
+        "reason": "The name is what distinguishes the instances for anyone navigating by regions or form controls. Two groups called \"Theme\" with identical fieldsets inside cannot be told apart, and the listing gives no way to choose.",
+        "alternative": "Pass label with the position it sits in, e.g. label=\"Theme, quick controls\" for the poster strip. The primary instance keeps the default."
       }
     ]
   },
   "tokenPrefixes": ["theme-panel"],
   "a11y": [
     "Native range input and radio groups inside labelled fieldsets",
-    "The panel is a section labelled by its own heading; headingLevel (\"h2\"-\"h4\") fits that heading into the surrounding outline instead of always emitting an h2 — h2 in the nav popover, h3 under a section heading, h4 inside the docs demo, which is an h3 itself",
+    "The panel is a section labelled by its own heading, the strip is a role=\"group\" labelled by the label prop; headingLevel (\"h2\"-\"h4\") fits that heading into the surrounding outline instead of always emitting an h2: h2 in the nav popover, h3 under a section heading, h4 inside the docs demo, which is an h3 itself",
+    "Every instance beyond the primary one is named through the label prop. Up to three panels coexist on one page, and unnamed they are that many identical \"Color scheme\" and \"Density\" groups in a screen reader's region and form listing. The visible heading stays the short mark either way: a non-default name is carried on the group itself (aria-label on the section, aria-label on the strip's role=\"group\"), so only the listing reads it. Radio grouping is already kept apart by useId; the label is what tells a listener which panel they landed in",
     "Without JS the panel does not render; the site keeps its defaults",
     "Scheme/density switches open a brief page-wide transition window (motion.mode via data-mode-transition); hue dragging stays instant, prefers-reduced-motion disables the window",
-    "Reset is a real button that restores the shipped defaults (hue 220, system scheme, normal density) and leaves no pref-* key behind; it is disabled — not hidden — while the theme is already at its defaults, so the control also reports the current state"
+    "Reset is a real button that restores the shipped defaults (hue 220, system scheme, normal density) and leaves no pref-* key behind; it is disabled, not hidden, while the theme is already at its defaults, so the control also reports the current state"
   ]
 }

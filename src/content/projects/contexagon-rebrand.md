@@ -1,5 +1,6 @@
 ---
 title: Splitting an Application for Museums into Four Products
+seoTitle: "Museum platform split into four modules"
 subtitle: Rebranding and UX consulting for a software boutique and its museum platform for interactive experiences
 description: >-
   A brand redesign and content architecture for Contexagon, and the work of
@@ -27,6 +28,7 @@ achievements:
   - Roughly sixty platform features reduced to four named modules
   - Logo redesign, corporate design manual, imagery and asset set
   - Heuristic evaluation of the platform to highlight UX and accessibility findings
+  - Three-layer token architecture proposed for Pulsar, from foundation through semantic to component level
 ---
 
 ## Task
@@ -44,7 +46,7 @@ The landing page followed the [StoryBrand framework by Donald Miller](https://st
 
 The next tasks involved creating a marketing concept for the platform. Pulsar provided rouglhy sixty capabilities which became **Collections**, **Guides**, **Spaces** and **Insights**, four modules that mapped mainly to the mental models of museum stakeholders, instead of the technological capabiltites.
 
-![Product page showing Pulsar split into four modules — Collections, Guides, Spaces and Insights](../../assets/projects/contexagon/contexagon-features_60_4.jpg)
+![Product page showing Pulsar split into four modules: Collections, Guides, Spaces and Insights](../../assets/projects/contexagon/contexagon-features_60_4.jpg)
 _Sixty features from Pulsar reduced to four modules_
 
 ## Evaluating the platform

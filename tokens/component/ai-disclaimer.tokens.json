@@ -4,7 +4,7 @@
     "offset": {
       "$value": "{space.stack.xl}",
       "$type": "dimension",
-      "$description": "Distance to the body above. A section step, not a paragraph step — the note has to read as a colophon, not as a last paragraph."
+      "$description": "Distance to the body above. A section step, not a paragraph step, because the note has to read as a colophon, not as a last paragraph."
     },
     "padding-block": {
       "$value": "{space.inset.md}",
@@ -20,7 +20,7 @@
       "color": {
         "$value": "{color.border.default}",
         "$type": "color",
-        "$description": "Hairline separating the note from the body — same rule vocabulary as the case facts band."
+        "$description": "Hairline separating the note from the body, in the same rule vocabulary as the case facts band."
       }
     },
     "label": {
@@ -34,7 +34,7 @@
       "color": {
         "$value": "{color.text.muted}",
         "$type": "color",
-        "$description": "Muted, the quietest proven text pairing — below the body it follows, still AA on every surface and hue."
+        "$description": "Muted, the quietest proven text pairing: below the body it follows, still AA on every surface and hue."
       },
       "size": {
         "$value": "{typography.label.size}",
