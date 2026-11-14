@@ -216,6 +216,8 @@ Alle Scripts (Build, Kontrast-Proof, Auditor) lesen ihre Pfade aus `scripts/ds.c
 
 Jede Komponente trägt eine co-located `<Name>.metadata.json`: `description`, `renderer`, `jsRequired`, `variants` (`name`/`use`), `props` (`name`/`type`/`required`/`default`/`description`), `usage.useCases`, `usage.antiPatterns` (`scenario`/`reason`/`alternative`), `keyboard` (`keys`/`action`), `tokenPrefixes`, `a11y`. Leere Arrays sind Aussagen, keine Lücken: `props: []` heißt „nimmt keine Props“, `keyboard: []` heißt „nimmt keine Tastatureingabe“. Dieselbe Datei dient zwei Konsumenten: AI-Tooling fragt sie ab, bevor es Komponenten anlegt oder ändert („prefer editing over creating"), und `ComponentDoc.astro` rendert daraus die Komponenten-Docs auf `/system` — menschen- und maschinenlesbare Dokumentation können nicht auseinanderlaufen.
 
+**Veröffentlichung für Maschinen.** Dieselben Quellen werden beim Build als Daten ausgeliefert: `/system/components.json` (das vollständige Komponenten-Inventar, jede Metadata-Datei unverändert plus Quellpfad), `/system/tokens.json` (jedes Token genau einmal, mit DTCG-Pfad, Custom Property, Ebene, Wert und den Abweichungen je Modus) und `/llms.txt` als Einstieg nach llmstxt.org, der Design System und Portfolio-Inhalte (Case Studies, Notes) ausdrücklich trennt. Die Aufbereitung liegt als reine Funktionen in `src/lib/system-data.ts` und ist getestet; die Endpunkte unter `src/pages` verdrahten nur die Globs. Anlass war ein Agenten-Audit, das Fakten nur dort fand, wo sie als Text oder Daten abrufbar waren.
+
 ### 12.3 Wiederverwendungs-Architektur (Schichtung)
 
 ```
