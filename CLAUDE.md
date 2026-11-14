@@ -35,7 +35,7 @@ Die Invarianten oben sind kein Prosaversprechen: `npm run audit` (`scripts/audit
 - **CSS-Klassennamen strikt nach BEM** (`block__element--modifier`), Blockname = Komponentenname in kebab-case (z. B. `theme-panel__slider--disabled`). Astros Scoped Styles dürfen genutzt werden, ersetzen aber nicht die BEM-Benennung. Theming-Zustände laufen über die Datenattribute/Custom Properties, nicht über zusätzliche Zustandsklassen. Gilt für Light-DOM-Komponenten; innerhalb künftiger Shadow-DOM-Komponenten (Lit) wird BEM nicht erzwungen.
 - Die Seite muss ohne JavaScript vollständig nutzbar sein (Default-Theme); JS erweitert nur.
 - Inline-Script im `<head>` liest `localStorage` vor dem ersten Paint (kein Theme-Flash).
-- **GitHub-Pages-User-Page:** Die Seite läuft unter `https://mgiang95.github.io/` (Repo `mgiang95.github.io`). `astro.config.mjs` braucht `site: 'https://mgiang95.github.io'`, kein `base`. Deployment via GitHub Actions (`withastro/action`). Der Ordner `/legacy` enthält nur den alten Stand als Migrationsquelle — nie deployen, nichts daraus importieren, nur Inhalte extrahieren.
+- **GitHub-Pages-User-Page:** Die Seite läuft unter `https://mgiang95.github.io/` (Repo `mgiang95.github.io`). `astro.config.mjs` braucht `site: 'https://mgiang95.github.io'`, kein `base`. Deployment via GitHub Actions (`withastro/action`). Die Migration ist abgeschlossen: Das alte Repo `mgiang95/me` ist archiviert und leitet per Redirect-Stubs auf die neuen URLs; der v1-Stand existiert nur noch in dessen Git-Historie.
 - `prefers-reduced-motion` respektieren: alle Transitions/Animationen dahinter abgesichert.
 - Semantisches HTML, Landmarks, sichtbarer Tastatur-Fokus, Skip-Link. Interaktive Elemente sind echte Buttons/Inputs mit Labels.
 

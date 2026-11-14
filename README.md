@@ -36,5 +36,4 @@ token pipeline. Full plan in [SPEC.md](SPEC.md), working rules in
 /src/lib           Build-time helpers (DTCG token flattening for /system)
 /src/layouts       Base layout
 /src/pages         index, projects, about, system
-/legacy            Old portfolio as migration source — never deployed, deleted after cutover
 ```

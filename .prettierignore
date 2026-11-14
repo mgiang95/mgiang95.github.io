@@ -15,9 +15,6 @@ dist/
 # It is a leaf page, not shared code. The token auditor still covers it.
 src/pages/system.astro
 
-# Migration source only, never deployed, never imported.
-legacy/
-
 # Local scratch scripts for generating the case-study figures. Git-excluded
 # working material like .figma-tmp/, so the build must not lint them.
 .figma-art/

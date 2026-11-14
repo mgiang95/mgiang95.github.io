@@ -157,7 +157,6 @@ Du musst nie von Hand deployen.
   /content.config.ts    Schemas: welche Felder jede Inhaltsart haben muss
   /assets               Bilder (werden von Astro optimiert)
   /lib                  Hilfsfunktionen (Farb-Mathe, Datum, Lesezeit …)
-/legacy                 Alter Website-Stand — nur Migrationsquelle, nie deployen
 ```
 
 ---
