@@ -5,6 +5,26 @@ live theming (hue slider, light/dark, density modes) on top of a real design
 token pipeline. Full plan in [SPEC.md](SPEC.md), working rules in
 [CLAUDE.md](CLAUDE.md).
 
+Live at <https://mgiang95.github.io/>.
+
+## Design system as data
+
+The design system behind the site is documented at
+<https://mgiang95.github.io/system> and published as data. The three files
+below are generated on every build from the same sources as that page:
+
+| File                                                                 | Content                                                                                                                                     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [llms.txt](https://mgiang95.github.io/llms.txt)                      | Entry point for language models: what the site is, the complete component list, the token naming rule                                       |
+| [components.json](https://mgiang95.github.io/system/components.json) | Every component with its variants, props (type, optionality, default), use cases, anti-patterns, keyboard behaviour and accessibility notes |
+| [tokens.json](https://mgiang95.github.io/system/tokens.json)         | Every token once, with DTCG path, CSS custom property, tier, value and per-mode overrides                                                   |
+
+The sources are the co-located [`*.metadata.json`](src/components) files and
+the DTCG files in [`/tokens`](tokens). The component inventory is complete: a
+component that is not in `components.json` does not exist in this system. The
+case studies and notes under [`src/content`](src/content) are portfolio
+content about other products, not components of it.
+
 ## Stack
 
 - **Astro** (static output, React islands later for the theme panel)
