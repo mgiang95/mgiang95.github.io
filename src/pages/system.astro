@@ -1084,6 +1084,11 @@ src/components/Button.astro
      and the links jump to them. */
   .system__components {
     display: grid;
+    /* An implicit column is `auto` and grows to its widest content, here
+       the unwrapped tab strip. minmax(0, 1fr) pins it to the container, so
+       the strip and the tables scroll inside it instead of widening the
+       page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-stack-md);
     align-items: start;
     margin-block-start: var(--space-stack-md);
