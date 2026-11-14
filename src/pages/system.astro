@@ -186,7 +186,7 @@ const componentTabs = [
           <text x="380" y="114" font-size="13" text-anchor="middle" class="system__diagram-label--on-accent">npm run build</text>
           <text x="380" y="136" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">Style Dictionary build</text>
           <text x="380" y="152" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">contrast proof, 360 hues</text>
-          <text x="380" y="168" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">auditor, 11 rules, tests</text>
+          <text x="380" y="168" font-size="11" text-anchor="middle" class="system__diagram-label--on-accent">auditor, 12 rules, tests</text>
           <text x="380" y="216" font-size="11" text-anchor="middle" class="system__diagram-label--faint">a violation stops the build</text>
 
           <!-- Outputs -->
@@ -280,7 +280,7 @@ const componentTabs = [
           <p>
             Every component ships a co-located JSON file with its description,
             use cases, anti-patterns and consumed tokens. The auditor pipe checks
-            that every component has one, and that none is orphaned.
+            that every component has one, that none is orphaned, and that the documented props match the ones the source declares.
           </p>
         </div>
       </li>
@@ -369,7 +369,7 @@ const componentTabs = [
     <h2 id="components-heading">Components</h2>
     <p class="system__note">
       All of the components contain a co-located <code>*.metadata.json</code> with
-      its description, used sub-componetns, use cases, anti-patterns and consumed tokens. The
+      its description, variants, props, use cases, anti-patterns, keyboard behaviour, accessibility notes and consumed tokens. The
       entries in the following table are rendered from those files and the same JSON is scanned by the AI
       tool as instructions on how to create or change a component.
     </p>
@@ -611,12 +611,12 @@ const componentTabs = [
       </p>
       <p>
         <strong>Executable governance.</strong> An auditor script encodes
-        eleven rules in three groups: token hierarchy (primitives reference
+        twelve rules in three groups: token hierarchy (primitives reference
         nothing, semantic references primitives, component references
         semantic, every reference resolves), authored CSS (no color literals,
         no px beyond hairlines, every custom property exists, components
         never consume primitives, BEM blocks match file names) and metadata
-        (every component carries one, none is orphaned). It runs
+        (every component carries one, none is orphaned, documented props match the source). It runs
         inside <code>npm run build</code>. A violation is a failed build, not a
         review comment.
       </p>
@@ -720,7 +720,7 @@ src/components/Button.astro
 …</code></pre>
       <p>
         The rules existed but the violations were shipped
-        anyway. Adding two semantic tokens resolved the six token violations. The checks now run with every build, covering contrast across all 360 hues and the eleven defined rules before the site is rendered.
+        anyway. Adding two semantic tokens resolved the six token violations. The checks now run with every build, covering contrast across all 360 hues and the twelve defined rules before the site is rendered.
       </p>
     </div>
   </section>

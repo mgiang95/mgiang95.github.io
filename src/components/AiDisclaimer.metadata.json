@@ -13,6 +13,14 @@
       "use": "Under a case study. The work described predates the write-up, so the claim is about the text only, not about the project. Set via kind=\"project\" on /projects/[slug]."
     }
   ],
+  "props": [
+    {
+      "name": "kind",
+      "type": "\"note\" | \"project\"",
+      "required": true,
+      "description": "Entry type the note sits under; decides the wording. No default on purpose: a fallback would quietly ship the wrong claim."
+    }
+  ],
   "usage": {
     "useCases": [
       "A note or case study whose text was tightened or smoothed with AI assistance while the content, structure and claims stayed the author's",
@@ -46,6 +54,7 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": ["ai-disclaimer"],
   "a11y": [
     "<aside> with aria-label \"AI disclosure\", the note is findable and skippable as its own region",

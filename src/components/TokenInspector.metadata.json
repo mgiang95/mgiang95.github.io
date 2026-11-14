@@ -17,6 +17,29 @@
       "use": "Hint form (square + visible text, inherits surrounding color) that sits in the hero's instrument row next to scheme/density (never inside the drag canvas: pointer capture would steal its clicks). Only one instance is active at a time; activating one deactivates the others."
     }
   ],
+  "props": [
+    {
+      "name": "tiers",
+      "type": "TierLists",
+      "required": false,
+      "default": "{ primitive: [], semantic: [], component: [] }",
+      "description": "Token custom property names per tier (primitive, semantic, component, each a string array), passed as JSON in the tiers attribute. Generated from the same DTCG files as the CSS."
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Square icon trigger for the instrument bar instead of the labelled text button."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "\"\"",
+      "description": "Visible text next to the compact square: the hint form. Only read when compact is set."
+    }
+  ],
   "usage": {
     "useCases": [
       "Site-wide in the instrument bar (compact): hover any element on any page and see its token diet",
@@ -36,6 +59,20 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Toggle inspecting while the trigger button has focus."
+    },
+    {
+      "keys": ["Tab"],
+      "action": "While inspecting, the lens follows keyboard focus and shows the tokens of the focused element."
+    },
+    {
+      "keys": ["Escape"],
+      "action": "Stops inspecting."
+    }
+  ],
   "tokenPrefixes": ["token-inspector", "button"],
   "a11y": [
     "Both triggers are real <button>s with aria-pressed; the compact pipette carries an aria-label; Escape deactivates",

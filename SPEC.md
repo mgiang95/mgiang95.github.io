@@ -206,7 +206,7 @@ Das System ist nicht nur für Menschen dokumentiert, sondern als abfragbare Date
 
 - **T1–T4** Token-Hierarchie: Primitives referenzieren nichts, Semantic nur Primitives, Component nur Semantic; jede Referenz muss existieren.
 - **C1–C5** Autoren-CSS: keine Farb-Literale, kein px außer 1–2px-Haarlinien, jede `var(--*)` existiert im generierten CSS, Komponenten konsumieren keine Primitives, BEM-Block = Dateiname.
-- **M1–M2** Metadata: jede Komponente hat eine `*.metadata.json` mit Pflichtfeldern (und umgekehrt — verwaiste Metadata ist ein Fehler); deklarierte `tokenPrefixes` existieren in `/tokens/component`.
+- **M1–M3** Metadata: jede Komponente hat eine `*.metadata.json` mit Pflichtfeldern (und umgekehrt — verwaiste Metadata ist ein Fehler); deklarierte `tokenPrefixes` existieren in `/tokens/component`; die dokumentierten `props` stimmen mit den in der Quelle deklarierten überein (Namen, Typen, Optionalität, Defaults — gelesen von `scripts/component-props.mjs` aus `interface Props` bzw. den Lit-`static properties`).
 
 Alle Scripts (Build, Kontrast-Proof, Auditor) lesen ihre Pfade aus `scripts/ds.config.mjs` und laufen unverändert in jedem Projekt, das die Token-Schicht übernimmt. Zusätzlich **P1** (Kontrast-Abdeckung): Jedes `color.text.*`/`color.interactive.*`-Semantic-Token muss in mindestens einem bewiesenen `PAIRS`-Paar vorkommen — so kann keine neue Farbe am AA-Beweis vorbei entstehen.
 
@@ -214,7 +214,7 @@ Alle Scripts (Build, Kontrast-Proof, Auditor) lesen ihre Pfade aus `scripts/ds.c
 
 ### 12.2 Component-Metadata als Single Source
 
-Jede Komponente trägt eine co-located `<Name>.metadata.json`: `description`, `renderer`, `jsRequired`, `variants`, `usage.useCases`, `usage.antiPatterns` (`scenario`/`reason`/`alternative`), optional `selectionCriteria`, `tokenPrefixes`, `a11y`. Dieselbe Datei dient zwei Konsumenten: AI-Tooling fragt sie ab, bevor es Komponenten anlegt oder ändert („prefer editing over creating"), und `ComponentDoc.astro` rendert daraus die Komponenten-Docs auf `/system` — menschen- und maschinenlesbare Dokumentation können nicht auseinanderlaufen.
+Jede Komponente trägt eine co-located `<Name>.metadata.json`: `description`, `renderer`, `jsRequired`, `variants` (`name`/`use`), `props` (`name`/`type`/`required`/`default`/`description`), `usage.useCases`, `usage.antiPatterns` (`scenario`/`reason`/`alternative`), `keyboard` (`keys`/`action`), `tokenPrefixes`, `a11y`. Leere Arrays sind Aussagen, keine Lücken: `props: []` heißt „nimmt keine Props“, `keyboard: []` heißt „nimmt keine Tastatureingabe“. Dieselbe Datei dient zwei Konsumenten: AI-Tooling fragt sie ab, bevor es Komponenten anlegt oder ändert („prefer editing over creating"), und `ComponentDoc.astro` rendert daraus die Komponenten-Docs auf `/system` — menschen- und maschinenlesbare Dokumentation können nicht auseinanderlaufen.
 
 ### 12.3 Wiederverwendungs-Architektur (Schichtung)
 

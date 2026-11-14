@@ -13,6 +13,36 @@
       "use": "Shows the field inside a bounded container without the bleed maths going wrong. For documentation only: the /system demo box, never a product placement."
     }
   ],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "required": false,
+      "default": "\"Interested in connecting?\"",
+      "description": "Headline of the field."
+    },
+    {
+      "name": "lead",
+      "type": "string",
+      "required": false,
+      "default": "\"I'd love to hear from you! Whether you have questions, or just feel like saying hi, don't hesitate to reach out.\"",
+      "description": "One or two sentences under the headline."
+    },
+    {
+      "name": "bleed",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Full bleed to the viewport edges. Set false only for a bounded documentation preview: the bleed maths needs the page layout as its containing block."
+    },
+    {
+      "name": "headingLevel",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "required": false,
+      "default": "\"h2\"",
+      "description": "Outline level of the headline: h2 as the closing section of a page, h4 inside the docs demo."
+    }
+  ],
   "usage": {
     "useCases": [
       "The last section of a page, after the content and before the site footer",
@@ -36,6 +66,16 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Tab"],
+      "action": "Moves through the three links in order: mail address, GitHub, LinkedIn."
+    },
+    {
+      "keys": ["Enter"],
+      "action": "Follows the focused link."
+    }
+  ],
   "tokenPrefixes": ["outro", "cloud"],
   "a11y": [
     "Section labelled by its own headline; the id is generated per instance. headingLevel (\"h2\" default, \"h3\"/\"h4\") fits the headline into the surrounding outline: h4 inside the docs demo, which is an h3 itself",

@@ -241,10 +241,15 @@ const { variant = "default" } = Astro.props;
 
 **Schritt 3 — Metadata schreiben.**
 `src/components/MeinBlock.metadata.json` mit den Pflichtfeldern `name`,
-`description`, `renderer`, `jsRequired`, `variants`, `usage.useCases`,
-`usage.antiPatterns`, `tokenPrefixes`, `a11y`. Am einfachsten: eine
-bestehende Datei (z. B. `Badge.metadata.json`) kopieren und anpassen.
-Der Auditor bricht ohne diese Datei den Build ab.
+`description`, `renderer`, `jsRequired`, `variants`, `props`,
+`usage.useCases`, `usage.antiPatterns`, `keyboard`, `tokenPrefixes`,
+`a11y`. Am einfachsten: eine bestehende Datei (z. B.
+`Button.metadata.json`) kopieren und anpassen. Der Auditor bricht ohne
+diese Datei den Build ab — und auch dann, wenn `props` nicht zu
+`interface Props` passt (Regel M3): Typ und Default stehen in der
+Metadata genau so wie im Quelltext, z. B. `"type": "\"primary\" | \"ghost\""`.
+Hat die Komponente keine Props oder nimmt sie keine Tastatureingabe,
+steht dort ein leeres Array.
 
 **Schritt 4 — Auf `/system` dokumentieren.**
 In `src/pages/system.astro` einen `ComponentDoc`-Eintrag ergänzen (den

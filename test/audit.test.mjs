@@ -43,6 +43,8 @@ test("audit: broken fixture fires every rule at least once", async () => {
     "C4",
     "C5",
     "M1",
+    "M2",
+    "M3",
     "P1",
     "A1",
   ]) {
@@ -90,4 +92,36 @@ test("audit: A1 catches both markdown and raw <img> without alt", async () => {
   assert.equal(a1.length, 2, JSON.stringify(a1, null, 2));
   assert.ok(a1.some((v) => v.message.includes("undescribed.png")));
   assert.ok(a1.some((v) => v.message.includes("<img>")));
+});
+
+test("audit: M3 reports every kind of drift between props and source", async () => {
+  const { violations } = await runAudit(fixtureConfig("bad"));
+  const m3 = violations.filter((v) => v.rule === "M3").map((v) => v.message);
+  const expected = [
+    `prop "dense" is declared`, // in the source, not documented
+    `"props" documents "ghost"`, // documented, not in the source
+    'prop "tone": type is `"calm" | "loud"` in the source',
+    `prop "label" is required in the source, documented as optional`,
+    'prop "size" has default `2` in the source, default `4` in the metadata',
+  ];
+  for (const part of expected) {
+    assert.ok(
+      m3.some((message) => message.includes(part)),
+      `expected an M3 violation containing: ${part}\ngot:\n${m3.join("\n")}`,
+    );
+  }
+  assert.equal(m3.length, expected.length, m3.join("\n"));
+});
+
+test("audit: M2 rejects reference fields in the wrong shape", async () => {
+  const { violations } = await runAudit(fixtureConfig("bad"));
+  const m2 = violations.filter((v) => v.rule === "M2").map((v) => v.message);
+  assert.ok(
+    m2.some((message) => message.startsWith(`"variants" must be`)),
+    "variants given as plain strings",
+  );
+  assert.ok(
+    m2.some((message) => message.startsWith(`"keyboard" must be`)),
+    "keyboard missing",
+  );
 });

@@ -4,12 +4,40 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
-    { "name": "primary", "use": "The one main action of a page or section." },
+    {
+      "name": "primary",
+      "use": "The one main action of a page or section: what the visitor should do next."
+    },
     {
       "name": "secondary",
-      "use": "Alternative actions next to a primary one."
+      "use": "Alternative actions next to a primary one, including cancel-type actions."
     },
-    { "name": "ghost", "use": "Tertiary actions with minimal visual weight." }
+    {
+      "name": "ghost",
+      "use": "Tertiary, low-emphasis utility actions with minimal visual weight."
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"ghost\"",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Visual weight of the action."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Link target. When given, the component renders an <a>; otherwise a <button>."
+    },
+    {
+      "name": "type",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "required": false,
+      "default": "\"button\"",
+      "description": "Native button type. Ignored when href is given."
+    }
   ],
   "usage": {
     "useCases": [
@@ -26,14 +54,24 @@
         "scenario": "Using Button for plain inline navigation",
         "reason": "Inline links inside copy should look like text, not controls.",
         "alternative": "A plain <a>, styled by the global link rules."
+      },
+      {
+        "scenario": "Button as a static label or status tag",
+        "reason": "A control that triggers nothing promises an action it does not have.",
+        "alternative": "Use Badge for static labels; Button is for actions and links."
       }
-    ],
-    "selectionCriteria": {
-      "usePrimary": "Main action the visitor should take",
-      "useSecondary": "Nearby alternatives, cancel-type actions",
-      "useGhost": "Low-emphasis utility actions"
-    }
+    ]
   },
+  "keyboard": [
+    {
+      "keys": ["Enter"],
+      "action": "Activates the button, or follows the link when href is given."
+    },
+    {
+      "keys": ["Space"],
+      "action": "Activates the <button> form only. The link form (href given) is followed with Enter."
+    }
+  ],
   "tokenPrefixes": ["button"],
   "a11y": [
     "href renders <a>, everything else a real <button> with an explicit type",

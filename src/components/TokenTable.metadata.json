@@ -4,6 +4,20 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "tokens",
+      "type": "FlatToken[]",
+      "required": true,
+      "description": "Flattened tokens to list, as returned by flattenTokens() in src/lib/tokens.ts."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible label for the table and its scroll region."
+    }
+  ],
   "usage": {
     "useCases": [
       "Token documentation sections on /system, fed by flattenTokens()"
@@ -16,6 +30,16 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Tab"],
+      "action": "Moves focus onto the scroll region."
+    },
+    {
+      "keys": ["Arrow Left", "Arrow Right"],
+      "action": "Scroll the table horizontally when it is wider than its container."
+    }
+  ],
   "tokenPrefixes": [],
   "a11y": [
     "Real <table> with scope=col headers and an aria-label",

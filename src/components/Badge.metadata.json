@@ -4,6 +4,7 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [],
   "usage": {
     "useCases": [
       "Keyword/tech tags on project cards and case studies",
@@ -22,6 +23,7 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": ["badge"],
   "a11y": [
     "Purely presentational <span>; the surrounding list provides semantics (aria-label on the <ul>)"

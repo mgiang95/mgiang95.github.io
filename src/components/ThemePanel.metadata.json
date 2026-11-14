@@ -13,6 +13,29 @@
       "use": "Slim stacked switch column (scheme, density, reset) at the poster's edge; hue lives on the canvas, and the contrast badge stays with the full panel. It has no heading, so the label prop names the group instead."
     }
   ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"panel\" | \"strip\"",
+      "required": false,
+      "default": "\"panel\"",
+      "description": "panel is the full instrument with heading, hue slider, scheme and density radios and contrast badge; strip is the slim switch column without hue slider and badge."
+    },
+    {
+      "name": "headingLevel",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "required": false,
+      "default": "\"h2\"",
+      "description": "Outline level of the panel heading: h2 in the nav popover, h3 under a section heading, h4 inside the docs demo. Ignored by the strip variant."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "\"Theme\"",
+      "description": "Accessible name of the whole control group. Give every instance beyond the primary one a name that says where it sits; the visible heading stays the same."
+    }
+  ],
   "usage": {
     "useCases": [
       "Hero of the home page: the visitor operates the system in the first seconds",
@@ -37,6 +60,28 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Tab"],
+      "action": "Moves between the controls: reset, hue slider (panel only), scheme and density. Each radio group is a single tab stop."
+    },
+    {
+      "keys": ["Arrow Left", "Arrow Down"],
+      "action": "Hue slider: one degree down. Radio group: selects the previous option, applied immediately."
+    },
+    {
+      "keys": ["Arrow Right", "Arrow Up"],
+      "action": "Hue slider: one degree up. Radio group: selects the next option, applied immediately."
+    },
+    {
+      "keys": ["Home", "End"],
+      "action": "Hue slider: jumps to 0 or 360."
+    },
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Reset button: restores the shipped defaults. The button is disabled while the theme is at its defaults."
+    }
+  ],
   "tokenPrefixes": ["theme-panel"],
   "a11y": [
     "Native range input and radio groups inside labelled fieldsets",

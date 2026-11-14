@@ -1,0 +1,41 @@
+{
+  "name": "Drift",
+  "description": "Fixture whose documented props no longer match the source.",
+  "renderer": "astro",
+  "jsRequired": false,
+  "variants": ["plain"],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Documented as optional, declared as required."
+    },
+    {
+      "name": "tone",
+      "type": "\"calm\" | \"shouty\"",
+      "required": false,
+      "default": "\"calm\"",
+      "description": "Documented with a value the source does not allow."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "Documented with a stale default."
+    },
+    {
+      "name": "ghost",
+      "type": "string",
+      "required": false,
+      "description": "Documented, but no longer declared."
+    }
+  ],
+  "usage": {
+    "useCases": ["Auditor M2/M3 fixture"],
+    "antiPatterns": []
+  },
+  "tokenPrefixes": [],
+  "a11y": ["Fixture only"]
+}

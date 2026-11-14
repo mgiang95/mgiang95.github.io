@@ -1,0 +1,14 @@
+---
+// Fixture: the metadata next to this file has drifted from these props in
+// every way M3 checks (missing, undeclared, type, optionality, default) and
+// breaks the M2 field shapes on top (variants as strings, no keyboard).
+interface Props {
+  label: string;
+  tone?: "calm" | "loud";
+  size?: number;
+  dense?: boolean;
+}
+const { label, tone = "calm", size = 2, dense } = Astro.props;
+---
+
+<p data-tone={tone} data-size={size} data-dense={dense}>{label}</p>
