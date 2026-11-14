@@ -1,13 +1,10 @@
 {
   "font": {
     "family": {
-      "$description": "One grotesque, one mono, one origin: Archivo (variable, poster DNA, wdth axis) for display AND body; Fragment Mono (a monospace derived from the Swiss grotesque form) for tokens, annotations, ordinals. Decision documented in the /system case study. Self-hosted via fontsource. The three \"Archivo Fallback …\" families are local system faces scaled to Archivo's metrics (@font-face in global.css), so text wraps the same before and after the webfont swaps in.",
+      "$description": "One grotesque, one mono, one origin: Archivo (variable, poster DNA, wdth axis) for display AND body; Fragment Mono (a monospace derived from the Swiss grotesque form) for tokens, annotations, ordinals. Decision documented in the /system case study. Self-hosted via fontsource. The body stack carries three \"Archivo Fallback …\" families: local system faces scaled to Archivo's regular metrics (@font-face in global.css), so running text wraps the same before and after the webfont swaps in. The display stack does not: its bold, expanded cut runs wider than a regular-matched face, so headings would gain a line on the swap (measured: case and note titles 3 → 4 lines on mobile).",
       "display": {
         "$value": [
           "Archivo Variable",
-          "Archivo Fallback Helvetica Neue",
-          "Archivo Fallback Arial",
-          "Archivo Fallback Roboto",
           "Helvetica Neue",
           "Helvetica",
           "Arial",

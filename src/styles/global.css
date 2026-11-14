@@ -1,6 +1,6 @@
 /* Global base styles. All values come from token custom properties. */
 
-/* Metric-matched fallbacks for Archivo, named in the font.family tokens.
+/* Metric-matched fallbacks for Archivo, named in the font.family.body token.
    Until the webfont arrives, text renders in a local system face; unscaled,
    Helvetica Neue / Arial / Roboto run wider than Archivo, so paragraphs wrap
    onto an extra line and jump when the swap happens (measured CLS 0.124 on
