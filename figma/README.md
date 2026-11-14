@@ -51,6 +51,11 @@ explicit exclusion list (`EXCLUDE` in the build script):
 - **Motion tokens** (`primitives/motion`, `semantic/motion`) — Figma variables
   cannot drive durations or easings, so exporting them would only add noise.
   Nothing references them from the exported tiers, so no aliases dangle.
+- **Measure tokens** (`primitives/measure`, `semantic/measure`) — line
+  lengths in em resolve against the font size of the text they constrain; a
+  Figma variable has no such context, and baking one fixed px value would be
+  wrong for every other text size. Nothing in the exported tiers references
+  them.
 - **Non-canonical mode variants** (`color-dark`, `space-tight`, `space-comfy`)
   — see "no modes" above.
 

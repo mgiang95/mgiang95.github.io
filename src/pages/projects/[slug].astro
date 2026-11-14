@@ -166,7 +166,7 @@ const relatedEntry = related ? await getEntry(related) : undefined;
      grids resolve to identical columns, so that has to be one definition
      rather than two that happen to match. */
   .case {
-    --case-measure: 1fr min(65ch, 100%) 1fr;
+    --case-measure: 1fr min(var(--measure-body), 100%) 1fr;
 
     display: grid;
     grid-template-columns: var(--case-measure);
@@ -267,7 +267,7 @@ const relatedEntry = related ? await getEntry(related) : undefined;
      under the client name and the fact stays as wide as the name itself. */
   .case__client-via {
     display: block;
-    max-inline-size: 26ch;
+    max-inline-size: var(--measure-label);
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     color: var(--color-text-muted);
@@ -285,7 +285,7 @@ const relatedEntry = related ? await getEntry(related) : undefined;
   /* Same measure as the article, so the prose column lands exactly under the
      heading: the side columns do the centring, and the text inside stays
      ranged left. No negative margins, no width calc — below the reading
-     measure min(65ch, 100%) resolves to 100%, the side columns collapse to
+     measure min(var(--measure-body), 100%) resolves to 100%, the side columns collapse to
      zero, and prose and figures share one edge without a media query. */
   .case__body {
     display: grid;

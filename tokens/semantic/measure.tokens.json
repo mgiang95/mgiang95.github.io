@@ -1,0 +1,39 @@
+{
+  "measure": {
+    "display": {
+      "$value": "{measure.29}",
+      "$type": "dimension",
+      "$description": "Display headlines in the expanded poster cut. The value keeps the composed line breaks of the poster headline at every viewport width."
+    },
+    "heading": {
+      "$value": "{measure.33}",
+      "$type": "dimension",
+      "$description": "Section headings and claims: a heading line short enough to read as one unit."
+    },
+    "label": {
+      "$value": "{measure.29}",
+      "$type": "dimension",
+      "$description": "Capped label lines: a long name wraps under itself instead of widening the fact it belongs to."
+    },
+    "brief": {
+      "$value": "{measure.55}",
+      "$type": "dimension",
+      "$description": "Short descriptions under a title: note teasers, value statements, subtitles."
+    },
+    "compact": {
+      "$value": "{measure.60}",
+      "$type": "dimension",
+      "$description": "Secondary text blocks beside or below running text: project row descriptions, highlights, decision bodies, the footer colophon."
+    },
+    "body": {
+      "$value": "{measure.65}",
+      "$type": "dimension",
+      "$description": "Running text: the default reading measure for prose, leads and article columns."
+    },
+    "wide": {
+      "$value": "{measure.72}",
+      "$type": "dimension",
+      "$description": "Wide blocks: summaries and logs, the classic 72-character measure."
+    }
+  }
+}

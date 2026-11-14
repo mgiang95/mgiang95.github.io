@@ -362,11 +362,11 @@ const more = (
     /* Archivo's width axis, put to work: expanded display cut for the
        poster — the typeface is parametric like everything else here. */
     font-stretch: 115%;
-    max-width: 24ch;
+    max-width: var(--measure-display);
   }
 
   .poster__description {
-    max-width: 65ch;
+    max-width: var(--measure-body);
     font-size: var(--typography-lead-size);
     color: var(--color-text-secondary);
   }
@@ -385,7 +385,7 @@ const more = (
     font-size: var(--typography-label-size);
     /* Held to the text column so the readouts stop running into the half of
        the field the mark occupies — the line wraps instead of colliding. */
-    max-inline-size: 60ch;
+    max-inline-size: var(--measure-compact);
   }
 
   /* Pushed to the trailing edge of the instrument row — control typography,
@@ -474,7 +474,7 @@ const more = (
     font-weight: var(--font-weight-bold);
     font-size: var(--font-size-700);
     line-height: var(--font-line-height-tight);
-    max-width: 24ch;
+    max-width: var(--measure-heading);
   }
 
   /* A hover lens is pointless on touch; narrow screens lose it like the
@@ -544,7 +544,7 @@ const more = (
   }
 
   .poster__lead {
-    max-width: 65ch;
+    max-width: var(--measure-body);
     margin-block-start: var(--space-stack-sm);
     font-size: var(--typography-lead-size);
     color: var(--color-text-secondary);
@@ -572,11 +572,11 @@ const more = (
   }
 
   .foundations__head h2 {
-    max-width: 32ch;
+    max-width: var(--measure-heading);
   }
 
   .foundations__lead {
-    max-width: 65ch;
+    max-width: var(--measure-body);
     font-size: var(--typography-lead-size);
     color: var(--color-text-secondary);
   }
@@ -754,7 +754,7 @@ const more = (
   }
 
   .foundations__close {
-    max-width: 65ch;
+    max-width: var(--measure-body);
     color: var(--color-text-secondary);
   }
 
@@ -798,7 +798,7 @@ const more = (
   }
 
   .work__system-subtitle {
-    max-width: 55ch;
+    max-width: var(--measure-brief);
     color: var(--color-text-secondary);
   }
 

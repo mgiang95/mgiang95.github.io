@@ -95,7 +95,7 @@ const clips = reel.clips.map((clip) => ({
 
 <style>
   .notes__lead {
-    max-width: 64ch;
+    max-width: var(--measure-body);
     margin-block-start: var(--space-stack-md);
     font-size: var(--typography-lead-size);
     color: var(--color-text-secondary);
@@ -107,7 +107,7 @@ const clips = reel.clips.map((clip) => ({
      is capped narrower for it; sharing it would tie the head's measure to a
      decision made about the list. */
   .notes__copy {
-    max-width: 64ch;
+    max-width: var(--measure-body);
     margin-block-start: var(--space-stack-md);
     color: var(--color-text-secondary);
   }
@@ -128,7 +128,7 @@ const clips = reel.clips.map((clip) => ({
 
   .notes__log {
     margin-block-start: var(--space-stack-xl);
-    max-width: 72ch;
+    max-width: var(--measure-wide);
   }
 
   .notes__draft {
@@ -178,7 +178,7 @@ const clips = reel.clips.map((clip) => ({
   }
 
   .notes__description {
-    max-width: 55ch;
+    max-width: var(--measure-brief);
     color: var(--color-text-secondary);
   }
 

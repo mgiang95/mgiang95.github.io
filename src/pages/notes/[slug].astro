@@ -96,7 +96,7 @@ const { Content } = await render(entry);
      and reused by the nested body grid: the prose column only lines up with
      the heading above it as long as both grids resolve to identical tracks. */
   .post {
-    --post-measure: minmax(0, 1fr) min(65ch, 100%) minmax(0, 1fr);
+    --post-measure: minmax(0, 1fr) min(var(--measure-body), 100%) minmax(0, 1fr);
 
     display: grid;
     grid-template-columns: var(--post-measure);

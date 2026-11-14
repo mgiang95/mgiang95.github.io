@@ -34,14 +34,18 @@ const HUE = config.figmaBakedHue;
 
 /**
  * Deliberately excluded from the export (documented in figma/README.md):
- * motion tokens (Figma variables cannot drive durations/easings) and the
- * non-canonical mode variants — no modes in Figma, only light/normal ship.
+ * motion tokens (Figma variables cannot drive durations/easings), measure
+ * tokens (em resolves against the text it constrains, which a variable has
+ * no notion of) and the non-canonical mode variants — no modes in Figma,
+ * only light/normal ship.
  * Everything else is globbed per tier, so new token files are picked up
  * automatically instead of silently missing from Figma.
  */
 const EXCLUDE = new Set([
   "primitives/motion.tokens.json",
   "semantic/motion.tokens.json",
+  "primitives/measure.tokens.json",
+  "semantic/measure.tokens.json",
   "semantic/color-dark.tokens.json",
   "semantic/space-tight.tokens.json",
   "semantic/space-comfy.tokens.json",

@@ -54,7 +54,7 @@ const { kind } = Astro.props;
   .ai-disclaimer {
     /* The measure of the body it follows: the note is read, so it sits on the
        same reading axis rather than running the full container width. */
-    max-inline-size: 65ch;
+    max-inline-size: var(--measure-body);
     margin-block-start: var(--ai-disclaimer-offset);
     padding-block-start: var(--ai-disclaimer-padding-block);
     border-block-start: 1px solid var(--ai-disclaimer-rule-color);

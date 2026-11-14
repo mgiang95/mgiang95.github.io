@@ -103,7 +103,7 @@ const { meta, tokens } = Astro.props;
   }
 
   .component-doc__description {
-    max-width: 65ch;
+    max-width: var(--measure-body);
     margin-block-start: var(--space-stack-xs);
     color: var(--color-text-secondary);
   }
@@ -136,7 +136,7 @@ const { meta, tokens } = Astro.props;
   }
 
   .component-doc__rules ul {
-    max-width: 65ch;
+    max-width: var(--measure-body);
     margin-block-start: var(--space-stack-xs);
     padding-inline-start: var(--space-inset-lg);
     display: grid;

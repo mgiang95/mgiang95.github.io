@@ -1,0 +1,11 @@
+{
+  "measure": {
+    "$description": "Line-length scale. Keys count characters of the body face (Archivo 400, wdth 100), whose '0' is 0.572em wide; values are em, so a measure scales with the text it constrains, as ch did. Not ch itself: ch follows whichever face is rendered at the moment, so until the webfont arrives the column is narrower and the text re-wraps when it swaps in (measured CLS 0.121 on /system, desktop). Recompute the em values if the body face changes.",
+    "29": { "$value": "16.59em", "$type": "dimension" },
+    "33": { "$value": "18.88em", "$type": "dimension" },
+    "55": { "$value": "31.46em", "$type": "dimension" },
+    "60": { "$value": "34.32em", "$type": "dimension" },
+    "65": { "$value": "37.18em", "$type": "dimension" },
+    "72": { "$value": "41.18em", "$type": "dimension" }
+  }
+}

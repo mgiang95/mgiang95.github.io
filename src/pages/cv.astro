@@ -524,12 +524,12 @@ const railGroups = [
     margin-block-start: var(--space-stack-xs);
   }
 
-  /* 72 characters: the classic measure, and the width at which the summary
-     and the contact block below it end on the same right edge. At 58ch the
-     paragraph stopped visibly short of the addresses and the head read as
-     two blocks of different width. */
+  /* measure.wide, 72 characters: the classic measure, and the width at which
+     the summary and the contact block below it end on the same right edge.
+     At 58 the paragraph stopped visibly short of the addresses and the head
+     read as two blocks of different width. */
   .cv__summary {
-    max-width: 72ch;
+    max-width: var(--measure-wide);
     margin-block-start: var(--space-stack-md);
   }
 
@@ -800,7 +800,7 @@ const railGroups = [
 
   .cv__record-description {
     color: var(--color-text-secondary);
-    max-width: 62ch;
+    max-width: var(--measure-compact);
   }
 
   .cv__references {

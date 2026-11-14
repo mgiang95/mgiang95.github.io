@@ -487,7 +487,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
   .site-footer__colophon {
     display: grid;
     gap: var(--space-stack-xs);
-    max-inline-size: 60ch;
+    max-inline-size: var(--measure-compact);
   }
 
   /* Spacing, not a separator glyph, sets the links apart. */

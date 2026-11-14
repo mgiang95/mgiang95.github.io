@@ -335,7 +335,7 @@ const axisTemplate = steps
      instead of the whole column — so the heading and the first line sit in
      the same place on both pages and switching between them does not jump. */
   .about__bio .prose {
-    max-width: 64ch;
+    max-width: var(--measure-body);
     margin-block-start: var(--space-stack-md);
   }
 
@@ -434,7 +434,7 @@ const axisTemplate = steps
   .about__value-body {
     display: grid;
     gap: var(--space-stack-xs);
-    max-width: 54ch;
+    max-width: var(--measure-brief);
   }
 
   /* The ordinal hangs in its own track, so every title starts on one axis.
@@ -604,13 +604,13 @@ const axisTemplate = steps
     list-style: none;
     margin: 0;
     padding: 0;
-    max-width: 65ch;
+    max-width: var(--measure-body);
   }
 
   /* Highlights reuse the site's prose list vocabulary (chevron markers)
      via the prose/prose--compact wrapper; no extra list styling here. */
   .about__highlights {
-    max-width: 60ch;
+    max-width: var(--measure-compact);
   }
 
   /* Certifications as a Swiss index table — same pattern as the project
@@ -681,7 +681,7 @@ const axisTemplate = steps
     /* Half step: a full stack-xs detaches the description from its title
        (same optical rule as the timeline head). */
     margin-block-start: calc(var(--space-stack-xs) / 2);
-    max-width: 60ch;
+    max-width: var(--measure-compact);
     font-size: var(--font-size-200);
     color: var(--color-text-secondary);
   }
