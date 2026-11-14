@@ -3,7 +3,44 @@
   "description": "Disclosure on native <details>/<summary>. Keyboard, state and semantics come from the browser, zero JS shipped. Plus/minus text marker; hairline separators in the default variant, none in the bare one.",
   "renderer": "astro",
   "jsRequired": false,
-  "variants": ["default", "bare"],
+  "variants": [
+    {
+      "name": "default",
+      "use": "Stacked list of disclosures: hairline separators above and below."
+    },
+    {
+      "name": "bare",
+      "use": "Inside a host block that already draws its own boundary (timeline entry, card): no hairlines."
+    }
+  ],
+  "props": [
+    {
+      "name": "summary",
+      "type": "string",
+      "required": true,
+      "description": "Visible summary text: the line that toggles the section."
+    },
+    {
+      "name": "headingLevel",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "required": false,
+      "description": "Wraps the summary in a heading of this level, so a collapsed section stays in the document outline. Omitted, the summary is plain text."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Expanded on load."
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"bare\"",
+      "required": false,
+      "default": "\"default\"",
+      "description": "default carries hairlines above and below for stacked lists; bare drops them inside a block that already draws the boundary."
+    }
+  ],
   "usage": {
     "useCases": [
       "Long reference sections that would otherwise dominate the page (token tables on /system)",
@@ -23,6 +60,12 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Toggle the section while its summary has focus. Native <summary> behaviour, no script."
+    }
+  ],
   "tokenPrefixes": ["accordion"],
   "a11y": [
     "Native <details>/<summary>: toggle is keyboard-operable (Enter/Space) and exposed as a button with expanded state",

@@ -1,11 +1,12 @@
 ---
 interface Props {
   label: string;
+  tone?: "calm" | "loud";
 }
-const { label } = Astro.props;
+const { label, tone = "calm" } = Astro.props;
 ---
 
-<button class="button button--primary">{label}</button>
+<button class="button button--primary" data-tone={tone}>{label}</button>
 <style>
   .button {
     color: var(--button-text);

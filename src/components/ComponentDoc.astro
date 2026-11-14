@@ -4,6 +4,12 @@
  * co-located *.metadata.json. The metadata is the single source of truth:
  * the same JSON an AI assistant queries before creating or changing
  * components also produces these human-readable docs, so they cannot drift.
+ *
+ * Every fact is rendered as text next to the word that names it (Variants,
+ * Props, Keyboard, Accessibility): a row of rendered examples tells a
+ * reader what a variant looks like, but not what it is called. A component
+ * without props or keyboard input says so instead of omitting the section,
+ * so "none" is an answer and not a gap.
  */
 import type { FlatToken } from "../lib/tokens";
 import TokenTable from "./TokenTable.astro";
@@ -21,11 +27,21 @@ export interface ComponentMeta {
   renderer: string;
   jsRequired: boolean;
   variants: { name: string; use: string }[];
+  /** Mirrors the component's declared props; the auditor (M3) keeps it true. */
+  props: {
+    name: string;
+    type: string;
+    required: boolean;
+    /** Default as written in the source, e.g. `"primary"` or `false`. */
+    default?: string;
+    description: string;
+  }[];
   usage: {
     useCases: string[];
     antiPatterns: AntiPattern[];
-    selectionCriteria?: Record<string, string>;
   };
+  /** One row per behaviour; empty when the component takes no keyboard input. */
+  keyboard: { keys: string[]; action: string }[];
   tokenPrefixes: string[];
   a11y: string[];
 }
@@ -59,8 +75,8 @@ const { meta, tokens } = Astro.props;
     <slot />
   </div>
 
-  <div class="component-doc__usage">
-    <div class="component-doc__rules">
+  <div class="component-doc__sections">
+    <div class="component-doc__section">
       <h4>Use for</h4>
       <ul>
         {meta.usage.useCases.map((useCase) => <li>{useCase}</li>)}
@@ -68,7 +84,7 @@ const { meta, tokens } = Astro.props;
     </div>
     {
       meta.usage.antiPatterns.length > 0 && (
-        <div class="component-doc__rules">
+        <div class="component-doc__section">
           <h4>Don&rsquo;t</h4>
           <ul>
             {meta.usage.antiPatterns.map((anti) => (
@@ -81,6 +97,127 @@ const { meta, tokens } = Astro.props;
         </div>
       )
     }
+    {
+      meta.variants.length > 0 && (
+        <div class="component-doc__section">
+          <h4>Variants</h4>
+          <table
+            class="component-doc__table"
+            aria-label={`${meta.name} variants`}
+          >
+            <thead>
+              <tr>
+                <th scope="col">Variant</th>
+                <th scope="col">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {meta.variants.map((variant) => (
+                <tr>
+                  <th scope="row">{variant.name}</th>
+                  <td>{variant.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    <div class="component-doc__section">
+      <h4>Props</h4>
+      {
+        meta.props.length > 0 ? (
+          <div
+            class="component-doc__scroll"
+            role="region"
+            aria-label={`${meta.name} props`}
+            tabindex="0"
+          >
+            <table
+              class="component-doc__table"
+              aria-label={`${meta.name} props`}
+            >
+              <thead>
+                <tr>
+                  <th scope="col">Prop</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {meta.props.map((prop) => (
+                  <tr>
+                    <th scope="row">
+                      <code>{prop.name}</code>
+                    </th>
+                    <td>
+                      <code>{prop.type}</code>
+                    </td>
+                    <td>
+                      {prop.default !== undefined ? (
+                        <code>{prop.default}</code>
+                      ) : prop.required ? (
+                        "required"
+                      ) : (
+                        "none"
+                      )}
+                    </td>
+                    <td>{prop.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>Takes no props.</p>
+        )
+      }
+    </div>
+    <div class="component-doc__section">
+      <h4>Keyboard</h4>
+      {
+        meta.keyboard.length > 0 ? (
+          <table
+            class="component-doc__table"
+            aria-label={`${meta.name} keyboard behaviour`}
+          >
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {meta.keyboard.map((row) => (
+                <tr>
+                  <th scope="row">
+                    {row.keys.map((key, index) => (
+                      <>
+                        {index > 0 && ", "}
+                        <kbd>{key}</kbd>
+                      </>
+                    ))}
+                  </th>
+                  <td>{row.action}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p>
+            Takes no keyboard input: nothing in the component itself is
+            focusable.
+          </p>
+        )
+      }
+    </div>
+    <div class="component-doc__section">
+      <h4>Accessibility</h4>
+      <ul>
+        {meta.a11y.map((note) => <li>{note}</li>)}
+      </ul>
+    </div>
   </div>
 
   {
@@ -120,13 +257,19 @@ const { meta, tokens } = Astro.props;
     background: var(--color-surface-default);
   }
 
-  .component-doc__usage {
+  .component-doc__sections {
     display: grid;
     gap: var(--space-stack-sm);
     margin-block-end: var(--space-stack-sm);
   }
 
-  .component-doc__rules h4 {
+  /* A grid item may not shrink below its content by default; the props
+     table has to, so its scroll region can take over. */
+  .component-doc__section {
+    min-inline-size: 0;
+  }
+
+  .component-doc__section h4 {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
     font-weight: var(--typography-label-weight);
@@ -135,7 +278,7 @@ const { meta, tokens } = Astro.props;
     color: var(--color-text-secondary);
   }
 
-  .component-doc__rules ul {
+  .component-doc__section ul {
     max-width: var(--measure-body);
     margin-block-start: var(--space-stack-xs);
     padding-inline-start: var(--space-inset-lg);
@@ -143,12 +286,58 @@ const { meta, tokens } = Astro.props;
     gap: var(--space-stack-xs);
   }
 
-  .component-doc__rules li {
+  .component-doc__section li,
+  .component-doc__section p {
     color: var(--color-text-secondary);
   }
 
-  .component-doc__rules strong {
+  .component-doc__section p {
+    max-width: var(--measure-body);
+    margin-block-start: var(--space-stack-xs);
+  }
+
+  .component-doc__section strong {
     color: var(--color-text-primary);
     font-weight: var(--typography-label-weight);
+  }
+
+  /* Wider than a phone viewport: the wrapper is a focusable region so the
+     table can be scrolled by keyboard, as in TokenTable. */
+  .component-doc__scroll {
+    overflow-x: auto;
+  }
+
+  .component-doc__table {
+    border-collapse: collapse;
+    inline-size: 100%;
+    margin-block-start: var(--space-stack-xs);
+    font-size: var(--typography-label-size);
+  }
+
+  .component-doc__table th {
+    text-align: start;
+    font-family: var(--typography-label-family);
+    font-weight: var(--typography-label-weight);
+    white-space: nowrap;
+  }
+
+  .component-doc__table thead th {
+    color: var(--color-text-secondary);
+  }
+
+  .component-doc__table tbody th {
+    color: var(--color-text-primary);
+  }
+
+  .component-doc__table th,
+  .component-doc__table td {
+    padding: var(--space-inset-xs) var(--space-inline-lg) var(--space-inset-xs)
+      0;
+    border-block-end: 1px solid var(--color-border-default);
+    vertical-align: top;
+  }
+
+  .component-doc__table td {
+    color: var(--color-text-secondary);
   }
 </style>

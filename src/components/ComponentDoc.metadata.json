@@ -1,9 +1,23 @@
 {
   "name": "ComponentDoc",
-  "description": "Renders one /system component entry from the component's co-located metadata JSON: profile badges, description, demo slot, usage rules and token table.",
+  "description": "Renders one /system component entry from the component's co-located metadata JSON: profile badges, description, demo slot, usage rules, variants, props, keyboard behaviour, accessibility notes and token table.",
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "meta",
+      "type": "ComponentMeta",
+      "required": true,
+      "description": "The component's parsed *.metadata.json."
+    },
+    {
+      "name": "tokens",
+      "type": "FlatToken[]",
+      "required": false,
+      "description": "Flattened component tokens for the token table. Omit for components that use semantic tokens only."
+    }
+  ],
   "usage": {
     "useCases": ["Component documentation entries on /system"],
     "antiPatterns": [
@@ -14,9 +28,12 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": [],
   "a11y": [
     "One <article> per component with a heading hierarchy (h3/h4)",
-    "The badge row is a role=\"group\" with an aria-label naming it as the technical profile; without the role, a <p> drops the label"
+    "The badge row is a role=\"group\" with an aria-label naming it as the technical profile; without the role, a <p> drops the label",
+    "Variants, props and keyboard behaviour are real tables with scope=col and scope=row headers and an aria-label naming the component",
+    "The props table sits in a focusable role=\"region\" with the same label, so it can be scrolled by keyboard when it is wider than its container"
   ]
 }

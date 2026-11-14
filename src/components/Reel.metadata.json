@@ -9,6 +9,20 @@
       "use": "Portrait clips at 4:5 in the right columns of a text row (About: personal footage instead of a portrait photo; Notes: what the gaps between entries are spent on)."
     }
   ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the whole reel."
+    },
+    {
+      "name": "clips",
+      "type": "Clip[]",
+      "required": true,
+      "description": "Clips in play order. Each entry has src (video URL from an asset import), poster (ImageMetadata, the still shown before the clip loads) and alt (what the clip shows: the accessible name of the video)."
+    }
+  ],
   "usage": {
     "useCases": [
       "Short personal or atmospheric footage that replaces a single static photo",
@@ -32,6 +46,16 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Tab"],
+      "action": "Moves to the Pause/Play button, then to Skip. Both appear only once the script runs."
+    },
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Activate the focused button: Pause/Play stops or resumes the rotation, Skip shows the next clip and resumes playing."
+    }
+  ],
   "tokenPrefixes": ["reel"],
   "a11y": [
     "Real <button> elements for pause/play and skip; the label switches between Pause and Play",

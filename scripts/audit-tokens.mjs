@@ -22,7 +22,12 @@
  *   M1  every component has a co-located metadata file, and every metadata
  *       file has a component — stale metadata is an error, not a leftover
  *   M2  metadata carries the decision fields (description, useCases,
- *       antiPatterns) and its declared token prefixes exist in /tokens
+ *       antiPatterns), the reference fields the docs render (variants,
+ *       props, keyboard, a11y) in their documented shape, and its declared
+ *       token prefixes exist in /tokens
+ *   M3  the documented props mirror the ones the component declares: same
+ *       names, same types, same optionality and defaults — a prop cannot be
+ *       added, renamed or retyped without its documentation following
  *
  * Contrast coverage rule:
  *   P1  every semantic color.text.* / color.interactive.* token appears in
@@ -43,6 +48,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { declaredProps, normalize } from "./component-props.mjs";
 
 /** Flattens a DTCG tree into { dotPath: rawValue } entries. */
 function flatten(node, prefix = [], out = {}) {
@@ -286,11 +292,13 @@ export async function runAudit(config) {
   /* Component metadata                                                 */
   /* ---------------------------------------------------------------- */
 
-  const componentNames = new Set(
+  /** Component name -> source file. */
+  const componentSources = new Map(
     componentFiles
       .filter((f) => /\.(astro|tsx|ts)$/.test(f) && !f.endsWith(".d.ts"))
-      .map((f) => path.basename(f).replace(/\.(astro|tsx|ts)$/, "")),
+      .map((f) => [path.basename(f).replace(/\.(astro|tsx|ts)$/, ""), f]),
   );
+  const componentNames = new Set(componentSources.keys());
   const metadataFiles = componentFiles.filter((f) =>
     f.endsWith(".metadata.json"),
   );
@@ -321,6 +329,67 @@ export async function runAudit(config) {
     Object.keys(tiers.component).map((p) => p.split(".")[0]),
   );
 
+  /** True when `value` is an array whose entries all pass `isEntry`. */
+  const isListOf = (value, isEntry) =>
+    Array.isArray(value) && value.every((entry) => entry && isEntry(entry));
+
+  // M3 — documented props against the ones the source declares.
+  function auditProps(file, documentedProps, sourceFile, source) {
+    const { shape, props: declared } = declaredProps(sourceFile, source);
+    const documented = new Map(documentedProps.map((p) => [p.name, p]));
+
+    for (const prop of declared) {
+      const doc = documented.get(prop.name);
+      if (!doc) {
+        fail(
+          file,
+          "M3",
+          `prop "${prop.name}" is declared in ${sourceFile} but missing from "props"`,
+        );
+        continue;
+      }
+      documented.delete(prop.name);
+
+      if (normalize(doc.type) !== prop.type) {
+        fail(
+          file,
+          "M3",
+          `prop "${prop.name}": type is \`${prop.type}\` in the source, \`${doc.type}\` in the metadata`,
+        );
+      }
+      // Lit declares neither optionality nor defaults in a readable form.
+      if (shape !== "interface") continue;
+
+      if (doc.required !== prop.required) {
+        const word = (required) => (required ? "required" : "optional");
+        fail(
+          file,
+          "M3",
+          `prop "${prop.name}" is ${word(prop.required)} in the source, documented as ${word(doc.required)}`,
+        );
+      }
+      const documentedDefault =
+        doc.default === undefined ? null : normalize(doc.default);
+      if (documentedDefault !== prop.default) {
+        const show = (value) =>
+          value === null ? "no default" : `default \`${value}\``;
+        fail(
+          file,
+          "M3",
+          `prop "${prop.name}" has ${show(prop.default)} in the source, ${show(documentedDefault)} in the metadata`,
+        );
+      }
+    }
+
+    for (const name of documented.keys()) {
+      fail(
+        file,
+        "M3",
+        `"props" documents "${name}", which ${sourceFile} does not declare (the auditor reads \`interface Props\` or Lit \`static properties\`)`,
+      );
+    }
+  }
+
   for (const file of metadataFiles) {
     let meta;
     try {
@@ -336,6 +405,40 @@ export async function runAudit(config) {
       fail(file, "M2", `"usage.useCases" must list at least one use case`);
     if (!Array.isArray(meta.usage?.antiPatterns))
       fail(file, "M2", `"usage.antiPatterns" must be an array (may be empty)`);
+    if (!isListOf(meta.variants, (v) => v.name && v.use))
+      fail(
+        file,
+        "M2",
+        `"variants" must be an array of { name, use } ([] = no variants)`,
+      );
+    const isKeyRow = (row) =>
+      row.action && isListOf(row.keys, Boolean) && row.keys.length > 0;
+    if (!isListOf(meta.keyboard, isKeyRow))
+      fail(
+        file,
+        "M2",
+        `"keyboard" must be an array of { keys: [], action } ([] = takes no keyboard input)`,
+      );
+    if (!isListOf(meta.a11y, (note) => typeof note === "string"))
+      fail(file, "M2", `"a11y" must be an array of notes`);
+
+    const isProp = (p) =>
+      p.name && p.type && p.description && typeof p.required === "boolean";
+    if (!isListOf(meta.props, isProp)) {
+      fail(
+        file,
+        "M2",
+        `"props" must be an array of { name, type, required, description } with an optional default ([] = no props)`,
+      );
+    } else if (componentSources.has(name)) {
+      const sourceFile = componentSources.get(name);
+      auditProps(
+        file,
+        meta.props,
+        sourceFile,
+        await readFile(sourceFile, "utf8"),
+      );
+    }
     if (!Array.isArray(meta.tokenPrefixes)) {
       fail(
         file,

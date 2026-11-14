@@ -4,6 +4,14 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "project",
+      "type": "CollectionEntry<\"projects\">",
+      "required": true,
+      "description": "Entry of the projects content collection. Title, client, period, keywords and hero image are read from it."
+    }
+  ],
   "usage": {
     "useCases": [
       "The work index on the home page: one row per featured case study, stacked vertically"
@@ -21,6 +29,12 @@
       }
     ]
   },
+  "keyboard": [
+    {
+      "keys": ["Enter"],
+      "action": "Opens the case study. The whole row is one link."
+    }
+  ],
   "tokenPrefixes": [],
   "a11y": [
     "Whole row is one link; the image is decorative (empty alt)",

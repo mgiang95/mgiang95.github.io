@@ -4,6 +4,14 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "caption",
+      "type": "string",
+      "required": false,
+      "description": "Caption text. Omit for a plain bordered figure."
+    }
+  ],
   "usage": {
     "useCases": [
       "Captioned images in authored pages (/system, /about)",
@@ -22,6 +30,7 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": ["figure"],
   "a11y": [
     "Real <figure>/<figcaption> association, no ARIA needed",

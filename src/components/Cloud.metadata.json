@@ -4,6 +4,14 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "class",
+      "type": "string",
+      "required": false,
+      "description": "Class from the consumer. Size, placement and cropping belong to the context that prints the mark. Any other attribute is passed through to the element."
+    }
+  ],
   "usage": {
     "useCases": [
       "Cropped brand mark bleeding off an accent zone (home poster field, closing field) for visual dynamics",
@@ -27,6 +35,7 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": ["cloud"],
   "a11y": [
     "Decorative: aria-hidden and pointer-events: none, it carries no meaning and takes no focus",

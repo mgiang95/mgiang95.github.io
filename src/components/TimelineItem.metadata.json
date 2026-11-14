@@ -4,10 +4,60 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [
-    { "name": "work", "use": "Employment stations: filled accent square." },
+    {
+      "name": "work",
+      "use": "Employment stations: filled accent square."
+    },
     {
       "name": "education",
       "use": "Degrees and studies: outlined accent square."
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Role or degree, for example Design System Engineer."
+    },
+    {
+      "name": "meta",
+      "type": "string",
+      "required": true,
+      "description": "Institution or company, including location."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "Human-readable period, for example 2018 – 2020."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false,
+      "description": "Supplementary period note, for example an earlier internship at the same place."
+    },
+    {
+      "name": "facts",
+      "type": "string[]",
+      "required": false,
+      "default": "[]",
+      "description": "Data lines such as grade or focus: metadata, not achievements."
+    },
+    {
+      "name": "type",
+      "type": "\"work\" | \"education\"",
+      "required": false,
+      "default": "\"work\"",
+      "description": "Entry type. Drives the marker coding and the page-level filter."
+    },
+    {
+      "name": "headingLevel",
+      "type": "\"h3\" | \"h4\"",
+      "required": false,
+      "default": "\"h3\"",
+      "description": "Outline level of the entry title: h3 under the timeline's section heading, h4 inside the docs demo."
     }
   ],
   "usage": {
@@ -28,6 +78,7 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": ["timeline"],
   "a11y": [
     "Entry title is a heading; headingLevel (\"h3\" default, \"h4\") fits it under the surrounding section instead of a fixed level: h4 inside the docs demo, which is an h3 itself",

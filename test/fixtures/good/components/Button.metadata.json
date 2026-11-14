@@ -4,10 +4,31 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible button text."
+    },
+    {
+      "name": "tone",
+      "type": "\"calm\" | \"loud\"",
+      "required": false,
+      "default": "\"calm\"",
+      "description": "Fixture prop with a default."
+    }
+  ],
   "usage": {
     "useCases": ["Auditor happy-path fixture"],
     "antiPatterns": []
   },
+  "keyboard": [
+    {
+      "keys": ["Enter", "Space"],
+      "action": "Activate the button."
+    }
+  ],
   "tokenPrefixes": ["button"],
   "a11y": ["Real button element"]
 }

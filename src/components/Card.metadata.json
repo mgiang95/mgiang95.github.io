@@ -4,10 +4,19 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "as",
+      "type": "string",
+      "required": false,
+      "default": "\"div\"",
+      "description": "Element to render as, for example article or li, so the DOM role matches the context."
+    }
+  ],
   "usage": {
     "useCases": [
       "Grouped content blocks that need a raised surface",
-      "Simple teasers where ProjectCard would be too specific"
+      "Simple teasers where ProjectRow would be too specific"
     ],
     "antiPatterns": [
       {
@@ -17,11 +26,12 @@
       },
       {
         "scenario": "Rebuilding project teasers from raw Card",
-        "reason": "Duplicates ProjectCard's layout decisions (image, keywords, hover).",
-        "alternative": "Use ProjectCard for anything fed by the projects collection."
+        "reason": "Duplicates ProjectRow's layout decisions (image, keywords, hover).",
+        "alternative": "Use ProjectRow for anything fed by the projects collection."
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": ["card"],
   "a11y": ["Pass as=\"article\"/\"li\" so the DOM role matches the context"]
 }

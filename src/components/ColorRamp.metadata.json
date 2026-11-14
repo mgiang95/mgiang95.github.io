@@ -4,6 +4,20 @@
   "renderer": "astro",
   "jsRequired": false,
   "variants": [],
+  "props": [
+    {
+      "name": "tokens",
+      "type": "FlatToken[]",
+      "required": true,
+      "description": "Flattened color tokens of one ramp, as returned by flattenTokens() in src/lib/tokens.ts."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Ramp name shown as caption, for example color.accent."
+    }
+  ],
   "usage": {
     "useCases": ["Primitive ramp documentation on /system"],
     "antiPatterns": [
@@ -14,6 +28,7 @@
       }
     ]
   },
+  "keyboard": [],
   "tokenPrefixes": [],
   "a11y": [
     "Swatches are aria-hidden; each step is labelled by its token step as text"
