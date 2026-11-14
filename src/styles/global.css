@@ -1,5 +1,39 @@
 /* Global base styles. All values come from token custom properties. */
 
+/* Metric-matched fallbacks for Archivo, named in the font.family tokens.
+   Until the webfont arrives, text renders in a local system face; unscaled,
+   Helvetica Neue / Arial / Roboto run wider than Archivo, so paragraphs wrap
+   onto an extra line and jump when the swap happens (measured CLS 0.124 on
+   /system, mobile). size-adjust matches each face's average glyph width to
+   Archivo's; the overrides align ascent and descent. Font metrics, not
+   design values: derived with Capsize (@capsizecss/core createFontStack,
+   Archivo xWidthAvg 440/1000) — regenerate if the body face changes. */
+@font-face {
+  font-family: "Archivo Fallback Helvetica Neue";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  ascent-override: 89.7955%;
+  descent-override: 21.4773%;
+  line-gap-override: 0%;
+  size-adjust: 97.7778%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback Arial";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 88.9575%;
+  descent-override: 21.2769%;
+  line-gap-override: 0%;
+  size-adjust: 98.6988%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Regular"), local("Roboto-Regular");
+  ascent-override: 88.7627%;
+  descent-override: 21.2302%;
+  size-adjust: 98.9155%;
+}
+
 *,
 *::before,
 *::after {
