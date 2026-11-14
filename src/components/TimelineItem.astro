@@ -43,7 +43,7 @@ const {
 <li class={`timeline-item timeline-item--${type}`}>
   <span class="timeline-item__marker" aria-hidden="true"></span>
   <div class="timeline-item__content">
-    <p class="timeline-item__period">{period}{note && ` · ${note}`}</p>
+    <p class="timeline-item__period">{period}{note && `, ${note}`}</p>
     <Heading class="timeline-item__title">{title}</Heading>
     <p class="timeline-item__meta">{meta}</p>
     {facts.map((fact) => <p class="timeline-item__fact">{fact}</p>)}

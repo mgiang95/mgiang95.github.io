@@ -4,7 +4,7 @@
   "references": [
     {
       "name": "Full Name",
-      "role": "Role · Company",
+      "role": "Role, Company",
       "email": "name@company.com",
       "phone": "+41 00 000 00 00",
       "misc": "How this person knows the work"

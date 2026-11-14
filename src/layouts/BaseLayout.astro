@@ -182,7 +182,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
         }
         <div class="site-footer__colophon">
           <p class="site-footer__note">
-            <code>v{pkg.version}</code> · <code>{tokenCount} tokens</code> · Astro
+            <code>v{pkg.version}</code>, <code>{tokenCount} tokens</code>, Astro
             + React + Lit
           </p>
           <p class="site-footer__authorship">
@@ -191,9 +191,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
           </p>
         </div>
         <p class="site-footer__links">
-          <a href={contact.github}>GitHub</a> ·
-          <a href={contact.linkedin}>LinkedIn</a> ·
-          <a href={`mailto:${contact.email}`}>Email</a> ·
+          <a href={contact.github}>GitHub</a>
+          <a href={contact.linkedin}>LinkedIn</a>
+          <a href={`mailto:${contact.email}`}>Email</a>
           <a href="/imprint">Imprint</a>
         </p>
         <p class="site-footer__copyright">© 2026 Michael Giang</p>
@@ -490,7 +490,11 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     max-inline-size: 60ch;
   }
 
+  /* Spacing, not a separator glyph, sets the links apart. */
   .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-inline-md);
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
   }

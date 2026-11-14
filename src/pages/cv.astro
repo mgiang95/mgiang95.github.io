@@ -226,7 +226,7 @@ const railGroups = [
                     <h3 class="cv__entry-title">{entry.data.title}</h3>
                     <p class="cv__entry-period">
                       {formatPeriod(entry.data.dateStart, entry.data.dateEnd)}
-                      {entry.data.note && ` · ${entry.data.note}`}
+                      {entry.data.note && `, ${entry.data.note}`}
                     </p>
                   </div>
                   <div class="cv__entry-row">
@@ -286,7 +286,7 @@ const railGroups = [
                     <h3 class="cv__entry-title">{entry.data.title}</h3>
                     <p class="cv__entry-period">
                       {formatPeriod(entry.data.dateStart, entry.data.dateEnd)}
-                      {entry.data.note && ` · ${entry.data.note}`}
+                      {entry.data.note && `, ${entry.data.note}`}
                     </p>
                   </div>
                   <div class="cv__entry-row">
@@ -393,7 +393,7 @@ const railGroups = [
         }
         <div class="cv__rail-block">
           <p class="cv__rail-label">Tools</p>
-          <p class="cv__rail-tools">{cv.tools.join(" · ")}</p>
+          <p class="cv__rail-tools">{cv.tools.join(", ")}</p>
         </div>
         {
           /* Last in the rail: the facts that are not qualifications but say
