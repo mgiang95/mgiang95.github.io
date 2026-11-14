@@ -41,7 +41,8 @@ const { meta, tokens } = Astro.props;
 
 <article class="component-doc">
   <h3>{meta.name}</h3>
-  <p class="component-doc__meta" aria-label="Technical profile">
+  {/* role=group: on a bare <p>, aria-label is ignored by assistive tech. */}
+  <p class="component-doc__meta" role="group" aria-label="Technical profile">
     <Badge>{meta.renderer}</Badge>
     <Badge>{meta.jsRequired ? "requires JS" : "no JS used"}</Badge>
     <Badge>

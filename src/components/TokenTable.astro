@@ -8,14 +8,14 @@ import type { FlatToken } from "../lib/tokens";
 
 interface Props {
   tokens: FlatToken[];
-  /** Accessible label for the table. */
+  /** Accessible label for the table and its scroll region. */
   label: string;
 }
 
 const { tokens, label } = Astro.props;
 ---
 
-<div class="token-table__scroll">
+<div class="token-table__scroll" role="region" aria-label={label} tabindex="0">
   <table class="token-table" aria-label={label}>
     <thead>
       <tr>
@@ -52,6 +52,8 @@ const { tokens, label } = Astro.props;
 </div>
 
 <style>
+  /* Wider than a phone viewport: the wrapper is a focusable region so the
+     table can be scrolled by keyboard, not only by touch or trackpad. */
   .token-table__scroll {
     overflow-x: auto;
   }

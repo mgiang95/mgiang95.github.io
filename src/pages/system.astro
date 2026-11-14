@@ -136,7 +136,7 @@ const componentTabs = [
     </p>
 
     <figure class="system__diagram">
-      <div class="system__diagram-scroll">
+      <div class="system__diagram-scroll" role="region" aria-labelledby="pipeline-title" tabindex="0">
         <svg
           viewBox="0 0 760 320"
           role="img"
@@ -632,7 +632,7 @@ const componentTabs = [
     </div>
 
     <figure class="system__diagram">
-      <div class="system__diagram-scroll">
+      <div class="system__diagram-scroll" role="region" aria-labelledby="guardrail-title" tabindex="0">
         <svg
           viewBox="0 0 760 280"
           role="img"
@@ -709,7 +709,7 @@ const componentTabs = [
         prose version, it found 11 violations: six
         primitive-token usages across five components.
       </p>
-      <pre class="system__audit-log" aria-label="Excerpt of the first audit run"><code>Design system audit: 11 violation(s)
+      <pre class="system__audit-log" role="region" aria-label="Excerpt of the first audit run" tabindex="0"><code>Design system audit: 11 violation(s)
 
 src/components/Badge.astro
   ✘ [C4] var(--font-line-height-base) is a primitive:
@@ -1009,6 +1009,9 @@ src/components/Button.astro
     margin-block-end: var(--space-stack-md);
   }
 
+  /* Narrow screens scroll the diagrams sideways. A scroll container that
+     holds nothing focusable is unreachable by keyboard, so it is a named,
+     focusable region itself (same for the audit log below). */
   .system__diagram-scroll {
     overflow-x: auto;
   }

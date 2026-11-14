@@ -19,6 +19,7 @@
   "tokenPrefixes": [],
   "a11y": [
     "Real <table> with scope=col headers and an aria-label",
-    "Swatches are aria-hidden; the value is always shown as text"
+    "Swatches are aria-hidden; the value is always shown as text",
+    "The horizontal scroll wrapper is a focusable role=\"region\" named by the same label, so a table wider than the viewport can be scrolled by keyboard"
   ]
 }

@@ -17,6 +17,6 @@
   "tokenPrefixes": [],
   "a11y": [
     "One <article> per component with a heading hierarchy (h3/h4)",
-    "The badge row carries an aria-label naming it as the technical profile"
+    "The badge row is a role=\"group\" with an aria-label naming it as the technical profile; without the role, a <p> drops the label"
   ]
 }
