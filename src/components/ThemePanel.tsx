@@ -94,10 +94,13 @@ export default function ThemePanel({
 
   const [hue, setHue] = useState<number>(() =>
     readInitial(() => {
-      const v = Number(
-        document.documentElement.style.getPropertyValue("--hue"),
-      );
-      return Number.isFinite(v) && v > 0 ? v : DEFAULT_HUE;
+      // Same rule as the head script. An unset property reads as "", and
+      // Number("") is 0 — a valid hue — so emptiness is checked, not v > 0.
+      const raw = document.documentElement.style
+        .getPropertyValue("--hue")
+        .trim();
+      const v = raw === "" ? NaN : Number(raw);
+      return Number.isFinite(v) && v >= 0 && v <= 360 ? v : DEFAULT_HUE;
     }, DEFAULT_HUE),
   );
   const [scheme, setScheme] = useState<Scheme>(() =>

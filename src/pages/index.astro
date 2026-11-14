@@ -277,9 +277,14 @@ const more = (
 
   if (canvas) {
     const html = document.documentElement;
-    const currentHue = () =>
-      Number.parseFloat(getComputedStyle(html).getPropertyValue("--hue")) ||
-      220;
+    // Hue 0 is a valid value: fall back only when nothing parses, not on
+    // a falsy number.
+    const currentHue = () => {
+      const v = Number.parseFloat(
+        getComputedStyle(html).getPropertyValue("--hue"),
+      );
+      return Number.isFinite(v) ? v : 220;
+    };
 
     if (readout) readout.textContent = String(Math.round(currentHue()));
 
