@@ -46,6 +46,12 @@
 
 html {
   color-scheme: light;
+  /* Pairs with the clip on body below. An overflow value set on body alone
+     is handed to the viewport and stops applying to body itself, so the
+     page stayed scrollable sideways by the clipped sliver. With a value on
+     the root too, the root's is the one handed over and body keeps its own,
+     which is what actually clips. */
+  overflow-x: clip;
 }
 
 [data-theme="dark"] {
