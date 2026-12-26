@@ -194,7 +194,13 @@ const railGroups = [
           /* Decorative: the h1 beside it carries the identity, and a repeated
              name would only add noise for a screen reader and for a parser. */
         }
-        <Image class="cv__portrait" src={portrait} alt="" loading="eager" />
+        <Image
+          class="cv__portrait"
+          src={portrait}
+          alt=""
+          loading="eager"
+          layout="none"
+        />
         <div class="cv__ramp" aria-hidden="true">
           {
             ACCENT_RAMP_STEPS.map((step) => (
@@ -504,6 +510,20 @@ const railGroups = [
     grid-auto-rows: 1fr;
   }
 
+  /* Phones: slimmer margins and half the ramp. At full size they left so
+     little room that the ramp covered the end of the contact lines and the
+     name broke inside a word. */
+  @media screen and (max-width: 39.99rem) {
+    .cv__band {
+      padding-inline: var(--space-inset-lg)
+        calc(var(--space-6) + var(--space-inset-sm));
+    }
+
+    .cv__ramp {
+      inline-size: var(--space-6);
+    }
+  }
+
   .cv__eyebrow {
     font-family: var(--typography-label-family);
     font-size: var(--typography-label-size);
@@ -558,12 +578,19 @@ const railGroups = [
 
   /* Icon and value on one line, the value never broken inside: the hyphen in
      a profile URL is a break opportunity, and the line split "michael-" from
-     "giang". */
+     "giang". Only from the two-column width up: on a narrow screen with
+     enlarged text spacing (WCAG 1.4.12) a wrapped value beats a cut one. */
   .cv__contact-row {
     display: flex;
     align-items: center;
     gap: var(--space-inline-md);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+  }
+
+  @media print, (min-width: 40rem) {
+    .cv__contact-row {
+      white-space: nowrap;
+    }
   }
 
   /* Sized in em, so the mark scales with the row it belongs to. The accent
@@ -949,7 +976,7 @@ const railGroups = [
     }
 
     .cv__ramp {
-      inline-size: var(--space-7);
+      inline-size: var(--space-6);
     }
 
     .cv__name {
