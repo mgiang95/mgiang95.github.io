@@ -76,6 +76,7 @@
   "tokenPrefixes": ["token-inspector", "button"],
   "a11y": [
     "Both triggers are real <button>s with aria-pressed; the compact pipette carries an aria-label; Escape deactivates",
+    "The triggers repeat the global focus ring inside the shadow root, which global styles do not reach",
     "Follows keyboard focus (focusin), not only the pointer",
     "Overlay and panel are aria-hidden and pointer-transparent: a visual lens, never an interaction target"
   ]

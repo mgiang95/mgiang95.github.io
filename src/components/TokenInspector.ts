@@ -79,6 +79,13 @@ export class TokenInspector extends LitElement {
   }
 
   static styles = css`
+    /* The global focus ring does not reach into the shadow root — without
+       this the triggers fall back to the browser's own. */
+    button:focus-visible {
+      outline: 2px solid var(--color-interactive-default);
+      outline-offset: 2px;
+    }
+
     /* Label trigger reuses the shared button component tokens (secondary
        variant): one component CSS contract, rendered by a third renderer. */
     .trigger--label {
