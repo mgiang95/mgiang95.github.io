@@ -185,7 +185,7 @@ Seiten befüllen (Projekte, About/Timeline, Meta-Case-Study), Token-Inspector, F
 
 **Phase 0 — Migration vorbereiten:** Alt-Code aus dem `me`-Repo nach `/legacy` kopieren, Content-Harvest in Content Collections, Bilder übernehmen.
 
-**Phase 6 — Deployment & Cutover** _(umgesetzt bis auf den Lighthouse/axe-Durchlauf)_**:** GitHub-Actions-Workflow, Pages-Source auf „GitHub Actions", Links/Assets auf der Live-URL verifizieren, Lighthouse/axe-Check, dann Redirects im alten `me`-Repo einrichten und `me` archivieren, `/legacy` löschen.
+**Phase 6 — Deployment & Cutover** _(umgesetzt)_**:** GitHub-Actions-Workflow, Pages-Source auf „GitHub Actions", Links/Assets auf der Live-URL verifizieren, Lighthouse/axe-Check, dann Redirects im alten `me`-Repo einrichten und `me` archivieren, `/legacy` löschen.
 
 **Phase 7 — AI-Ready-Schicht** _(umgesetzt, vorgezogen vor Phase 6)_: Governance-Auditor, Component-Metadata als gemeinsame Quelle für Docs und AI-Tooling, pfad-konfigurierbare Pipeline. Details in §12.
 
