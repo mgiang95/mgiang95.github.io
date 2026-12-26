@@ -42,9 +42,9 @@ interface Props {
    * instance beyond the primary one a name that says where it sits.
    *
    * It does not change the visible heading, which stays the short mark the
-   * design asks for. A non-default name is applied to the group itself
-   * (aria-label on the section, which wins over the heading reference), so
-   * only the listing reads it.
+   * design asks for. A non-default name is applied to the group itself as
+   * aria-label, in place of the heading reference: aria-labelledby would win
+   * over it and give every panel the same name again.
    */
   label?: string;
 }
@@ -320,8 +320,9 @@ export default function ThemePanel({
   return (
     <section
       className="theme-panel"
-      aria-labelledby={`theme-panel-heading-${uid}`}
-      {...(label === "Theme" ? {} : { "aria-label": label })}
+      {...(label === "Theme"
+        ? { "aria-labelledby": `theme-panel-heading-${uid}` }
+        : { "aria-label": label })}
     >
       <div className="theme-panel__head">
         <Heading
