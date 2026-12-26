@@ -44,6 +44,10 @@ content about other products, not components of it.
 | `npm run build`   | Token build + production build to `./dist/`  |
 | `npm run preview` | Preview the production build locally         |
 
+`npm install` also activates the pre-commit hook in [`.githooks`](.githooks): it
+rebuilds the tokens and runs `npm run audit`, and blocks the commit on a
+violation.
+
 ## Structure
 
 ```

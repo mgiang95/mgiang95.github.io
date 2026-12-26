@@ -1,0 +1,15 @@
+#!/bin/sh
+# Blocks a commit that violates a design system invariant (npm run audit).
+# Activated by the "prepare" script in package.json on every npm install.
+
+# Git clients started from the GUI may not have nvm's node on their PATH.
+if ! command -v npm >/dev/null 2>&1 && [ -s "$HOME/.nvm/nvm.sh" ]; then
+  . "$HOME/.nvm/nvm.sh"
+fi
+
+# The auditor reads the generated, git-ignored tokens.css: rebuild it first,
+# otherwise it would judge the commit against stale tokens.
+if ! { output=$(npm run --silent tokens 2>&1) && output=$(npm run --silent audit 2>&1); }; then
+  printf '%s\n\nCommit blocked: token build or audit failed.\n' "$output" >&2
+  exit 1
+fi
