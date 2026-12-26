@@ -60,6 +60,8 @@ const { Content } = await render(entry);
           <Image
             src={hero.image}
             alt={hero.alt}
+            loading="eager"
+            fetchpriority="high"
             widths={[720, 1200, 1800]}
             sizes="(min-width: 64rem) 60rem, 100vw"
           />

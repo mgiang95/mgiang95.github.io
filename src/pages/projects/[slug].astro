@@ -58,6 +58,8 @@ const relatedEntry = related ? await getEntry(related) : undefined;
           class="case__hero"
           src={heroImage}
           alt=""
+          loading="eager"
+          fetchpriority="high"
           widths={[720, 1200, 1800]}
           sizes="(min-width: 76rem) 72rem, 100vw"
         />

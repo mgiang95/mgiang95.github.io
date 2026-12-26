@@ -23,6 +23,11 @@ export default defineConfig({
     // "Redesign: WinCredit 3" story the old URL promised.
     "/projects/wincredit-redesign": "/projects/wincredit-ux-patterns",
   },
+  image: {
+    // Images in markdown have no way to name their own widths. This gives
+    // them a srcset, so a phone does not download the 1920px original.
+    layout: "constrained",
+  },
   markdown: {
     // ![image] + *caption* paragraphs become <figure>/<figcaption>.
     rehypePlugins: [rehypeFigure],
