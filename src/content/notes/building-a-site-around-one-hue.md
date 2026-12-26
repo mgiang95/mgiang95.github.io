@@ -1,73 +1,52 @@
 ---
 title: "Building a site around a single hue"
-description: "OKLCH holds lightness steady while the hue turns, which is what makes a runtime hue slider workable. It does not make the contrast safe, so the build proves that separately."
+description: "How the hue slider on this site works: one color scale in OKLCH, three layers of tokens and a contrast check for every hue."
 date: 2026-08-16
-draft: true
+draft: false
 aiAssisted: true
 ---
 
-Every colour on this site comes from one number. There is a `--hue` custom
-property on the root element, the slider in the header writes to it, and every
-surface, text colour and border follows. I picked the approach up from talks
-and write-ups around CSS Day 2023, where the new colour spaces were the theme
-of the year, and it took me a while to understand why HSL could not do the
-same job.
+You can change the color of this website with the hue slider on the menubar. I wanted to try out a dynamic tokenized CSS structure to design a new palette for each hue while keeping the text readable.
 
-## Lightness in HSL is a coordinate, not a perception
+## Why I use OKLCH instead of HSL
 
-`hsl(60 100% 50%)` and `hsl(240 100% 50%)` claim the same lightness. One is a
-yellow that hurts to look at, the other a blue deep enough to carry white
-text. Turn the hue and the perceived brightness moves with it, so a colour
-ladder built on HSL has to be corrected by hand at every hue. That is fine for
-a fixed palette and impossible for a slider.
+In the HSL color model, yellow and blue can both have the same lightness value, but the yellow looks much brighter. If you only change the hue, the brightness changes as well. However in OKLCH, colors with the same lightness value also look about equally light.
 
-OKLCH separates the three properly. `L` is perceptual lightness, `C` is
-chroma, `H` is the hue angle. Hold `L` and `C`, turn `H`, and the colours stay
-about as light as each other.
+The inspiration came from Matthias Ott and his talk [Web Design Engineering With the New CSS](https://www.youtube.com/watch?v=su6WA0kUUJE) at CSS Day 2024 in Amsterdam. He treats CSS as a design material, and color palettes in OKLCH are one part of it.
 
-## What that buys
+## One scale from light to dark
 
-The primitives are a fixed ladder. Every step has a set lightness and chroma,
-and the hue is the same variable everywhere:
+I built the color scales with 11 steps from 50 to 950, similar to the scales in Tailwind or Radix. The low numbers mean light colors and high numbers are darker. There is also a gray scale with a small tint of the same hue.
 
 ```css
+--color-accent-100: oklch(0.94 0.03 var(--hue));
 --color-accent-600: oklch(0.525 0.13 var(--hue));
---color-neutral-200: oklch(0.92 0.008 var(--hue));
 ```
 
-Nothing else in the system knows about hue. Semantic tokens point at ladder
-steps, components point at semantic tokens, and the slider writes one number
-that the whole page inherits. No JavaScript recalculates anything, because
-custom properties already do that work.
+Lightness and chroma are fixed for each step. Basically the slider on the menubar above only changes `--hue`, and the browser updates it with a JavaScript listener dynamically for every connected color.
 
-Light and dark run on the same ladder. The two themes are not two palettes,
-they are two mappings: the semantic tokens point at different rungs, and the
-rungs themselves never change. Adding a theme means writing a mapping, not
-picking colours again.
+## Components don't know the color
 
-## The part I had wrong
+A button doesn't know that it is blue. It only knows that it uses the color for interactive elements. There are three layers of tokens for that. Alice Packard explains the idea well in [Organize your variables in 3 levels of collections](https://www.alicepackarddesign.com/blog/organize-your-variables-in-3-levels-of-collections).
 
-Perceptual lightness is not WCAG luminance.
+```css
+/* Primitive: the raw color */
+--color-accent-600: oklch(0.525 0.13 var(--hue));
 
-WCAG contrast is computed from sRGB relative luminance, which weights the red,
-green and blue channels its own way. Oklab lightness is a different model.
-Two colours with the same `L` can land at different contrast ratios, and the
-gap grows with chroma. Colours that fall outside the sRGB gamut get mapped
-back into it, which moves them again.
+/* Semantic: what the color is for */
+--color-interactive-default: var(--color-accent-600);
 
-So "same L, therefore same contrast" is not true, and I assumed it was for
-longer than I would like to admit. The fix was not to drop the approach but to
-stop trusting it. The build now walks all 360 hues, computes the real contrast
-for every text and surface pair, and fails if one drops below its threshold.
-That check found pairs I would never have caught by eye, because I would never
-have thought to look at hue 47.
+/* Component: where it is used */
+--button-primary-background: var(--color-interactive-default);
+```
 
-## What I would tell someone starting
+This also makes dark mode simple: Only the semantic layer changes `--color-interactive-default` which points to step 400 instead of 600 and there are no changes to the button at all.
 
-Use OKLCH for the ladder. It is the reason a single-variable colour system is
-workable at all, and browser support stopped being the obstacle a while ago.
+## Contrast still needs a check
 
-Then verify the result instead of trusting the model. A perceptual colour
-space makes colours behave predictably to the eye. It does not make them pass
-an accessibility threshold. Those are two different claims, and only one of
-them can be checked automatically.
+The distance between two steps is a good first hint for contrast which got inspired from [NASA's design system](https://github.com/nasa/hds-core). It builds on the U.S. Web Design System, where this distance is called the [magic number](https://designsystem.digital.gov/design-tokens/color/overview/). On my scale, 600 steps apart is enough for WCAG AA (4.5:1), for example white text on accent 600. For AAA (7:1), it takes 700.
+
+But OKLCH doesn't guarantee these numbers, because WCAG calculates lightness differently. White text on accent 600 has a contrast of 5.8:1 in pink and only 5.1:1 in green, even though the lightness value is the same.
+Before the site gets published, a hook goes through the hue values from 0 to 359 and calculates the contrast for each combination (light and dark). Normal text needs at least 4.5:1, strong borders need 3:1. If a single combination fails at a single hue, the site doesn't get published.
+
+You can see the result on the [system page](/system). Move the hue slider there and it shows the combination with the least contrast value.
