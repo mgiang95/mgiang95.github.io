@@ -3,6 +3,11 @@ title: "The widening job description"
 description: "Code, research, business fluency, design systems and now AI mastery. Through the past years, new demands have expanded the designer role. Is it even possible to cover that or is it just white noise on LinkedIn?"
 date: 2026-12-26
 draft: false
+hero:
+  image: ../../assets/notes/widening_role.jpg
+  alt: >-
+    Wide skillset with a special flavor. A T-shaped profile: broad knowledge of
+    interface, code, research, business and AI, with depth in design systems.
 aiAssisted: true
 ---
 
@@ -38,7 +43,7 @@ What I also like about Brad Frost's [Atomic Design Certification Course](https:/
 
 AI sits on top of all of this, with promises of faster workflows and 10x productivity. There is real potential, and in greenfield projects like this portfolio the results look very convincing. This might be different for legacy enterprise software with technical debt and lots of edge cases.
 
-What concerns me more is the creative part. Some designers told me that working with an LLM removed what they enjoy the most: exploration. Instead of trying out ideas and getting into a flow state, they wait for an answer and review it. An LLM also rarely tells you that a requirement is missing and often fills the gap with something plausible (#hallucinations). So you have to stay aware, and keeping that up for eight hours each day is challenging. Sometimes I do miss pushing pixels around in Figma. It was the rote activity during my work, where my brain could get a rest or get creative with new ideas.
+What concerns me more is the creative part. Some designers told me that working with an LLM removed what they enjoy the most: exploration. Instead of trying out ideas and getting into a flow state, they wait for an answer and review it. An LLM also rarely tells you that a requirement is missing and often fills the gap with something plausible (#hallucinations). So you have to stay aware, and keeping that up for eight hours each day is challenging.
 
 ## Nobody covers it all
 

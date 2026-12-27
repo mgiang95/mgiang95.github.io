@@ -3,6 +3,11 @@ title: "Building a site around a single hue"
 description: "How the hue slider on this site works: one color scale in OKLCH, three layers of tokens and a contrast check for every hue."
 date: 2026-08-16
 draft: false
+hero:
+  image: ../../assets/notes/one_hue.jpg
+  alt: >-
+    One hue to change them all. The same color scale from light to dark at hue
+    20, 130 and 220: only the hue changes, the lightness steps stay the same.
 aiAssisted: true
 ---
 

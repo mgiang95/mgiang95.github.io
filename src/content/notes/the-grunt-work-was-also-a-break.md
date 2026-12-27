@@ -3,6 +3,11 @@ title: "The grunt work was also a break"
 description: "AI takes over the design specification work for development. The time I saved went into aligning people, and I didn't expect to miss the boring part."
 date: 2026-12-26
 draft: false
+hero:
+  image: ../../assets/notes/grunt_work.jpg
+  alt: >-
+    The grunt work was also a break. Before, rote work separated one decision
+    from the next. Now the decisions follow each other without a pause.
 aiAssisted: true
 ---
 
